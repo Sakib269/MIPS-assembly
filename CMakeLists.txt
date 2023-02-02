@@ -6,11 +6,14 @@ project(SIMMIPS CXX)
 
 # add source for library modules here
 set(LIB_SOURCE
+Token.hpp
+Token.cpp
 )
 
 # add source for library unit tests here
 set(LIB_TEST_SOURCE
   UnitTests.cpp
+  TokenTests.cpp
 )
 
 # add source for tui modules here
