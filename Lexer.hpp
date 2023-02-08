@@ -14,10 +14,10 @@ namespace simmips
     {
     public:
         Lexer();
-        simmips::TokenList tokenize(std::istream& input);
+        simmips::TokenList tokenize(std::istream& in);
 
     private:
-        simmips::TokenList tokens;
+        simmips::TokenList list;
     };
 
 }

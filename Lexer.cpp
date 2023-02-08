@@ -10,12 +10,12 @@ simmips::Lexer::Lexer()
 {
 
 }
-simmips::TokenList simmips::Lexer::tokenize(std::istream& input)
+simmips::TokenList simmips::Lexer::tokenize(std::istream& in)
 {
-	tokens.clear();
+	list.clear();
 	std::string line;
 	std::size_t line_number = 0;
-	while (std::getline(input, line))
+	while (std::getline(in, line))
 	{
 		++line_number;
 		std::istringstream line_stream(line);
@@ -43,9 +43,9 @@ simmips::TokenList simmips::Lexer::tokenize(std::istream& input)
 			{
 				type = simmips::TokenType::STRING;
 			}
-			tokens.push_back(simmips::Token(type, line_number, token));
+			list.push_back(simmips::Token(type, line_number, token));
 		}
-		tokens.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
+		list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
 	}
-	return tokens;
+	return list;
 }
