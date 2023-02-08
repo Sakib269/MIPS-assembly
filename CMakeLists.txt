@@ -8,12 +8,15 @@ project(SIMMIPS CXX)
 set(LIB_SOURCE
 Token.hpp
 Token.cpp
+Lexer.cpp
+Lexer.hpp
 )
 
 # add source for library unit tests here
 set(LIB_TEST_SOURCE
   UnitTests.cpp
   TokenTests.cpp
+  LexerTests.cpp
 )
 
 # add source for tui modules here
