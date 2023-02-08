@@ -1,3 +1,4 @@
+
 #pragma once
 #ifndef _LEXER
 #define _LEXER
@@ -13,7 +14,6 @@ namespace simmips
     {
     public:
         Lexer();
-       
         simmips::TokenList tokenize(std::istream& input);
 
     private:
