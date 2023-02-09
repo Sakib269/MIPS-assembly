@@ -5,9 +5,11 @@
 #include <cctype>
 
 
+using namespace simmips;
 
-simmips::TokenList simmips::Lexer::tokenize(std::istream& iss)
+simmips::TokenList simmips::tokenize(std::istream& iss)
 {
+	TokenList list;
 	list.clear();
 	std::string line;
 	std::size_t line_number = 0;

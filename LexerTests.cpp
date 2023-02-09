@@ -7,8 +7,7 @@ using namespace simmips;
 TEST_CASE("Tokenize string delimiter", "[lexer]")
 {
     std::istringstream input("\"This is a string\"");
-    simmips::Lexer lexer;
-    simmips::TokenList tokens = lexer.tokenize(input);
+    simmips::TokenList tokens = simmips::tokenize(input);
 
     REQUIRE(tokens.size() == 5);
     REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
@@ -23,9 +22,7 @@ TEST_CASE("Tokenize string delimiter", "[lexer]")
 TEST_CASE("Tokenize open parenthesis", "[lexer]")
 {
     std::istringstream input("(");
-    simmips::Lexer lexer;
-    simmips::TokenList tokens = lexer.tokenize(input);
-
+    simmips::TokenList tokens = simmips::tokenize(input);
     REQUIRE(tokens.size() == 2);
     REQUIRE(tokens.front().type() == simmips::TokenType::OPEN_PAREN);
     REQUIRE(tokens.front().value() == "(");
