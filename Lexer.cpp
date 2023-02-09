@@ -6,10 +6,6 @@
 
 
 
-simmips::Lexer::Lexer()
-{
-
-}
 simmips::TokenList simmips::Lexer::tokenize(std::istream& iss)
 {
 	list.clear();

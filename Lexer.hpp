@@ -4,7 +4,6 @@
 #define _LEXER
 
 #include <iostream>
-#include <list>
 #include "Token.hpp"
 
 namespace simmips
@@ -13,8 +12,7 @@ namespace simmips
     class Lexer
     {
     public:
-        Lexer();
-        simmips::TokenList tokenize(std::istream& iss);
+        simmips::TokenList tokenize(std::istream&);
 
     private:
         simmips::TokenList list;
