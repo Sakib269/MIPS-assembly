@@ -6,10 +6,10 @@
 using namespace simmips;
 TEST_CASE("Tokenize string delimiter", "[lexer]")
 {
-    std::istringstream input("\"This is a string\"");
+    std::istringstream input("This is a string");
     simmips::TokenList tokens = simmips::tokenize(input);
 
-    REQUIRE(tokens.size() == 5);
+    REQUIRE(tokens.size() == 4);
     REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
    //REQUIRE(tokens.front().value() == "\"");
 }

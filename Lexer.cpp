@@ -16,6 +16,7 @@ simmips::TokenList simmips::tokenize(std::istream& iss)
 	int open = 0;
 	int close = 0;
 	bool openingfound = false;
+	bool closingfound = false;
 	bool error = false;
 	while (std::getline(iss, line))
 	{
@@ -24,12 +25,17 @@ simmips::TokenList simmips::tokenize(std::istream& iss)
 		std::string token;
 		while (line_stream >> token)
 		{
-			simmips::TokenType type = simmips::TokenType::ERROR;
+			simmips::TokenType type = simmips::TokenType::STRING;
+			if (token[0] == '#') 
+			{
+				break;
+			}
+
 			if (token == "(")
 			{
 				if (openingfound == true) 
 				{
-					list.push_back(simmips::Token(type, line_number, "Error: String must consist of matching \" and cannot span multiple lines."));
+					list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Parenthesis should match in both number and kind."));
 					break;
 				}
 				type = simmips::TokenType::OPEN_PAREN;
@@ -38,6 +44,11 @@ simmips::TokenList simmips::tokenize(std::istream& iss)
 			}
 			else if (token == ")")
 			{
+				if (closingfound == true)
+				{
+					list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Parenthesis should match in both number and kind."));
+					break;
+				}
 				type = simmips::TokenType::CLOSE_PAREN;
 				close++;
 				openingfound = false;
@@ -49,21 +60,6 @@ simmips::TokenList simmips::tokenize(std::istream& iss)
 			else if (token == ";")
 			{
 				type = simmips::TokenType::SEP;
-			}
-			else if (token[0] == '"')
-			{
-				type = simmips::TokenType::STRING;
-				error = false;
-			}
-			else if (token[token.size() - 1] == '"' && error == false)
-			{
-				type = simmips::TokenType::STRING;
-
-			}
-			else if (token[token.size() - 1] != '"' && error == false) 
-			{
-				error = true;;
-				list.push_back(simmips::Token(type, line_number, "Error: String must consist of matching \" and cannot span multiple lines."));
 			}
 			else if (token == "\n") 
 			{
