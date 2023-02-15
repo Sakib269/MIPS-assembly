@@ -142,6 +142,7 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 			list.push_back(simmips::Token(type, line_number, ""));
 			return list;
 		}
-		
+		return list;
 	}
+	return list;
 }
