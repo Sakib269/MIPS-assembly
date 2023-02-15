@@ -38,7 +38,7 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 			{
 				line_token += " ";
 			}
-			for (int i = 0; i < line_token.size(); i++)
+			for (std::size_t i = 0; i < line_token.size(); i++)
 			{
 				if (line.size() > 0 && line[0] == '#') {
 					// skip this line
