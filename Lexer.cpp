@@ -26,7 +26,7 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 	while (std::getline(iss, line))
 	{
 		++line_number;
-		
+
 		std::istringstream line_stream(line);
 		std::string token;
 		while (std::getline(line_stream, token))
@@ -44,15 +44,22 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 					// skip this line
 					continue;
 				}
-				if (token[i] == '(' && closingfound == false)
+				else if (token[i] == '(' && openingfound == false)
 				{
 					openingfound = true;
+					closingfound = false;
 					open++;
-					list.push_back(simmips::Token(type, line_number, token.substr(0, i)));
+					if (i == 0)
+					{
+						list.push_back(simmips::Token(type, line_number, token.substr(0, 1)));
+						continue;
+					}
+					list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, token.substr(0, i)));
 					list.push_back(simmips::Token(simmips::TokenType::OPEN_PAREN, line_number, token.substr(i, i)));
 					k = i + 1;
 				}
-				if (token[i] == ')' && openingfound == true)
+
+				else if (token[i] == ')' && openingfound == true)
 				{
 					openingfound = false;
 					closingfound = true;
@@ -60,15 +67,26 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 					list.push_back(simmips::Token(simmips::TokenType::CLOSE_PAREN, line_number, token.substr(i, i)));
 					close++;
 				}
-				if (token[i] == '"' && delimopen == true)
+				else if (token[i] == '(' && open != close)
+				{
+					list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
+					return list;
+					break;
+				}
+				else if (token[i] == ')' && closingfound == true && openingfound == false)
+				{
+					list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
+					return list;
+				}
+				else if (token[i] == '"' && delimopen == true)
 				{
 					delimopen = false;
 					list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, token.substr(z, i - z)));
 					list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, token.substr(i, i)));
 				}
-				if (token[i] == '"' && delimopen == false)
+				else if (token[i] == '"' && delimopen == false)
 				{
-					if (i == token.size() - 1 ) 
+					if (i == token.size() - 1)
 					{
 						continue;
 					}
@@ -77,72 +95,74 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 					z = i + 1;
 
 				}
-				if (token[i] == '=')
+				else if (token[i] == '=')
 				{
 					type = simmips::TokenType::EQUAL;
-					list.push_back(simmips::Token(type, line_number, token.substr(i, i)));
+					list.push_back(simmips::Token(type, line_number, token.substr(i, 1)));
 				}
-				if (token[i] == ';')
+				else if (token[i] == ';')
 				{
 					type = simmips::TokenType::SEP;
 					list.push_back(simmips::Token(type, line_number, token.substr(i, i)));
 
-					
+
 				}
-				if (token[i] == '\n')
+				else if (token[i] == '\n')
 				{
 					type = simmips::TokenType::EOL;
 					list.push_back(simmips::Token(type, line_number, token.substr(i, i)));
-					
+
 				}
-				if (token[i] == ' ' && delimopen != true) 
+				else if (token == "\n")
 				{
+					list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
+				}
+				else if (token[i] == ' ' && delimopen != true)
+				{
+					if (type == EQUAL) 
+					{
+						type = STRING;
+						j = i;
+						continue;
+					}
 					type = simmips::TokenType::STRING;
+					if (token.substr(i, i - j) == " =")
+					{
+						j = i;
+						continue;
+						
+					}
 					list.push_back(simmips::Token(type, line_number, token.substr(j, i - j)));
 					j = i;
 				}
-				if(i == token.size() - 1)
+				else if (i == token.size() - 1)
 				{
 					if (token[token.size() - 1] == '"')
 					{
 						continue;
 					}
-					if (token[token.size() - 1] == ')') 
+					if (token[token.size() - 1] == ')')
 					{
 						continue;
 					}
+					if (delimopen == true)
+					{
+						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Strings cannot span lines."));
+						return list;
+						break;
+					}
+
 					list.push_back(simmips::Token(type, line_number, token.substr(j, i - j + 1)));
+
+					return list;
 				}
-				
-				//list.push_back(simmips::Token(type, line_number, token));
+
 			}
 
 
-			return list;
-		}
-		if (delimopen == true)
-		{
-			list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Strings cannot span lines."));
-			return list;
-		}
-		if (openingfound == true && closingfound == false)
-		{
-			list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
-			return list;
-		}
-		if (open != close) 
-		{
-			list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Matching ( or { needed."));
-			return list;
+
 		}
 
-		if (line_stream.eof())
-		{
-			type = simmips::TokenType::EOL;
-			list.push_back(simmips::Token(type, line_number, ""));
-			return list;
-		}
-		return list;
 	}
 	return list;
 }
