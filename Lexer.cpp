@@ -21,7 +21,6 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 	bool openingfound = false;
 	bool closingfound = false;
 	bool delimopen = false;
-	simmips::TokenType type = simmips::TokenType::STRING;
 	std::string line_token = "";
 	while (std::getline(iss, line))
 	{
