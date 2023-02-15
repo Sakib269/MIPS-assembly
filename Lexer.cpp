@@ -17,7 +17,6 @@ simmips::TokenList simmips::tokenize(std::istream& iss)
 	int close = 0;
 	bool openingfound = false;
 	bool closingfound = false;
-	bool error = false;
 	while (std::getline(iss, line))
 	{
 		++line_number;
