@@ -28,6 +28,7 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 
 		std::istringstream line_stream(line);
 		std::string token;
+		
 		while (std::getline(line_stream, token))
 		{
 			simmips::TokenType type = simmips::TokenType::STRING;
@@ -99,7 +100,7 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 					type = simmips::TokenType::EQUAL;
 					list.push_back(simmips::Token(type, line_number, token.substr(i, 1)));
 				}
-				else if (token[i] == ';')
+				else if (token[i] == ',')
 				{
 					type = simmips::TokenType::SEP;
 					list.push_back(simmips::Token(type, line_number, token.substr(i, i)));
@@ -114,11 +115,11 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 				}
 				else if (token == "\n")
 				{
-					list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
+					list.push_back(simmips::Token(simmips::TokenType::EOL, line_number,"\n"));
 				}
 				else if (token[i] == ' ' && delimopen != true)
 				{
-					if (type == EQUAL) 
+					if (type == EQUAL)
 					{
 						type = STRING;
 						j = i;
@@ -129,7 +130,11 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 					{
 						j = i;
 						continue;
-						
+
+					}
+					if (token.size() <= 1)
+					{
+						continue;
 					}
 					list.push_back(simmips::Token(type, line_number, token.substr(j, i - j)));
 					j = i;
@@ -155,6 +160,7 @@ simmips::TokenList simmips::tokenize(std::istream& iss)    // "kamlachoda" " kam
 
 					return list;
 				}
+
 
 			}
 
