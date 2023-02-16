@@ -26,6 +26,10 @@ namespace simmips
 
 	ParseError parse(const TokenList& tokens)
 	{
+		TokenList::const_iterator it = tokens.begin();
+		TokenList::const_iterator end = tokens.end();
+		it->value();
+		end->type();
 		return ParseError();
 	}
 
