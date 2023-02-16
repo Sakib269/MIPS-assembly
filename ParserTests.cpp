@@ -1,4 +1,4 @@
-#include "parser.hpp"
+#include "Parser.hpp"
 #include "catch.hpp"
 
 using namespace simmips;
