@@ -4,19 +4,17 @@
 #include <sstream>
 #include <ostream>
 using namespace simmips;
-//TEST_CASE("Tokenize string one per line", "[lexer]")
-//{
-//    std::istringstream input("This \n is \n a\n string");
-//    simmips::TokenList tokens = simmips::tokenize(input);
-//
-//    REQUIRE(tokens.size() == 4);
-//    // REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
-//    //REQUIRE(tokens.front().value() == "\"");
-//}
+TEST_CASE("Tokenize function works correctly", "[tokenize]")
+{
+    std::stringstream ss("addi $1, $2, 10\nlw $2, 0($1)\n\nadd $3, $4, $5");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 22);
+}
 TEST_CASE("Tokenize string delimiter", "[lexer]")
 {
-    std::istringstream input("This is a string \n");
+    std::istringstream input("This is a string");
     simmips::TokenList tokens = simmips::tokenize(input);
+    REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
 
     REQUIRE(tokens.size() == 5);
    // REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
@@ -80,7 +78,7 @@ TEST_CASE("Tokenize delim", "[lexer]")
 {
     std::istringstream input("\"Kamla Choda\"");
     simmips::TokenList tokens = simmips::tokenize(input);
-    REQUIRE(tokens.front().value() == "");
+    REQUIRE(tokens.front().value() == "\"");
     REQUIRE(tokens.front().type() == simmips::TokenType::STRING_DELIM);
     REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
     REQUIRE(tokens.size() == 4);

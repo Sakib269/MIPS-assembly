@@ -12,7 +12,6 @@ namespace simmips
 		TokenList list;
 		bool opening = false;
 		bool closing = false;
-		bool delimopen = false;
 		int open = 0;
 		int close = 0;
 		int k = 0;
@@ -27,6 +26,7 @@ namespace simmips
 		while (std::getline(input, line))
 		{
 			simmips::TokenType type = simmips::TokenType::STRING;
+			std::string temp = "";
 			if (line.empty() || line[0] == '#')
 			{
 				continue;
@@ -37,21 +37,22 @@ namespace simmips
 				{
 					break;
 				}
-
+				if (line.empty())
+				{
+					break;
+				}
 
 				else if (line[i] == '(' && opening == false)
 				{
 					open++;
 					closing = false;
 					opening = true;
-					if (i == 0)
+					if (!temp.empty())
 					{
-						list.push_back(simmips::Token(type, line_number, line.substr(0, 1)));
-						continue;
+						list.push_back(simmips::Token(type, line_number, temp));
+						temp.clear();
 					}
-					list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, line.substr(0, i)));
-					list.push_back(simmips::Token(simmips::TokenType::OPEN_PAREN, line_number, line.substr(i, i)));
-					k = i + 1;
+					list.push_back(simmips::Token(simmips::TokenType::OPEN_PAREN, line_number, line.substr(i, 1)));
 				}
 				else if (line[i] == '(' && opening == true)
 				{
@@ -63,16 +64,13 @@ namespace simmips
 				{
 					opening = false;
 					closing = true;
-					list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, line.substr(k, i - k)));
-					list.push_back(simmips::Token(simmips::TokenType::CLOSE_PAREN, line_number, line.substr(i, i)));
+					if (!temp.empty())
+					{
+						list.push_back(simmips::Token(type, line_number, temp));
+						temp.clear();
+					}
+					list.push_back(simmips::Token(simmips::TokenType::CLOSE_PAREN, line_number, line.substr(i, 1)));
 					close++;
-				}
-
-				else if (line[i] == '(' && open != close)
-				{
-					list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
-					return list;
-					break;
 				}
 				else if (line[i] == ')' && closing == true && opening == false)
 				{
@@ -80,57 +78,60 @@ namespace simmips
 					return list;
 					break;
 				}
-				else if (line[i] == '"' && delimopen == true)
+				else if (line[i] == '"')
 				{
-					delimopen = false;
-					list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, line.substr(z, i - z)));
-					list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, line.substr(i, i)));
-				}
-				else if (line[i] == '"' && delimopen == false)
-				{
-					if (i == line.size() - 1)
-					{
-						continue;
-					}
-					delimopen = true;
-					list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, line.substr(i, i)));
-					z = i + 1;
+					list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, "\""));
+					std::string literal;
 
+					++i; // skip the opening delimiter
+					while (i < line.size() && line[i] != '"')
+					{
+						literal += line[i];
+						++i;
+						if (i == line.size())
+						{
+							list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Missing ending delimiter for string literal"));
+							break;
+
+						}
+					}
+					list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, literal));
+					list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, "\""));
 				}
 				else if (line[i] == '=')
 				{
+					if (!temp.empty())
+					{
+						list.push_back(simmips::Token(type, line_number, temp));
+						temp.clear();
+					}
 					type = simmips::TokenType::EQUAL;
 					list.push_back(simmips::Token(type, line_number, line.substr(i, 1)));
 				}
 				else if (line[i] == ',')
 				{
+					if (!temp.empty())
+					{
+						list.push_back(simmips::Token(type, line_number, temp));
+						temp.clear();
+					}
 					type = simmips::TokenType::SEP;
-					list.push_back(simmips::Token(type, line_number, line.substr(i, i)));
+					list.push_back(simmips::Token(type, line_number, ","));
 
 
 				}
-				else if (line[i] == ' ' && delimopen == false)
+				else if (line[i] == ' ')
 				{
-					if (type == EQUAL)
+					type = STRING;
+					if (!temp.empty())
 					{
-						type = STRING;
-						j = i;
-						continue;
+						list.push_back(simmips::Token(type, line_number, temp));
+						temp.clear();
 					}
-					type = simmips::TokenType::STRING;
-					if (line.substr(i, i - j) == " =")
-					{
-						j = i;
-						continue;
 
-					}
-					if (line.size() <= 1)
-					{
-						continue;
-					}
-					list.push_back(simmips::Token(type, line_number, line.substr(j, i - j)));
-					j = i;
+
 				}
+
 				else if (line[i] == '\n')
 				{
 					type = simmips::TokenType::EOL;
@@ -144,39 +145,37 @@ namespace simmips
 				}
 				else if (line[i] == ',')
 				{
-					type = simmips::TokenType::SEP;
-					list.push_back(simmips::Token(type, line_number, line.substr(i, i)));
+					if (!temp.empty())
+					{
+						list.push_back(simmips::Token(STRING, line_number, temp));
+						temp.clear();
+					}
+					list.push_back(simmips::Token(SEP, line_number, line.substr(i, i)));
 				}
 				else if (i == line.size() - 1)
 				{
-					if (line[line.size() - 1] == '"')
-					{
-						continue;
-					}
-					if (line[line.size() - 1] == ')')
-					{
-						continue;
-					}
-					if (delimopen == true)
-					{
-						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Strings cannot span lines."));
-						return list;
-						break;
-					}
-
-					list.push_back(simmips::Token(type, line_number, line.substr(j, i - j + 1)));
-
+					temp += line[i];
+					list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, temp));
+				}
+				else
+				{
+					temp += line[i];
 				}
 
+
 			}
-			if (delimopen == true)
+			if (open != close) 
 			{
-				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Strings cannot span lines."));
-				return list;
+				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
 				break;
 			}
-			list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
-			line_number++;
+			if (type != ERROR)
+			{
+				list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
+				line_number++;
+			}
+
+
 
 
 		}
