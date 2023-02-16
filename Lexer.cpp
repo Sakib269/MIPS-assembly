@@ -37,7 +37,8 @@ namespace simmips
 				{
 					break;
 				}
-				
+
+
 				else if (line[i] == '(' && opening == false)
 				{
 					open++;
@@ -58,7 +59,6 @@ namespace simmips
 					return list;
 					break;
 				}
-
 				else if (line[i] == ')' && closing == false && opening == true)
 				{
 					opening = false;
@@ -67,6 +67,7 @@ namespace simmips
 					list.push_back(simmips::Token(simmips::TokenType::CLOSE_PAREN, line_number, line.substr(i, i)));
 					close++;
 				}
+
 				else if (line[i] == '(' && open != close)
 				{
 					list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
@@ -92,7 +93,7 @@ namespace simmips
 						continue;
 					}
 					delimopen = true;
-					list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number,"\""));
+					list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, line.substr(i, i)));
 					z = i + 1;
 
 				}
@@ -144,7 +145,7 @@ namespace simmips
 				else if (line[i] == ',')
 				{
 					type = simmips::TokenType::SEP;
-					list.push_back(simmips::Token(type, line_number, ","));
+					list.push_back(simmips::Token(type, line_number, line.substr(i, i)));
 				}
 				else if (i == line.size() - 1)
 				{
@@ -174,11 +175,7 @@ namespace simmips
 				return list;
 				break;
 			}
-			if (type == ERROR) 
-			{
-				break;
-			}
-			//list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
+			list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
 			line_number++;
 
 

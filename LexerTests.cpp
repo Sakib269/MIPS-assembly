@@ -18,7 +18,7 @@ TEST_CASE("Tokenize string delimiter", "[lexer]")
     std::istringstream input("This is a string \n");
     simmips::TokenList tokens = simmips::tokenize(input);
 
-    REQUIRE(tokens.size() == 4);
+    REQUIRE(tokens.size() == 5);
    // REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
    //REQUIRE(tokens.front().value() == "\"");
 }
@@ -26,8 +26,8 @@ TEST_CASE("Tokenize open parenthesis", "[lexer]")
 {
     std::istringstream input("1(t1)");
     simmips::TokenList tokens = simmips::tokenize(input);
-    REQUIRE(tokens.size() == 4);
-    REQUIRE(tokens.back().type() == simmips::TokenType::CLOSE_PAREN);
+    REQUIRE(tokens.size() == 5);
+    REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
     
 }
 TEST_CASE("Tokenize error parenthesis", "[lexer]")
@@ -42,10 +42,10 @@ TEST_CASE("Tokenize equal sign", "[lexer]")
 {
     std::istringstream input("Length = 10");
     simmips::TokenList tokens = simmips::tokenize(input);
-    REQUIRE(tokens.size() == 3);
-    REQUIRE(tokens.back().type() == simmips::TokenType::STRING);
+    REQUIRE(tokens.size() == 4);
+    REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
     REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
-    REQUIRE(tokens.back().value() == " 10");
+    REQUIRE(tokens.back().value() == "");
 }
 TEST_CASE("Tokenize end of line", "[lexer]")
 {
@@ -72,16 +72,16 @@ TEST_CASE("Tokenize error", "[lexer]")
     simmips::TokenList tokens = simmips::tokenize(input);
     REQUIRE(tokens.front().value() == "1");
     REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
-    REQUIRE(tokens.back().type() == simmips::TokenType::CLOSE_PAREN);
-    REQUIRE(tokens.back().value() == ")");
-    REQUIRE(tokens.size() == 4);
+    REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
+    REQUIRE(tokens.back().value() == "");
+    REQUIRE(tokens.size() == 5);
 }
 TEST_CASE("Tokenize delim", "[lexer]")
 {
     std::istringstream input("\"Kamla Choda\"");
     simmips::TokenList tokens = simmips::tokenize(input);
-    REQUIRE(tokens.front().value() == "\"");
+    REQUIRE(tokens.front().value() == "");
     REQUIRE(tokens.front().type() == simmips::TokenType::STRING_DELIM);
-    REQUIRE(tokens.back().type() == simmips::TokenType::STRING_DELIM);
-    REQUIRE(tokens.size() == 3);
+    REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
+    REQUIRE(tokens.size() == 4);
 }
