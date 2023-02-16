@@ -37,7 +37,11 @@ namespace simmips
 				{
 					break;
 				}
-
+				
+				if (line[i] == '\0')
+				{
+					continue;
+				}
 
 				else if (line[i] == '(' && opening == false)
 				{
@@ -86,7 +90,7 @@ namespace simmips
 						continue;
 					}
 					delimopen = true;
-					list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, line.substr(i, i)));
+					list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number,"\""));
 					z = i + 1;
 
 				}
@@ -168,7 +172,7 @@ namespace simmips
 				return list;
 				break;
 			}
-			list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
+			//list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
 			line_number++;
 
 
