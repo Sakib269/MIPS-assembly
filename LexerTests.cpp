@@ -20,7 +20,13 @@ TEST_CASE("Tokenize function works correctly 4", "[tokenize]")
 {
     std::stringstream ss("\"\"");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 3);
+    REQUIRE(tokens.size() == 4);
+}
+TEST_CASE("Tokenize function works correctly 5", "[tokenize]")
+{
+    std::stringstream ss("\"shuor er bachha\"");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 4);
 }
 TEST_CASE("Tokenize function works correctly 2", "[tokenize]")
 {
@@ -79,7 +85,7 @@ TEST_CASE("Tokenize comments", "[lexer]")
 }
 TEST_CASE("Tokenize EOL", "[lexer]")
 {
-    std::istringstream input("\n");
+    std::istringstream input("  ");
     simmips::TokenList tokens = simmips::tokenize(input);
     REQUIRE(tokens.size() == 0);
 }

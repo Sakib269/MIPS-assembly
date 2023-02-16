@@ -34,7 +34,7 @@ namespace simmips
 				{
 					break;
 				}
-				if (line == "")
+				if (line == " ")
 				{
 					break;
 				}
@@ -95,13 +95,9 @@ namespace simmips
 							break;
 
 						}
-						
+
 					}
-					if (literal.empty())
-					{
-						list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, "\""));
-						break;
-					}
+
 					list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, literal));
 					list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, "\""));
 				}
@@ -172,7 +168,7 @@ namespace simmips
 				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
 				break;
 			}
-			if (type != ERROR)
+			if (type != ERROR && !list.empty())
 			{
 				list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
 				line_number++;
