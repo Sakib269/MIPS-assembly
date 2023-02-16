@@ -10,6 +10,25 @@ TEST_CASE("Tokenize function works correctly", "[tokenize]")
     simmips::TokenList tokens = simmips::tokenize(ss);
     REQUIRE(tokens.size() == 22);
 }
+TEST_CASE("Tokenize function works correctly 3", "[tokenize]")
+{
+    std::stringstream ss("($t1)");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 4);
+}
+TEST_CASE("Tokenize function works correctly 4", "[tokenize]")
+{
+    std::stringstream ss("\"\"");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 3);
+}
+TEST_CASE("Tokenize function works correctly 2", "[tokenize]")
+{
+    std::stringstream ss("# comment \n foo # foo comment \n # another comment \n \"not a comment\"");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 7);
+}
+
 TEST_CASE("Tokenize string delimiter", "[lexer]")
 {
     std::istringstream input("This is a string");
