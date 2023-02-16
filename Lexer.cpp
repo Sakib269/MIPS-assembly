@@ -14,9 +14,6 @@ namespace simmips
 		bool closing = false;
 		int open = 0;
 		int close = 0;
-		int k = 0;
-		int j = 0;
-		int z = 0;
 
 		// Keep track of the line number
 		size_t line_number = 1;
