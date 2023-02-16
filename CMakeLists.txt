@@ -10,6 +10,8 @@ Token.hpp
 Token.cpp
 Lexer.cpp
 Lexer.hpp
+Parser.hpp
+Parser.cpp
 )
 
 # add source for library unit tests here
@@ -17,6 +19,7 @@ set(LIB_TEST_SOURCE
   UnitTests.cpp
   TokenTests.cpp
   LexerTests.cpp
+  ParserTests.cpp
 )
 
 # add source for tui modules here
