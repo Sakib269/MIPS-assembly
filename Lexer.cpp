@@ -38,11 +38,6 @@ namespace simmips
 					break;
 				}
 				
-				if (line[i] == '\0')
-				{
-					continue;
-				}
-
 				else if (line[i] == '(' && opening == false)
 				{
 					open++;
@@ -57,6 +52,13 @@ namespace simmips
 					list.push_back(simmips::Token(simmips::TokenType::OPEN_PAREN, line_number, line.substr(i, i)));
 					k = i + 1;
 				}
+				else if (line[i] == '(' && opening == true)
+				{
+					list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
+					return list;
+					break;
+				}
+
 				else if (line[i] == ')' && closing == false && opening == true)
 				{
 					opening = false;
@@ -142,7 +144,7 @@ namespace simmips
 				else if (line[i] == ',')
 				{
 					type = simmips::TokenType::SEP;
-					list.push_back(simmips::Token(type, line_number, line.substr(i, i)));
+					list.push_back(simmips::Token(type, line_number, ","));
 				}
 				else if (i == line.size() - 1)
 				{
@@ -170,6 +172,10 @@ namespace simmips
 			{
 				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Strings cannot span lines."));
 				return list;
+				break;
+			}
+			if (type == ERROR) 
+			{
 				break;
 			}
 			//list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
