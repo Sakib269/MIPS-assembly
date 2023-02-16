@@ -14,6 +14,8 @@ namespace simmips
 		bool closing = false;
 		int open = 0;
 		int close = 0;
+		bool commentmid = false;
+		bool comment = false;
 
 		// Keep track of the line number
 		size_t line_number = 1;
@@ -26,12 +28,16 @@ namespace simmips
 			std::string temp = "";
 			if (line.empty() || line[0] == '#')
 			{
+				comment = true;
+				line_number++;
 				continue;
 			}
 			for (std::size_t i = 0; i < line.size(); ++i)
 			{
 				if (line[i] == '#')
 				{
+					commentmid = true;
+					comment = true;
 					break;
 				}
 				if (line == " ")
@@ -168,8 +174,20 @@ namespace simmips
 				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
 				break;
 			}
+			if (commentmid == true)
+			{
+				list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
+				commentmid = false;
+			}
 			if (type != ERROR && !list.empty())
 			{
+				if (comment == true)
+				{
+					line_number++;
+					comment = false;
+					continue;
+
+				}
 				list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
 				line_number++;
 			}

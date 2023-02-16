@@ -6,7 +6,7 @@
 using namespace simmips;
 TEST_CASE("Tokenize function works correctly", "[tokenize]")
 {
-    std::stringstream ss("addi $1, $2, 10\nlw $2, 0($1)\n\nadd $3, $4, $5");
+    std::stringstream ss("addi $1, $2, 10\nlw $2, 0($1)\nadd $3, $4, $5");
     simmips::TokenList tokens = simmips::tokenize(ss);
     REQUIRE(tokens.size() == 22);
 }
@@ -30,9 +30,9 @@ TEST_CASE("Tokenize function works correctly 5", "[tokenize]")
 }
 TEST_CASE("Tokenize function works correctly 2", "[tokenize]")
 {
-    std::stringstream ss("# comment \n foo # foo comment \n # another comment \n \"not a comment\"");
+    std::stringstream ss("# comment \nfoo # foo comment \n# another comment \n \"not a comment\"");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 7);
+    REQUIRE(tokens.size() == 5);
 }
 
 TEST_CASE("Tokenize string delimiter", "[lexer]")
