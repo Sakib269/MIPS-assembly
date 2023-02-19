@@ -110,7 +110,7 @@ namespace simmips
 
 
 					}
-					else if (line[i] == ' ' || line[i] == '\t')
+					else if (line[i] == ' ' || line[i] == '\t' || line[i] == '\b' || line[i] == '\r' || line[i] == '\v' || line[i] == '\f')
 					{
 						type = STRING;
 						if (!temp.empty())

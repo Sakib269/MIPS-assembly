@@ -12,7 +12,13 @@ TEST_CASE("Tokenize function works correctly", "[tokenize]")
 }
 TEST_CASE("Tokenize function works correctly -", "[tokenize]")
 {
-    std::stringstream ss("(foo(bar))");
+    std::stringstream ss("sas()(sad)(kama)");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 10);
+}
+TEST_CASE("Tokenize equal 3", "[tokenize]")
+{
+    std::stringstream ss("\"length==10\"\"sad\"");
     simmips::TokenList tokens = simmips::tokenize(ss);
     REQUIRE(tokens.size() == 7);
 }
