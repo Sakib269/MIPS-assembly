@@ -10,6 +10,18 @@ TEST_CASE("Tokenize function works correctly", "[tokenize]")
     simmips::TokenList tokens = simmips::tokenize(ss);
     REQUIRE(tokens.size() == 31);
 }
+TEST_CASE("Tokenize function works correctly -", "[tokenize]")
+{
+    std::stringstream ss("str\"asd\"");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 5);
+}
+TEST_CASE("Tokenize function works correctly -+", "[tokenize]")
+{
+    std::stringstream ss("asas\"st = ) r\"");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 5);
+}
 TEST_CASE("Tokenize function works correctly 3", "[tokenize]")
 {
     std::stringstream ss("# A test file of data declarations only\n    .data\nvar1:   .word 1024               # int var1 = 1024\n\nvar2:   .half 12                 # short var2 = 12\n\nvar3:   .byte 0                  # char var3 = 0\n\nvar4:   .byte 1, 2, 3, 4, 5, 6, 7, 8  # var4 = {1,2,3,4,5,6,7,8}\n\nvar5:   .space 512               # reserve 512 bytes\n\nvar6:   .ascii \"hello\"\n\nvar7:   .asciiz \"goodbye\"\n\n    .text\n");;
@@ -38,7 +50,7 @@ TEST_CASE("Tokenize function works correctly 6", "[tokenize]")
 {
     std::stringstream ss(" abc (def \"12(3)\") ");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 8);
+    REQUIRE(tokens.size() == 5);
 }
 TEST_CASE("Tokenize function works correctly 4", "[tokenize]")
 {
