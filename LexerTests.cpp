@@ -121,9 +121,9 @@ TEST_CASE("Tokenize end of line", "[lexer]")
 }
 TEST_CASE("Tokenize comments", "[lexer]")
 {
-    std::istringstream input("# Should not work ");
+    std::istringstream input("# Should not work \n foo # comment\n # coffee \n kano ke jane \n kamla #kamla ");
     simmips::TokenList tokens = simmips::tokenize(input);
-    REQUIRE(tokens.size() == 0);
+    REQUIRE(tokens.size() == 8);
 }
 TEST_CASE("Tokenize EOL", "[lexer]")
 {

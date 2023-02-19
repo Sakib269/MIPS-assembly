@@ -14,6 +14,7 @@ namespace simmips
 		bool commentmid = false;
 		bool comment = false;
 		bool instring = false;
+		bool push = false;
 		int j = 0;
 
 		// Keep track of the line number
@@ -27,7 +28,7 @@ namespace simmips
 			std::string temp = "";
 			if (line.empty() || line[0] == '#')
 			{
-				//comment = true;
+				comment = true;
 				//line_number++;
 				continue;
 			}
@@ -55,6 +56,7 @@ namespace simmips
 							list.push_back(simmips::Token(type, line_number, temp));
 							temp.clear();
 						}
+						push = true;
 						list.push_back(simmips::Token(simmips::TokenType::OPEN_PAREN, line_number, line.substr(i, 1)));
 					}
 					else if (line[i] == ')' && instring == false)
@@ -67,6 +69,7 @@ namespace simmips
 						}
 						list.push_back(simmips::Token(simmips::TokenType::CLOSE_PAREN, line_number, line.substr(i, 1)));
 						paren--;
+						push = true;
 					}
 					else if (line[i] == '"' && instring == false)
 					{
@@ -78,6 +81,7 @@ namespace simmips
 							temp.clear();
 						}
 						list.push_back(simmips::Token(STRING_DELIM, line_number, "\""));
+						push = true;
 						j = i + 1;
 
 
@@ -87,6 +91,7 @@ namespace simmips
 						instring = false;
 						list.push_back(simmips::Token(type, line_number, line.substr(j, i - j)));
 						list.push_back(simmips::Token(STRING_DELIM, line_number, "\""));
+						push = true;
 					}
 					else if (line[i] == '=' && instring == false)
 					{
@@ -97,6 +102,7 @@ namespace simmips
 						}
 						type = simmips::TokenType::EQUAL;
 						list.push_back(simmips::Token(type, line_number, line.substr(i, 1)));
+						push = true;
 					}
 					else if (line[i] == ',' && instring == false)
 					{
@@ -107,6 +113,7 @@ namespace simmips
 						}
 						type = simmips::TokenType::SEP;
 						list.push_back(simmips::Token(type, line_number, ","));
+						push = true;
 
 
 					}
@@ -117,6 +124,7 @@ namespace simmips
 						{
 							list.push_back(simmips::Token(type, line_number, temp));
 							temp.clear();
+							push = true;
 						}
 
 
@@ -129,11 +137,17 @@ namespace simmips
 							temp.clear();
 						}
 						list.push_back(simmips::Token(SEP, line_number, line.substr(i, i)));
+						push = true;
 					}
 					else if (i == line.size() - 1)
 					{
 						temp += line[i];
-						list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, temp));
+						if (!temp.empty()) 
+						{
+							list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, temp));
+							push = true;
+						}
+						
 					}
 					else if (instring == false)
 					{
@@ -161,16 +175,28 @@ namespace simmips
 				return list;
 				break;
 			}
-			if (commentmid == true)
+			if (commentmid == true && push == true)
 			{
 				list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
 				commentmid = false;
+				comment = false;
+				push = false;
+				continue;
 			}
+			if (commentmid == true && list.empty())
+			{
+				list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
+				commentmid = false;
+				comment = false;
+				continue;
+			}	
 			if (type != ERROR && !list.empty())
 			{
 				if (comment == true)
 				{
 					line_number++;
+					comment = false;
+					commentmid = false;
 					continue;
 
 				}
