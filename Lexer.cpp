@@ -28,12 +28,13 @@ namespace simmips
 			std::string temp = "";
 			if (line.empty() || line[0] == '#')
 			{
-				comment = true;
+				//comment = true;
 				line_number++;
 				continue;
 			}
 			for (std::size_t i = 0; i < line.size(); ++i)
 			{
+				comment = false;
 				if (line[i] == '#')
 				{
 					commentmid = true;
@@ -184,7 +185,6 @@ namespace simmips
 				if (comment == true)
 				{
 					line_number++;
-					comment = false;
 					continue;
 
 				}

@@ -16,6 +16,12 @@ TEST_CASE("Tokenize function works correctly 3", "[tokenize]")
     simmips::TokenList tokens = simmips::tokenize(ss);
     REQUIRE(tokens.size() == 4);
 }
+TEST_CASE("Tokenize function works correctly 6", "[tokenize]")
+{
+    std::stringstream ss(" abc (def \"12(3)\") ");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 8);
+}
 TEST_CASE("Tokenize function works correctly 4", "[tokenize]")
 {
     std::stringstream ss("\"\"");
@@ -32,7 +38,7 @@ TEST_CASE("Tokenize function works correctly 2", "[tokenize]")
 {
     std::stringstream ss("# comment \nfoo # foo comment \n# another comment \n \"not a comment\"");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 5);
+    REQUIRE(tokens.size() == 6);
 }
 
 TEST_CASE("Tokenize string delimiter", "[lexer]")
@@ -101,7 +107,7 @@ TEST_CASE("Tokenize error", "[lexer]")
 }
 TEST_CASE("Tokenize delim", "[lexer]")
 {
-    std::istringstream input("\"Kamla Choda\"");
+    std::istringstream input("\"(Kamla Choda)\"");
     simmips::TokenList tokens = simmips::tokenize(input);
     REQUIRE(tokens.front().value() == "\"");
     REQUIRE(tokens.front().type() == simmips::TokenType::STRING_DELIM);
