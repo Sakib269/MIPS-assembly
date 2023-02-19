@@ -10,11 +10,37 @@ TEST_CASE("Tokenize function works correctly", "[tokenize]")
     simmips::TokenList tokens = simmips::tokenize(ss);
     REQUIRE(tokens.size() == 31);
 }
-TEST_CASE("Tokenize function works correctly -", "[tokenize]")
+TEST_CASE("Tokenize close paren", "[tokenize]")
 {
-    std::stringstream ss("sas()(sad)(kama)");
+    std::stringstream ss(")kamla(");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 10);
+    REQUIRE(tokens.size() == 1);
+}
+
+TEST_CASE("Tokenize string delimiter 2", "[lexer]")
+{
+    std::istringstream input("one \"This is an example of a string\"");
+
+    simmips::TokenList tokens = simmips::tokenize(input);
+
+    CHECK(tokens.size() == 5);
+    REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
+
+    tokens.pop_front();
+
+    REQUIRE(tokens.front().type() == simmips::TokenType::STRING_DELIM);
+
+    tokens.pop_front();
+
+    REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
+    CHECK(tokens.front().value() == "This is an example of a string");
+    tokens.pop_front();
+
+    REQUIRE(tokens.front().type() == simmips::TokenType::STRING_DELIM);
+
+    tokens.pop_front();
+    CHECK(tokens.front().type() == simmips::TokenType::EOL);
+
 }
 TEST_CASE("Tokenize equal 3", "[tokenize]")
 {
@@ -38,7 +64,7 @@ TEST_CASE("Tokenize function works correctly 10", "[tokenize]")
 {
     std::stringstream ss(")");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 2);
+    REQUIRE(tokens.size() == 1);
 }
 TEST_CASE("Tokenize function works correctly 11", "[tokenize]")
 {

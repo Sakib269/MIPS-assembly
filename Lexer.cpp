@@ -59,7 +59,14 @@ namespace simmips
 						push = true;
 						list.push_back(simmips::Token(simmips::TokenType::OPEN_PAREN, line_number, line.substr(i, 1)));
 					}
-					else if (line[i] == ')' && instring == false)
+					else if (line[i] == ')' && instring == false && paren <= 0)
+					{
+
+						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
+						return list;
+						break;
+					}
+					else if (line[i] == ')' && instring == false && paren > 0)
 					{
 
 						if (!temp.empty())
@@ -142,12 +149,18 @@ namespace simmips
 					else if (i == line.size() - 1)
 					{
 						temp += line[i];
-						if (!temp.empty()) 
+						if (!temp.empty())
 						{
 							list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, temp));
 							push = true;
 						}
-						
+
+					}
+					else if (paren < 0)
+					{
+						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
+						return list;
+						break;
 					}
 					else if (instring == false)
 					{
@@ -189,7 +202,7 @@ namespace simmips
 				commentmid = false;
 				comment = false;
 				continue;
-			}	
+			}
 			if (type != ERROR && !list.empty())
 			{
 				if (comment == true)
