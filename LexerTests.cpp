@@ -20,7 +20,7 @@ TEST_CASE("Tokenize function works correctly 10", "[tokenize]")
 {
     std::stringstream ss("# test of the basic instructions\n .data\nx: .word 1\ny:  .word 2\n.text\nmain:\n\nlw $t0, x\nlw $t1, y\nbeq $t0, $t0, next1\nnext1:\nbne $t0, $t1, next2\nnext2:\nblt $t0, $t1, next3\nnext3:");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 4);
+    REQUIRE(tokens.size() == 51);
 }
 TEST_CASE("Tokenize function works correctly 6", "[tokenize]")
 {

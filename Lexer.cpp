@@ -51,10 +51,6 @@ namespace simmips
 					{
 						break;
 					}
-					if (line[i] == '/t')
-					{
-
-					}
 
 					else if (line[i] == '(' && opening == false)
 					{
