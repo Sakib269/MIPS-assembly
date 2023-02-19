@@ -29,7 +29,7 @@ namespace simmips
 			if (line.empty() || line[0] == '#')
 			{
 				//comment = true;
-				line_number++;
+				//line_number++;
 				continue;
 			}
 			if (!line.empty())
@@ -41,10 +41,6 @@ namespace simmips
 					{
 						commentmid = true;
 						comment = true;
-						break;
-					}
-					if (line == " ")
-					{
 						break;
 					}
 					if (line.empty())
@@ -83,6 +79,12 @@ namespace simmips
 						close++;
 					}
 					else if (line[i] == ')' && closing == true && opening == false)
+					{
+						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
+						return list;
+						break;
+					}
+					else if (line[i] == ')' && closing == false && opening == false)
 					{
 						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
 						return list;

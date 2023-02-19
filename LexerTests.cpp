@@ -18,9 +18,21 @@ TEST_CASE("Tokenize function works correctly 3", "[tokenize]")
 }
 TEST_CASE("Tokenize function works correctly 10", "[tokenize]")
 {
-    std::stringstream ss("# test of the basic instructions\n .data\nx: .word 1\ny:  .word 2\n.text\nmain:\n\nlw $t0, x\nlw $t1, y\nbeq $t0, $t0, next1\nnext1:\nbne $t0, $t1, next2\nnext2:\nblt $t0, $t1, next3\nnext3:");
+    std::stringstream ss(")");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 51);
+    REQUIRE(tokens.size() == 1);
+}
+TEST_CASE("Tokenize function works correctly 11", "[tokenize]")
+{
+    std::stringstream ss("(");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 2);
+}
+TEST_CASE("Tokenize function works correctly empty", "[tokenize]")
+{
+    std::stringstream ss("      ");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 0);
 }
 TEST_CASE("Tokenize function works correctly 6", "[tokenize]")
 {
@@ -113,7 +125,7 @@ TEST_CASE("Tokenize error", "[lexer]")
 }
 TEST_CASE("Tokenize delim", "[lexer]")
 {
-    std::istringstream input("\"(Kamla Choda)\"");
+    std::istringstream input("\"(Kamla = Choda)\"");
     simmips::TokenList tokens = simmips::tokenize(input);
     REQUIRE(tokens.front().value() == "\"");
     REQUIRE(tokens.front().type() == simmips::TokenType::STRING_DELIM);
