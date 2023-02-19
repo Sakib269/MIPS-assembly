@@ -34,9 +34,6 @@ namespace simmips
 			}
 			if (!line.empty())
 			{
-				line_number++;
-
-
 				for (std::size_t i = 0; i < line.size(); ++i)
 				{
 					comment = false;
@@ -53,6 +50,10 @@ namespace simmips
 					if (line.empty())
 					{
 						break;
+					}
+					if (line[i] == '/t')
+					{
+
 					}
 
 					else if (line[i] == '(' && opening == false)
