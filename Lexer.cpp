@@ -62,7 +62,7 @@ namespace simmips
 						}
 						list.push_back(simmips::Token(simmips::TokenType::OPEN_PAREN, line_number, line.substr(i, 1)));
 					}
-					else if (line[i] == '(' && opening == true)
+					else if (line[i] == '(' && opening == true && instring == false)
 					{
 						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
 						return list;
