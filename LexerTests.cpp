@@ -6,9 +6,9 @@
 using namespace simmips;
 TEST_CASE("Tokenize function works correctly", "[tokenize]")
 {
-    std::stringstream ss("addi $1, $2, 10\nlw $2, 0($1)\nadd $3, $4, $5");
+    std::stringstream ss(".data\n\tLENGTH = 10\narray:\t.space LENGTH\nstr:\t.asciiz \"the (end)\"\n\t.text\nmain:\tlw $t0, array\n\tlw $t1, ($t0)");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 22);
+    REQUIRE(tokens.size() == 31);
 }
 TEST_CASE("Tokenize function works correctly 3", "[tokenize]")
 {
@@ -32,7 +32,7 @@ TEST_CASE("Tokenize function works correctly empty", "[tokenize]")
 {
     std::stringstream ss("\tkamla");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 0);
+    REQUIRE(tokens.size() == 2);
 }
 TEST_CASE("Tokenize function works correctly 6", "[tokenize]")
 {

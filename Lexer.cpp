@@ -48,11 +48,6 @@ namespace simmips
 						break;
 					}
 
-					if (line[i] == '\t') 
-					{
-
-					}
-
 					else if (line[i] == '(' && opening == false)
 					{
 						open++;
@@ -139,7 +134,7 @@ namespace simmips
 
 
 					}
-					else if (line[i] == ' ')
+					else if (line[i] == ' ' || line[i] == '\t')
 					{
 						type = STRING;
 						if (!temp.empty())
