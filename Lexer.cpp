@@ -12,8 +12,7 @@ namespace simmips
 		TokenList list;
 		bool opening = false;
 		bool closing = false;
-		int open = 0;
-		int close = 0;
+		int paren = 0;
 		bool commentmid = false;
 		bool comment = false;
 		bool instring = false;
@@ -50,9 +49,9 @@ namespace simmips
 						break;
 					}
 
-					else if (line[i] == '(' && opening == false && instring == false)
+					else if (line[i] == '(' && instring == false)
 					{
-						open++;
+						paren++;
 						closing = false;
 						opening = true;
 						if (!temp.empty())
@@ -62,13 +61,7 @@ namespace simmips
 						}
 						list.push_back(simmips::Token(simmips::TokenType::OPEN_PAREN, line_number, line.substr(i, 1)));
 					}
-					else if (line[i] == '(' && opening == true && instring == false)
-					{
-						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
-						return list;
-						break;
-					}
-					else if (line[i] == ')' && closing == false && opening == true && instring == false)
+					else if (line[i] == ')' && instring == false)
 					{
 						opening = false;
 						closing = true;
@@ -78,19 +71,7 @@ namespace simmips
 							temp.clear();
 						}
 						list.push_back(simmips::Token(simmips::TokenType::CLOSE_PAREN, line_number, line.substr(i, 1)));
-						close++;
-					}
-					else if (line[i] == ')' && closing == true && opening == false && instring == false)
-					{
-						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
-						return list;
-						break;
-					}
-					else if (line[i] == ')' && closing == false && opening == false && instring == false)
-					{
-						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
-						return list;
-						break;
+						paren--;
 					}
 					else if (line[i] == '"' && instring == false)
 					{
@@ -173,7 +154,13 @@ namespace simmips
 				return list;
 				break;
 			}
-			if (open != close)
+			if (paren > 0)
+			{
+				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
+				return list;
+				break;
+			}
+			if (paren < 0)
 			{
 				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
 				return list;

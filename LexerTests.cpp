@@ -12,15 +12,15 @@ TEST_CASE("Tokenize function works correctly", "[tokenize]")
 }
 TEST_CASE("Tokenize function works correctly -", "[tokenize]")
 {
-    std::stringstream ss("str\"asd\"");
+    std::stringstream ss("(foo(bar))");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 5);
+    REQUIRE(tokens.size() == 7);
 }
 TEST_CASE("Tokenize function works correctly -+", "[tokenize]")
 {
-    std::stringstream ss("asas\"st = ) r\"");
+    std::stringstream ss(".text\n  lw $t0,  ($t1\n)");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 5);
+    REQUIRE(tokens.size() == 8);
 }
 TEST_CASE("Tokenize function works correctly 3", "[tokenize]")
 {
@@ -32,13 +32,13 @@ TEST_CASE("Tokenize function works correctly 10", "[tokenize]")
 {
     std::stringstream ss(")");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 1);
+    REQUIRE(tokens.size() == 2);
 }
 TEST_CASE("Tokenize function works correctly 11", "[tokenize]")
 {
-    std::stringstream ss("(");
+    std::stringstream ss("(asdasdas");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 2);
+    REQUIRE(tokens.size() == 3);
 }
 TEST_CASE("Tokenize function works correctly empty", "[tokenize]")
 {
@@ -93,7 +93,7 @@ TEST_CASE("Tokenize error parenthesis", "[lexer]")
 {
     std::istringstream input("((");
     simmips::TokenList tokens = simmips::tokenize(input);
-    REQUIRE(tokens.size() == 2);
+    REQUIRE(tokens.size() == 3);
     REQUIRE(tokens.back().type() == simmips::TokenType::ERROR);
 
 }
