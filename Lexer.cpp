@@ -10,8 +10,6 @@ namespace simmips
 	TokenList tokenize(std::istream& input)        // asasdfasdasd"kamla"
 	{
 		TokenList list;
-		bool opening = false;
-		bool closing = false;
 		int paren = 0;
 		bool commentmid = false;
 		bool comment = false;
@@ -52,8 +50,6 @@ namespace simmips
 					else if (line[i] == '(' && instring == false)
 					{
 						paren++;
-						closing = false;
-						opening = true;
 						if (!temp.empty())
 						{
 							list.push_back(simmips::Token(type, line_number, temp));
@@ -63,8 +59,7 @@ namespace simmips
 					}
 					else if (line[i] == ')' && instring == false)
 					{
-						opening = false;
-						closing = true;
+
 						if (!temp.empty())
 						{
 							list.push_back(simmips::Token(type, line_number, temp));
@@ -76,21 +71,21 @@ namespace simmips
 					else if (line[i] == '"' && instring == false)
 					{
 						instring = true;
-						
+
 						if (!temp.empty())
 						{
 							list.push_back(simmips::Token(type, line_number, temp));
 							temp.clear();
 						}
-						list.push_back(simmips::Token(STRING_DELIM, line_number,"\""));
+						list.push_back(simmips::Token(STRING_DELIM, line_number, "\""));
 						j = i + 1;
-					 
+
 
 					}
 					else if (line[i] == '"' && instring == true)
 					{
 						instring = false;
-						list.push_back(simmips::Token(type, line_number, line.substr(j,i-j)));
+						list.push_back(simmips::Token(type, line_number, line.substr(j, i - j)));
 						list.push_back(simmips::Token(STRING_DELIM, line_number, "\""));
 					}
 					else if (line[i] == '=' && instring == false)
@@ -140,7 +135,7 @@ namespace simmips
 						temp += line[i];
 						list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, temp));
 					}
-					else if(instring == false)
+					else if (instring == false)
 					{
 						temp += line[i];
 					}
