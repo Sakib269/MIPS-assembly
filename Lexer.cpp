@@ -7,7 +7,7 @@
 namespace simmips
 {
 
-	TokenList tokenize(std::istream& input)
+	TokenList tokenize(std::istream& input)        // asasdfasdasd"kamla"
 	{
 		TokenList list;
 		bool opening = false;
@@ -16,6 +16,8 @@ namespace simmips
 		int close = 0;
 		bool commentmid = false;
 		bool comment = false;
+		bool instring = false;
+		int j = 0;
 
 		// Keep track of the line number
 		size_t line_number = 1;
@@ -48,7 +50,7 @@ namespace simmips
 						break;
 					}
 
-					else if (line[i] == '(' && opening == false)
+					else if (line[i] == '(' && opening == false && instring == false)
 					{
 						open++;
 						closing = false;
@@ -66,7 +68,7 @@ namespace simmips
 						return list;
 						break;
 					}
-					else if (line[i] == ')' && closing == false && opening == true)
+					else if (line[i] == ')' && closing == false && opening == true && instring == false)
 					{
 						opening = false;
 						closing = true;
@@ -78,41 +80,39 @@ namespace simmips
 						list.push_back(simmips::Token(simmips::TokenType::CLOSE_PAREN, line_number, line.substr(i, 1)));
 						close++;
 					}
-					else if (line[i] == ')' && closing == true && opening == false)
+					else if (line[i] == ')' && closing == true && opening == false && instring == false)
 					{
 						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
 						return list;
 						break;
 					}
-					else if (line[i] == ')' && closing == false && opening == false)
+					else if (line[i] == ')' && closing == false && opening == false && instring == false)
 					{
 						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Did not close paren."));
 						return list;
 						break;
 					}
-					else if (line[i] == '"')
+					else if (line[i] == '"' && instring == false)
 					{
-						list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, "\""));
-						std::string literal;
-
-						++i; // skip the opening delimiter
-						while (i < line.size() && line[i] != '"')
+						instring = true;
+						
+						if (!temp.empty())
 						{
-							literal += line[i];
-							++i;
-							if (i == line.size())
-							{
-								list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Missing ending delimiter for string literal"));
-								break;
-
-							}
-
+							list.push_back(simmips::Token(type, line_number, temp));
+							temp.clear();
 						}
+						list.push_back(simmips::Token(STRING_DELIM, line_number,"\""));
+						j = i + 1;
+					 
 
-						list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, literal));
-						list.push_back(simmips::Token(simmips::TokenType::STRING_DELIM, line_number, "\""));
 					}
-					else if (line[i] == '=')
+					else if (line[i] == '"' && instring == true)
+					{
+						instring = false;
+						list.push_back(simmips::Token(type, line_number, line.substr(j,i-j)));
+						list.push_back(simmips::Token(STRING_DELIM, line_number, "\""));
+					}
+					else if (line[i] == '=' && instring == false)
 					{
 						if (!temp.empty())
 						{
@@ -122,7 +122,7 @@ namespace simmips
 						type = simmips::TokenType::EQUAL;
 						list.push_back(simmips::Token(type, line_number, line.substr(i, 1)));
 					}
-					else if (line[i] == ',')
+					else if (line[i] == ',' && instring == false)
 					{
 						if (!temp.empty())
 						{
@@ -145,14 +145,6 @@ namespace simmips
 
 
 					}
-
-
-					else if (line[i] == '=')
-					{
-						type = simmips::TokenType::EQUAL;
-						list.push_back(simmips::Token(type, line_number, line.substr(i, i)));
-
-					}
 					else if (line[i] == ',')
 					{
 						if (!temp.empty())
@@ -167,7 +159,7 @@ namespace simmips
 						temp += line[i];
 						list.push_back(simmips::Token(simmips::TokenType::STRING, line_number, temp));
 					}
-					else
+					else if(instring == false)
 					{
 						temp += line[i];
 					}
@@ -175,9 +167,16 @@ namespace simmips
 
 				}
 			}
+			if (instring == true)
+			{
+				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "No matching quotations."));
+				return list;
+				break;
+			}
 			if (open != close)
 			{
 				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
+				return list;
 				break;
 			}
 			if (commentmid == true)
