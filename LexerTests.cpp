@@ -183,3 +183,10 @@ TEST_CASE("Tokenize delim", "[lexer]")
     REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
     REQUIRE(tokens.size() == 4);
 }
+TEST_CASE("Tokenize equak", "[lexer]")
+{
+    std::istringstream input("Shad =");
+    simmips::TokenList tokens = simmips::tokenize(input);
+    REQUIRE(tokens.back().type() == simmips::TokenType::ERROR);
+    REQUIRE(tokens.size() == 3);
+}

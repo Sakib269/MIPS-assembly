@@ -34,7 +34,7 @@ namespace simmips
 			}
 			if (line.empty())
 			{
-				
+
 				line_number++;
 				continue;
 			}
@@ -62,7 +62,7 @@ namespace simmips
 					else if (line[i] == ')' && instring == false && paren <= 0)
 					{
 
-						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
+						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error:Parens aint matching."));
 						return list;
 						break;
 					}
@@ -147,40 +147,47 @@ namespace simmips
 					}
 					else if (paren < 0)
 					{
-						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
+						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error:Parens aint matching."));
 						return list;
 						break;
 					}
 					else if (line[i] == '#' && instring == false)
 					{
-					commentmid = true;
-					comment = true;
-					break;
+						commentmid = true;
+						comment = true;
+						break;
 					}
 					else if (instring == false)
 					{
 						temp += line[i];
 					}
-					
+
 
 
 				}
 			}
+			if (!list.empty() && list.back().type() == EQUAL)
+			{
+				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "No string after Equal line"));
+				return list;
+				break;
+
+			}
 			if (instring == true)
 			{
-				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "No matching quotations."));
+				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error:No matching quotations."));
 				return list;
 				break;
 			}
 			if (paren > 0)
 			{
-				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
+				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error:Parens aint matching."));
 				return list;
 				break;
 			}
 			if (paren < 0)
 			{
-				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Parens aint matching."));
+				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error:Parens aint matching."));
 				return list;
 				break;
 			}
