@@ -26,9 +26,15 @@ namespace simmips
 		{
 			simmips::TokenType type = simmips::TokenType::STRING;
 			std::string temp = "";
-			if (line.empty() || line[0] == '#')
+			if (line[0] == '#')
 			{
 				comment = true;
+				//line_number++;
+				continue;
+			}
+			if (line.empty())
+			{
+				
 				//line_number++;
 				continue;
 			}
@@ -37,12 +43,6 @@ namespace simmips
 				for (std::size_t i = 0; i < line.size(); ++i)
 				{
 					comment = false;
-					if (line[i] == '#')
-					{
-						commentmid = true;
-						comment = true;
-						break;
-					}
 					if (line.empty())
 					{
 						break;
@@ -118,8 +118,7 @@ namespace simmips
 							list.push_back(simmips::Token(type, line_number, temp));
 							temp.clear();
 						}
-						type = simmips::TokenType::SEP;
-						list.push_back(simmips::Token(type, line_number, ","));
+						list.push_back(simmips::Token(SEP, line_number, ","));
 						push = true;
 
 
@@ -135,16 +134,6 @@ namespace simmips
 						}
 
 
-					}
-					else if (line[i] == ',')
-					{
-						if (!temp.empty())
-						{
-							list.push_back(simmips::Token(STRING, line_number, temp));
-							temp.clear();
-						}
-						list.push_back(simmips::Token(SEP, line_number, line.substr(i, i)));
-						push = true;
 					}
 					else if (i == line.size() - 1)
 					{
@@ -162,10 +151,17 @@ namespace simmips
 						return list;
 						break;
 					}
+					else if (line[i] == '#' && instring == false)
+					{
+					commentmid = true;
+					comment = true;
+					break;
+					}
 					else if (instring == false)
 					{
 						temp += line[i];
 					}
+					
 
 
 				}
@@ -196,14 +192,7 @@ namespace simmips
 				push = false;
 				continue;
 			}
-			if (commentmid == true && list.empty())
-			{
-				list.push_back(simmips::Token(simmips::TokenType::EOL, line_number));
-				commentmid = false;
-				comment = false;
-				continue;
-			}
-			if (type != ERROR && !list.empty())
+			if (type != ERROR && !list.empty() && push == true)
 			{
 				if (comment == true)
 				{

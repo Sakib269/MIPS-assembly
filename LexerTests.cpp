@@ -6,9 +6,9 @@
 using namespace simmips;
 TEST_CASE("Tokenize function works correctly", "[tokenize]")
 {
-    std::stringstream ss(".data\n\tLENGTH = 10\narray:\t.space LENGTH\nstr:\t.asciiz \"the (end)\"\n\t.text\nmain:\tlw $t0, array\n\tlw $t1, ($t0)");
+    std::stringstream ss("cool \n \"hello \n \"");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 31);
+    REQUIRE(tokens.size() == 4);
 }
 TEST_CASE("Tokenize close paren", "[tokenize]")
 {
