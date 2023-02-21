@@ -16,6 +16,12 @@ TEST_CASE("Tokenize close paren", "[tokenize]")
     simmips::TokenList tokens = simmips::tokenize(ss);
     REQUIRE(tokens.size() == 1);
 }
+TEST_CASE("Tokenize nested paren", "[tokenize]")
+{
+    std::stringstream ss("sad(kamla(achoda))");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.size() == 8);
+}
 
 TEST_CASE("Tokenize string delimiter 2", "[lexer]")
 {
@@ -100,6 +106,7 @@ TEST_CASE("Tokenize function works correctly 2", "[tokenize]")
 {
     std::stringstream ss("# comment \nfoo # foo comment \n# another comment \n \"not a comment\"");
     simmips::TokenList tokens = simmips::tokenize(ss);
+    tokens.back().line();
     REQUIRE(tokens.size() == 6);
 }
 
@@ -110,8 +117,8 @@ TEST_CASE("Tokenize string delimiter", "[lexer]")
     REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
 
     REQUIRE(tokens.size() == 5);
-   // REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
-   //REQUIRE(tokens.front().value() == "\"");
+    REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
+    REQUIRE(tokens.front().value() == "This");
 }
 TEST_CASE("Tokenize open parenthesis", "[lexer]")
 {

@@ -29,13 +29,13 @@ namespace simmips
 			if (line[0] == '#')
 			{
 				comment = true;
-				//line_number++;
+				line_number++;
 				continue;
 			}
 			if (line.empty())
 			{
 				
-				//line_number++;
+				line_number++;
 				continue;
 			}
 			if (!line.empty())
@@ -190,6 +190,7 @@ namespace simmips
 				commentmid = false;
 				comment = false;
 				push = false;
+				line_number++;
 				continue;
 			}
 			if (type != ERROR && !list.empty() && push == true)
