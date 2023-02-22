@@ -6,9 +6,9 @@
 using namespace simmips;
 TEST_CASE("Tokenize function works correctly", "[tokenize]")
 {
-    std::stringstream ss("\n\n This works");
+    std::stringstream ss(".data\n  reg1 = 1\n  REG2 = 2\n  MEM3 = -3");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 3);
+    REQUIRE(tokens.size() == 14);
 }
 TEST_CASE("Tokenize close paren", "[tokenize]")
 {
@@ -178,7 +178,6 @@ TEST_CASE("Tokenize delim", "[lexer]")
 {
     std::istringstream input("\"(Kamla = Choda)\"");
     simmips::TokenList tokens = simmips::tokenize(input);
-    REQUIRE(tokens.front().value() == "\"");
     REQUIRE(tokens.front().type() == simmips::TokenType::STRING_DELIM);
     REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
     REQUIRE(tokens.size() == 4);
