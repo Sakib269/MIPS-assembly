@@ -57,7 +57,7 @@ namespace simmips
 							temp.clear();
 						}
 						push = true;
-						list.push_back(simmips::Token(simmips::TokenType::OPEN_PAREN, line_number, line.substr(i, 1)));
+						list.push_back(simmips::Token(simmips::TokenType::OPEN_PAREN, line_number, "("));
 					}
 					else if (line[i] == ')' && instring == false && paren <= 0)
 					{
@@ -108,7 +108,7 @@ namespace simmips
 							temp.clear();
 						}
 						type = simmips::TokenType::EQUAL;
-						list.push_back(simmips::Token(type, line_number, line.substr(i, 1)));
+						list.push_back(simmips::Token(type, line_number, "="));
 						push = true;
 					}
 					else if (line[i] == ',' && instring == false)
@@ -151,6 +151,10 @@ namespace simmips
 						return list;
 						break;
 					}
+					else if (instring == true && line[i] == '\n')
+					{
+						
+					}
 					else if (line[i] == '#' && instring == false)
 					{
 						commentmid = true;
@@ -165,13 +169,6 @@ namespace simmips
 
 
 				}
-			}
-			if (!list.empty() && list.back().type() == EQUAL)
-			{
-				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "No string after Equal line"));
-				return list;
-				break;
-
 			}
 			if (instring == true)
 			{

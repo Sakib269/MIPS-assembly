@@ -6,9 +6,9 @@
 using namespace simmips;
 TEST_CASE("Tokenize function works correctly", "[tokenize]")
 {
-    std::stringstream ss("cool \n \"hello \n \"");
+    std::stringstream ss("\n\n This works");
     simmips::TokenList tokens = simmips::tokenize(ss);
-    REQUIRE(tokens.size() == 4);
+    REQUIRE(tokens.size() == 3);
 }
 TEST_CASE("Tokenize close paren", "[tokenize]")
 {
@@ -187,6 +187,6 @@ TEST_CASE("Tokenize equak", "[lexer]")
 {
     std::istringstream input("Shad =");
     simmips::TokenList tokens = simmips::tokenize(input);
-    REQUIRE(tokens.back().type() == simmips::TokenType::ERROR);
+    REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
     REQUIRE(tokens.size() == 3);
 }
