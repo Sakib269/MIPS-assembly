@@ -69,7 +69,7 @@ namespace simmips
 					else if (line[i] == ')' && instring == false && paren <= 0)
 					{
 
-						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error:Parens aint matching."));
+						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Parens aint matching."));
 						return list;
 						break;
 					}
@@ -179,19 +179,19 @@ namespace simmips
 			}
 			if (instring == true)
 			{
-				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error:No matching quotations."));
+				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: No matching quotations."));
 				return list;
 				break;
 			}
 			if (paren > 0)
 			{
-				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error:Parens aint matching."));
+				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Parens aint matching."));
 				return list;
 				break;
 			}
 			if (paren < 0)
 			{
-				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error:Parens aint matching."));
+				list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error: Parens aint matching."));
 				return list;
 				break;
 			}
