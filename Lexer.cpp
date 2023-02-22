@@ -1,6 +1,7 @@
 #include <istream>
 #include <string>
 #include <cctype>
+#include <sstream>
 #include "Lexer.hpp"
 #include "Token.hpp"
 
@@ -24,6 +25,9 @@ namespace simmips
 		std::string line;
 		while (std::getline(input, line))
 		{
+			std::stringstream a;
+			a << line_number;
+			std::string str = a.str();
 			simmips::TokenType type = simmips::TokenType::STRING;
 			std::string temp = "";
 			if (line[0] == '#')
@@ -42,6 +46,9 @@ namespace simmips
 			{
 				for (std::size_t i = 0; i < line.size(); ++i)
 				{
+					std::stringstream a;
+					a << line_number;
+					std::string str = a.str();
 					comment = false;
 					if (line.empty())
 					{
@@ -147,7 +154,7 @@ namespace simmips
 					}
 					else if (paren < 0)
 					{
-						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number, "Error:Parens aint matching."));
+					list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number));
 						return list;
 						break;
 					}
