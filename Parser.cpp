@@ -78,7 +78,7 @@ namespace simmips
 
 	ParseError parse(const TokenList& tokens)
 	{
-		InputValue input = InputValue::END;
+		//InputValue input = InputValue::END;
 		ParseError error;
 		if (tokens.empty()) {
 			error.set("No tokens to parse.");
