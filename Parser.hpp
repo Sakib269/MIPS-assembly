@@ -10,7 +10,7 @@
 
 namespace simmips
 {
-
+	
 
 	/// Class to hold the error code from parsing.
 	///
