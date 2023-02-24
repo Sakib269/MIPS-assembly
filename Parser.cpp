@@ -84,7 +84,7 @@ namespace simmips
 			error.set("No tokens to parse.");
 			return error;
 		}
-		if (tokens.front().value() == ".data")
+		/*if (tokens.front().value() == ".data")
 		{
 			StateType state = DECLARATION;
 			auto it = tokens.begin();
@@ -93,10 +93,6 @@ namespace simmips
 
 				InputValue input = classify(it, tokens.end());
 				++it;
-				if (input == InputValue::EOT)
-				{
-					state = HALT;
-				}
 				switch (state)
 					
 				{
@@ -209,7 +205,7 @@ namespace simmips
 				error.set("Error occurred.");
 				return error;
 			}
-		}
+		}*/
 		if (tokens.front().value() != ".text")
 		{
 			error.set("No tokens to parse.");
