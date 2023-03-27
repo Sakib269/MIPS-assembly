@@ -180,6 +180,7 @@ namespace simmips
 							state = ERR;
 							break;
 						}
+						break;
 					}
 
 				case CHOICE:
@@ -217,12 +218,6 @@ namespace simmips
 						break;
 
 					}
-					if (it->type() != EOL)
-					{
-						state = ERR;
-						break;
-					}
-
 				case CONSTANT:
 					if (it == tokens.end())
 					{
@@ -292,11 +287,7 @@ namespace simmips
 						it++;
 						break;
 					}
-					if (it->type() != EOL)
-					{
-						state = ERR;
-						break;
-					}
+					
 
 				case LAYOUT:
 
