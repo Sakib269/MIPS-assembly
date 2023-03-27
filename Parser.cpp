@@ -7,7 +7,7 @@
 
 namespace simmips
 {
-	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, INT_LAYOUT, STRING_LAYOUT, INTEGER, HALT, ERR };
+	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, HALT, ERR };
 	void ParseError::set(const std::string& message)
 	{
 		// Set the error message.
@@ -100,7 +100,7 @@ namespace simmips
 		{
 			return false;
 		}
-		for (int i = 1; i < it->value().size(); i++)
+		for (size_t i = 1; i < it->value().size(); i++)
 		{
 			if (!isalnum(it->value()[i]))
 			{
@@ -116,7 +116,7 @@ namespace simmips
 		// Check that the following token is an integer
 		++it;
 
-		for (int i = 0; i < it->value().size(); i++)
+		for (size_t i = 0; i < it->value().size(); i++)
 		{
 			if (!isdigit(it->value()[i]))
 			{
@@ -211,10 +211,6 @@ namespace simmips
 					{
 						state = ERR;
 
-					}
-					else if (it->type() != EOL)
-					{
-						state = ERR;
 					}
 
 				case CONSTANT:
@@ -472,15 +468,18 @@ namespace simmips
 					{
 						state = ERR;
 					}
+				case ERR:
+
+
+					break;
+
+
+				case HALT:
+					break;
 
 				};
 
 			} while ((state != ERR) && (state != HALT));
-			if (state == ERR)
-			{
-				error.set("Error occurred.");
-				return error;
-			}
 		}
 		/*if (tokens.front().value() != ".text" && state != HALT)
 		{
