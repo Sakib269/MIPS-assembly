@@ -7,6 +7,7 @@
 #include <utility>
 #include <iostream>	
 #include <list>
+#include "VirtualMachine.hpp"
 
 namespace simmips
 {
@@ -29,6 +30,7 @@ namespace simmips
 		/// returns empty string otherwise
 		std::string message();
 
+		
 	private:
 		std::string error_message;
 	};

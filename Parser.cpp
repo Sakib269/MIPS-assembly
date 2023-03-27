@@ -7,8 +7,7 @@
 
 namespace simmips
 {
-	enum StateType { DECLARATION, CONSTANT, LABEL, LAYOUT, INT_LAYOUT, STRING_LAYOUT, INTEGER, HALT, ERR };
-	enum class InputValue { OPEN, CLOSE, OPERATOR, NUMBER, EOT, END };
+	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, INT_LAYOUT, STRING_LAYOUT, INTEGER, HALT, ERR };
 	void ParseError::set(const std::string& message)
 	{
 		// Set the error message.
@@ -35,167 +34,444 @@ namespace simmips
 	{
 		return !s.empty() && std::all_of(s.begin(), s.end(), ::isdigit);
 	}
-	InputValue classify(TokenList::const_iterator it, TokenList::const_iterator end) {
-
-		InputValue input = InputValue::EOT;
-
-		if (it == end) {
-			input = InputValue::EOT;
-		}
-		else if (it->type() == simmips::TokenType::OPEN_PAREN) {
-			input = InputValue::OPEN;
-		}
-		else if (it->type() == simmips::TokenType::CLOSE_PAREN) {
-			input = InputValue::CLOSE;
-		}
-		else if (it->type() == TokenType::STRING)
-		{
-			if (isOp(it->value())) {
-				input = InputValue::OPERATOR;
-			}
-		}
-		else if ((it->type() == TokenType::STRING) && isNumber(it->value()))
-		{
-			input = InputValue::NUMBER;
-		}
-		else if ((it->type() == TokenType::EOL))
-		{
-			input = InputValue::END;
-		}
-
-
-		return input;
-	}
 	bool isAlphaNumeric(const std::string& str)
 	{
-		auto it = std::find_if(str.begin(), str.end(), [](char const& c) {
-			return !isalnum(c);
+		auto it = std::find_if(str.begin(), str.end(), [](char const& c)
+			{
+				return !isalnum(c);
 			});
 
 		return it == str.end();
 	}
 
+	bool is_int_layout(const TokenList::const_iterator& it)
+	{
+		if ((it->value() == ".word" || it->value() == ".half" || it->value() == ".byte" || it->value() == ".space")) {
+			return true;
+		}
+		return false;
+	}
+	bool is_string_layout(const TokenList::const_iterator& it)
+	{
+		if ((it->value() == ".ascii" || it->value() == ".asciiz"))
+		{
+			return true;
+		}
+		return false;
+	}
+	bool is_label(const TokenList::const_iterator& it) {
+
+		const Token& token = *it;
+
+		// Check if the token is an identifier
+		if (token.type() != simmips::TokenType::STRING)
+		{
+			return false;
+		}
+
+		const std::string& identifier = token.value();
+
+		// Check if the identifier ends with a colon
+		if (identifier.empty() || identifier.back() != ':') {
+			return false;
+		}
+
+		// Check that all characters in the identifier are either digits or alphabets
+		for (char c : identifier.substr(0, identifier.size() - 1)) {
+			if (!std::isalnum(c)) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+	bool is_constant(TokenList::const_iterator& it, const TokenList::const_iterator& end) {
+		if (it == end) {
+			return false;
+		}
+
+		// Check that the first token is an alpha
+		if (it->type() != TokenType::STRING) {
+			return false;
+		}
+
+		// Check that the following tokens are alpha or digit until EQUAL is found
+		if (!isalpha(it->value()[0]))
+		{
+			return false;
+		}
+		for (int i = 1; i < it->value().size(); i++)
+		{
+			if (!isalnum(it->value()[i]))
+			{
+				return false;
+			}
+		}
+		it++;
+		// Check that EQUAL is found
+		if (it == end || it->type() != TokenType::EQUAL) {
+			return false;
+		}
+
+		// Check that the following token is an integer
+		++it;
+
+		for (int i = 0; i < it->value().size(); i++)
+		{
+			if (!isdigit(it->value()[i]))
+			{
+				return false;
+			}
+		}
+
+		// The token matches the constant format
+		return true;
+	}
+	bool inRange(unsigned low, unsigned high, unsigned x)
+	{
+		return (low <= x && x <= high);
+	}
 
 	ParseError parse(const TokenList& tokens)
 	{
 		//InputValue input = InputValue::END;
 		ParseError error;
+		bool sin = false;
+		int k = 0;
+		std::string j = "";
 		if (tokens.empty()) {
-			error.set("No tokens to parse.");
+			error.set("Error: 1 : No lines to parse");
 			return error;
 		}
-		/*if (tokens.front().value() == ".data")
+		if (tokens.front().value() == ".data")
 		{
 			StateType state = DECLARATION;
 			auto it = tokens.begin();
 			do
 			{
 
-				InputValue input = classify(it, tokens.end());
-				++it;
 				switch (state)
-					
+
 				{
 				case DECLARATION:
 					if (it->value() == ".data")
 					{
 						it++;
 					}
-					if (it->value().back() == ':')
+					if (it->type() != EOL)
+					{
+						error.set("No tokens to parse.");
+						return error;
+					}
+					else if (it->type() == EOL)
 					{
 						it++;
-						if (it->type() == EOL)
-						{
-							it--;
-							state = LABEL;
-							break;
-						}
-						if (it->value() == ".word" || ".half" || ".byte" || ".space" || ".ascii" || ".asciiz")
-						{
-							it--;
-							state = LAYOUT;
-							break;
-						}
-
+						state = CHOICE;
 					}
-					if (isAlphaNumeric(it->value()))
+					else if (it == tokens.end())
 					{
-						state = CONSTANT;
+						state = HALT;
 						break;
 					}
 					else
 					{
+						state = ERR;
+						break;
+					}
+
+				case CHOICE:
+					if (it == tokens.end())
+					{
 						state = HALT;
+						break;
+					}
+					if (is_label(it))
+					{
+						state = LABEL;
+						it++;
+						break;
+					}
+					if (is_int_layout(it) || is_string_layout(it))
+					{
+						state = LAYOUT;
+						it++;
+						break;
+					}
+					if (is_constant(it, tokens.end()))
+					{
+						state = CONSTANT;
+						it++;
+						break;
+					}
+					else if (std::next(it)->type() == EOL)
+					{
+						it++;
+					}
+					else if (it->type() != EOL)
+					{
+						state = ERR;
+
+					}
+					else if (it->type() != EOL)
+					{
+						state = ERR;
 					}
 
 				case CONSTANT:
-					if (!isalpha(it->value().front()) && !isAlphaNumeric(it->value()))
+					if (it == tokens.end())
 					{
-						state = ERR;
-						error.set("Error: ");
-						return error;
+						state = HALT;
 						break;
 					}
-					if (isalpha(it->value().front()) && isAlphaNumeric(it->value()))
+					if (is_int_layout(it) || is_string_layout(it))
+					{
+						state = LAYOUT;
+						it++;
+						break;
+					}
+					if (is_constant(it, tokens.end()))
+					{
+						state = CONSTANT;
+						it++;
+						break;
+					}
+					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					{
+						state = CHOICE;
+						it++;
+						break;
+					}
+					else if (std::next(it)->type() == EOL)
 					{
 						it++;
-						if (it->type() != EQUAL)
+					}
+					else if (it->type() != EOL)
+					{
+						state = ERR;
+
+					}
+				case LABEL:
+					if (it == tokens.end())
+					{
+						state = HALT;
+						break;
+					}
+					if (is_label(it))
+					{
+						state = LABEL;
+						it++;
+						break;
+					}
+					if (is_int_layout(it) || is_string_layout(it))
+					{
+						state = LAYOUT;
+						break;
+					}
+					if (is_constant(it, tokens.end()))
+					{
+						state = CONSTANT;
+						it++;
+						break;
+					}
+					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					{
+						state = CHOICE;
+						it++;
+						break;
+					}
+					else if (std::next(it)->type() == EOL)
+					{
+						it++;
+					}
+					else if (it->type() != EOL)
+					{
+						state = ERR;
+					}
+
+				case LAYOUT:
+
+
+					if (it->value() == ".word")
+					{
+						do
 						{
-							state = ERR;
-						}
-						if (it->type() == EQUAL)
-						{
+
+
 							it++;
-							if (!isNumber(it->value()))
+							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
-								state = ERR;
-								error.set("Error in constant.");
-								return error;
-								break;
+								sin = true;
 							}
-							if (isNumber(it->value()))
+							if (sin == true)
 							{
-								it++;
-								if (it->type() == EOL)
+								k = std::stoi(it->value());
+								if (!inRange(-2147483648, 2147483647, k))
 								{
-									state = DECLARATION;
-									break;
-								}
-								if (it->type() != EOL)
-								{
-									error.set("Error in constant.");
-									return error;
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + "Invalid int value");
 									state = ERR;
 									break;
 								}
 							}
+							else if (sin == false)
+							{
+								if (!inRange(0, 4294967295, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + "Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							it++;
+
+						} while (it->type() != EOL);
+					}
+					else if (it->value() == ".half")
+					{
+						do
+						{
+
+
+							it++;
+							if (it->value()[0] == '+' || (it->value()[0] == '-'))
+							{
+								sin = true;
+							}
+							if (sin == true)
+							{
+								k = std::stoi(it->value());
+								if (!inRange(-32768, 32767, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + "Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							else if (sin == false)
+							{
+								if (!inRange(0, 65535, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + "Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							it++;
+						} while (it->type() != EOL);
+					}
+					else if (it->value() == ".byte")
+					{
+						do
+						{
+
+
+							it++;
+							if (it->value()[0] == '+' || (it->value()[0] == '-'))
+							{
+								sin = true;
+							}
+							if (sin == true)
+							{
+								k = std::stoi(it->value());
+								if (!inRange(-128, 127, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + "Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							else if (sin == false)
+							{
+								if (!inRange(0, 255, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + "Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							it++;
+						} while (it->type() != EOL);
+					}
+					else if (it->value() == ".space")
+					{
+						do
+						{
+
+
+							it++;
+							if (it->value()[0] == '+' || (it->value()[0] == '-'))
+							{
+								sin = true;
+							}
+							if (sin == true)
+							{
+								k = std::stoi(it->value());
+								if (!inRange(-2147483648, 2147483647, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + "Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							else if (sin == false)
+							{
+								if (!inRange(0, 4294967295, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + "Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							it++;
+						} while (it->type() != EOL);
+					}
+					else if (it->value() == ".ascii")
+					{
+						it++;
+						if (it->type() != STRING_DELIM)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + "Invalid int value");
+							state = ERR;
+							break;
 						}
 					}
-				case LABEL:
-					if (!isalpha(it->value().front()) && !isAlphaNumeric(it->value()))
+					else if (it->value() == ".asciiz")
 					{
-						state = ERR;
-						error.set("Error: ");
-						return error;
+						it++;
+						if (it->type() != STRING_DELIM)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + "Invalid int value");
+							state = ERR;
+							break;
+						}
+					}
+					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					{
+						state = CHOICE;
+						it++;
 						break;
 					}
-					if (isalpha(it->value().front()) && isAlphaNumeric(it->value()))
+					else if (it->type() == SEP)
 					{
-						if (it->type() == EOL)
-						{
-
-							state = DECLARATION;
-							break;
-						}
-						if (it->type() != EOL)
-						{
-							state = LAYOUT;
-							break;
-						}
+						it++;
 					}
-				case LAYOUT:
-
-					state = HALT;
+					else if (std::next(it)->type() == EOL)
+					{
+						it++;
+					}
+					else if (it->type() != EOL)
+					{
+						state = ERR;
+					}
 
 				};
 
@@ -205,12 +481,13 @@ namespace simmips
 				error.set("Error occurred.");
 				return error;
 			}
-		}*/
-		if (tokens.front().value() != ".text")
+		}
+		/*if (tokens.front().value() != ".text" && state != HALT)
 		{
 			error.set("No tokens to parse.");
-		}
-		return ParseError();
+		}*/
+		return error;
 	}
+
 
 } // namespace si
