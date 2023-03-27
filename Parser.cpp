@@ -134,7 +134,6 @@ namespace simmips
 
 	ParseError parse(const TokenList& tokens)
 	{
-		//InputValue input = InputValue::END;
 		ParseError error;
 		bool sin = false;
 		int k = 0;
