@@ -182,7 +182,7 @@ namespace simmips
 						}
 						break;
 					}
-
+					break;
 				case CHOICE:
 					if (it == tokens.end())
 					{
@@ -218,6 +218,7 @@ namespace simmips
 						break;
 
 					}
+					break;
 				case CONSTANT:
 					if (it == tokens.end())
 					{
@@ -253,6 +254,7 @@ namespace simmips
 						break;
 
 					}
+					break;
 				case LABEL:
 					if (it == tokens.end())
 					{
@@ -287,7 +289,7 @@ namespace simmips
 						it++;
 						break;
 					}
-					
+					break;
 
 				case LAYOUT:
 
@@ -476,6 +478,7 @@ namespace simmips
 						state = ERR;
 						break;
 					}
+					break;
 				case ERR:
 					break;
 				case HALT:
