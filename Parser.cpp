@@ -157,29 +157,28 @@ namespace simmips
 					if (it->value() == ".data")
 					{
 						it++;
-						if (it->type() != EOL)
-						{
-							error.set("Error:" + j + ":" + "Invalid int value");
-							state = ERR;
-							return error;
-							break;
-						}
-						else if (it->type() == EOL)
-						{
-							it++;
-							state = CHOICE;
-							break;
-						}
-						else if (it == tokens.end())
-						{
-							state = HALT;
-							break;
-						}
-						else
-						{
-							state = ERR;
-							break;
-						}
+					}
+					if (it->type() == EOL)
+					{
+						it++;
+						state = CHOICE;
+						break;
+					}
+					else if (it->type() != EOL)
+					{
+						error.set("Error:" + j + ":" + "Invalid parse");
+						return error;
+						state = ERR;
+						break;
+					}
+					else if (it == tokens.end())
+					{
+						state = HALT;
+						break;
+					}
+					else
+					{
+						state = ERR;
 						break;
 					}
 					break;
@@ -207,16 +206,14 @@ namespace simmips
 						it++;
 						break;
 					}
-					if (std::next(it)->type() == EOL)
+					else if (std::next(it)->type() == EOL)
 					{
 						it++;
-						break;
 					}
-					if (it->type() != EOL)
+					else if (it->type() != EOL)
 					{
 						state = ERR;
 						break;
-
 					}
 					break;
 				case CONSTANT:
@@ -243,12 +240,11 @@ namespace simmips
 						it++;
 						break;
 					}
-					if (std::next(it)->type() == EOL)
+					else if (std::next(it)->type() == EOL)
 					{
 						it++;
-						break;
 					}
-					if (it->type() != EOL)
+					else if (it->type() != EOL)
 					{
 						state = ERR;
 						break;
@@ -284,13 +280,16 @@ namespace simmips
 						it++;
 						break;
 					}
-					if (std::next(it)->type() == EOL)
+					else if (std::next(it)->type() == EOL)
 					{
 						it++;
+					}
+					else if (it->type() != EOL)
+					{
+						state = ERR;
 						break;
 					}
 					break;
-
 				case LAYOUT:
 
 
@@ -301,13 +300,14 @@ namespace simmips
 
 
 							it++;
+							k = std::stoi(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
 							}
 							if (sin == true)
 							{
-								k = std::stoi(it->value());
+								
 								if (!inRange(-2147483648, 2147483647, k))
 								{
 									j = std::to_string(it->line());
@@ -337,13 +337,14 @@ namespace simmips
 
 
 							it++;
+							k = std::stoi(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
 							}
 							if (sin == true)
 							{
-								k = std::stoi(it->value());
+								
 								if (!inRange(-32768, 32767, k))
 								{
 									j = std::to_string(it->line());
@@ -372,13 +373,14 @@ namespace simmips
 
 
 							it++;
+							k = std::stoi(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
 							}
 							if (sin == true)
 							{
-								k = std::stoi(it->value());
+								
 								if (!inRange(-128, 127, k))
 								{
 									j = std::to_string(it->line());
@@ -407,13 +409,14 @@ namespace simmips
 
 
 							it++;
+							k = std::stoi(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
 							}
 							if (sin == true)
 							{
-								k = std::stoi(it->value());
+								
 								if (!inRange(-2147483648, 2147483647, k))
 								{
 									j = std::to_string(it->line());
@@ -461,36 +464,35 @@ namespace simmips
 					{
 						state = CHOICE;
 						it++;
-						break;
 					}
-					if (it->type() == SEP)
+					else if (it->type() == SEP)
 					{
 						it++;
-						break;
 					}
-					if (std::next(it)->type() == EOL)
+					else if (std::next(it)->type() == EOL)
 					{
 						it++;
-						break;
 					}
-					if (it->type() != EOL)
+					else if (it->type() != EOL)
 					{
 						state = ERR;
 						break;
 					}
 					break;
 				case ERR:
+
+
+					return error;
 					break;
+
+
 				case HALT:
+					return error;
 					break;
+
 				};
 
 			} while ((state != ERR) && (state != HALT));
-			if (state == ERR)
-			{
-				error.set("Error occurred.");
-				return error;
-			}
 		}
 		/*if (tokens.front().value() != ".text" && state != HALT)
 		{
