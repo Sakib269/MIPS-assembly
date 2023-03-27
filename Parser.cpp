@@ -157,29 +157,29 @@ namespace simmips
 					if (it->value() == ".data")
 					{
 						it++;
-						break;
-					}
-					if (it->type() != EOL)
-					{
-						error.set("No tokens to parse.");
-						return error;
-						break;
-					}
-					else if (it->type() == EOL)
-					{
-						it++;
-						state = CHOICE;
-						break;
-					}
-					else if (it == tokens.end())
-					{
-						state = HALT;
-						break;
-					}
-					else
-					{
-						state = ERR;
-						break;
+						if (it->type() != EOL)
+						{
+							error.set("Error:" + j + ":" + "Invalid int value");
+							state = ERR;
+							return error;
+							break;
+						}
+						else if (it->type() == EOL)
+						{
+							it++;
+							state = CHOICE;
+							break;
+						}
+						else if (it == tokens.end())
+						{
+							state = HALT;
+							break;
+						}
+						else
+						{
+							state = ERR;
+							break;
+						}
 					}
 
 				case CHOICE:
@@ -206,18 +206,23 @@ namespace simmips
 						it++;
 						break;
 					}
-					else if (std::next(it)->type() == EOL)
+					if (std::next(it)->type() == EOL)
 					{
 						it++;
-						[[fallthrough]]; // suppress warning
 						break;
 					}
-					else if (it->type() != EOL)
+					if (it->type() != EOL)
 					{
 						state = ERR;
 						break;
 
 					}
+					if (it->type() != EOL)
+					{
+						state = ERR;
+						break;
+					}
+
 				case CONSTANT:
 					if (it == tokens.end())
 					{
@@ -242,15 +247,14 @@ namespace simmips
 						it++;
 						break;
 					}
-					else if (std::next(it)->type() == EOL)
+					if (std::next(it)->type() == EOL)
 					{
 						it++;
 						break;
 					}
-					else if (it->type() != EOL)
+					if (it->type() != EOL)
 					{
 						state = ERR;
-						[[fallthrough]]; // suppress warning
 						break;
 
 					}
@@ -283,15 +287,14 @@ namespace simmips
 						it++;
 						break;
 					}
-					else if (std::next(it)->type() == EOL)
+					if (std::next(it)->type() == EOL)
 					{
 						it++;
 						break;
 					}
-					else if (it->type() != EOL)
+					if (it->type() != EOL)
 					{
 						state = ERR;
-						[[fallthrough]]; // suppress warning
 						break;
 					}
 
@@ -333,7 +336,6 @@ namespace simmips
 							it++;
 
 						} while (it->type() != EOL);
-						break;
 					}
 					else if (it->value() == ".half")
 					{
@@ -369,7 +371,6 @@ namespace simmips
 							}
 							it++;
 						} while (it->type() != EOL);
-						break;
 					}
 					else if (it->value() == ".byte")
 					{
@@ -405,7 +406,6 @@ namespace simmips
 							}
 							it++;
 						} while (it->type() != EOL);
-						break;
 					}
 					else if (it->value() == ".space")
 					{
@@ -441,7 +441,6 @@ namespace simmips
 							}
 							it++;
 						} while (it->type() != EOL);
-						break;
 					}
 					else if (it->value() == ".ascii")
 					{
@@ -471,29 +470,27 @@ namespace simmips
 						it++;
 						break;
 					}
-					else if (it->type() == SEP)
+					if (it->type() == SEP)
 					{
 						it++;
 						break;
 					}
-					else if (std::next(it)->type() == EOL)
+					if (std::next(it)->type() == EOL)
 					{
 						it++;
 						break;
 					}
-					else if (it->type() != EOL)
+					if (it->type() != EOL)
 					{
 						state = ERR;
-						[[fallthrough]]; // suppress warning
 						break;
 					}
 				case ERR:
 					break;
 				case HALT:
 					break;
-
 				};
-				
+
 			} while ((state != ERR) && (state != HALT));
 			if (state == ERR)
 			{
