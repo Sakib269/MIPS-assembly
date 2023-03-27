@@ -209,6 +209,7 @@ namespace simmips
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
+						[[fallthrough]]; // suppress warning
 						break;
 					}
 					else if (it->type() != EOL)
@@ -249,6 +250,7 @@ namespace simmips
 					else if (it->type() != EOL)
 					{
 						state = ERR;
+						[[fallthrough]]; // suppress warning
 						break;
 
 					}
@@ -289,6 +291,7 @@ namespace simmips
 					else if (it->type() != EOL)
 					{
 						state = ERR;
+						[[fallthrough]]; // suppress warning
 						break;
 					}
 
@@ -481,6 +484,7 @@ namespace simmips
 					else if (it->type() != EOL)
 					{
 						state = ERR;
+						[[fallthrough]]; // suppress warning
 						break;
 					}
 				case ERR:
