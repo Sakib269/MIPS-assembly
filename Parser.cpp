@@ -157,16 +157,19 @@ namespace simmips
 					if (it->value() == ".data")
 					{
 						it++;
+						break;
 					}
 					if (it->type() != EOL)
 					{
 						error.set("No tokens to parse.");
 						return error;
+						break;
 					}
 					else if (it->type() == EOL)
 					{
 						it++;
 						state = CHOICE;
+						break;
 					}
 					else if (it == tokens.end())
 					{
@@ -206,13 +209,14 @@ namespace simmips
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
+						break;
 					}
 					else if (it->type() != EOL)
 					{
 						state = ERR;
+						break;
 
 					}
-
 				case CONSTANT:
 					if (it == tokens.end())
 					{
@@ -240,10 +244,12 @@ namespace simmips
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
+						break;
 					}
 					else if (it->type() != EOL)
 					{
 						state = ERR;
+						break;
 
 					}
 				case LABEL:
@@ -278,10 +284,12 @@ namespace simmips
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
+						break;
 					}
 					else if (it->type() != EOL)
 					{
 						state = ERR;
+						break;
 					}
 
 				case LAYOUT:
@@ -322,6 +330,7 @@ namespace simmips
 							it++;
 
 						} while (it->type() != EOL);
+						break;
 					}
 					else if (it->value() == ".half")
 					{
@@ -357,6 +366,7 @@ namespace simmips
 							}
 							it++;
 						} while (it->type() != EOL);
+						break;
 					}
 					else if (it->value() == ".byte")
 					{
@@ -392,6 +402,7 @@ namespace simmips
 							}
 							it++;
 						} while (it->type() != EOL);
+						break;
 					}
 					else if (it->value() == ".space")
 					{
@@ -427,6 +438,7 @@ namespace simmips
 							}
 							it++;
 						} while (it->type() != EOL);
+						break;
 					}
 					else if (it->value() == ".ascii")
 					{
@@ -459,27 +471,31 @@ namespace simmips
 					else if (it->type() == SEP)
 					{
 						it++;
+						break;
 					}
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
+						break;
 					}
 					else if (it->type() != EOL)
 					{
 						state = ERR;
+						break;
 					}
 				case ERR:
-
-
 					break;
-
-
 				case HALT:
 					break;
 
 				};
-
+				
 			} while ((state != ERR) && (state != HALT));
+			if (state == ERR)
+			{
+				error.set("Error occurred.");
+				return error;
+			}
 		}
 		/*if (tokens.front().value() != ".text" && state != HALT)
 		{
