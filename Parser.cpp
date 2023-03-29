@@ -166,6 +166,15 @@ namespace simmips
 
 				{
 				case DECLARATION:
+					if (it->type() == ERROR)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid int value");
+						return error;
+						break;
+
+					}
 					if (it->value() == ".data")
 					{
 						it++;
@@ -195,6 +204,15 @@ namespace simmips
 					}
 					break;
 				case CHOICE:
+					if (it->type() == ERROR)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid int value");
+						return error;
+						break;
+
+					}
 					if (it == tokens.end())
 					{
 						state = HALT;
@@ -215,6 +233,14 @@ namespace simmips
 					if (is_constant(it, tokens.end()))
 					{
 						state = CONSTANT;
+						if (it->value() == "")
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							return error;
+							break;
+						}
 						it++;
 						break;
 					}
@@ -230,6 +256,15 @@ namespace simmips
 					}
 					break;
 				case CONSTANT:
+					if (it->type() == ERROR)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid int value");
+						return error;
+						break;
+
+					}
 					if (it == tokens.end())
 					{
 						state = HALT;
@@ -244,6 +279,14 @@ namespace simmips
 					if (is_constant(it, tokens.end()))
 					{
 						state = CONSTANT;
+						if (it->value() == "")
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							return error;
+							break;
+						}
 						it++;
 						break;
 					}
@@ -266,6 +309,15 @@ namespace simmips
 					}
 					break;
 				case LABEL:
+					if (it->type() == ERROR)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid int value");
+						return error;
+						break;
+
+					}
 					if (it == tokens.end())
 					{
 						state = HALT;
@@ -285,6 +337,14 @@ namespace simmips
 					if (is_constant(it, tokens.end()))
 					{
 						state = CONSTANT;
+						if (it->value() == "")
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							return error;
+							break;
+						}
 						it++;
 						break;
 					}
@@ -308,6 +368,15 @@ namespace simmips
 				case LAYOUT:
 
 
+					if (it->type() == ERROR) 
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid int value");
+						return error;
+						break;
+
+					}
 					if (it->value() == ".word")
 					{
 						do
@@ -315,7 +384,7 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == ""  || isAlpha(it->value()) || !std::stod(it->value()))
+							if (it->value() == "" || isAlpha(it->value()) || !std::stod(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -404,7 +473,7 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == "" || isAlpha(it->value()) || !std::stod(it->value()))
+							if (it->value() == "" || isAlpha(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -459,29 +528,20 @@ namespace simmips
 							k = std::stod(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
-								sin = true;
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
 							}
-							if (sin == true)
+							if (!inRange(0, 4294967295, k))
 							{
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								state = ERR;
+								break;
+							}
 
-								if (!inRanges(-2147483648, 2147483647, k))
-								{
-									j = std::to_string(it->line());
-									error.set("Error:" + j + ":" + " Invalid int value");
-									state = ERR;
-									break;
-								}
-							}
-							else if (sin == false)
-							{
-								if (!inRange(0, 4294967295, k))
-								{
-									j = std::to_string(it->line());
-									error.set("Error:" + j + ":" + " Invalid int value");
-									state = ERR;
-									break;
-								}
-							}
 							it++;
 						} while (it->type() != EOL);
 					}
@@ -520,6 +580,14 @@ namespace simmips
 					else if (it->type() == SEP)
 					{
 						it++;
+						if (it->type() == EOL)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+
+						}
 					}
 					else if (std::next(it)->type() == EOL)
 					{
