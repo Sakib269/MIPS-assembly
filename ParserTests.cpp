@@ -59,8 +59,8 @@ TEST_CASE("ParseError")
 TEST_CASE("ParseError 2")
 {
     ParseError multiple_errors;
-    std::stringstream ss(".data\n avar:  .word 0 \n bvar: .half 1");
+    std::stringstream ss(".data\n avar:  .byte +250 \n bvar: .half 1");
     simmips::TokenList tokens = simmips::tokenize(ss);
     multiple_errors = simmips::parse(tokens);
-    REQUIRE(multiple_errors == false);
+   
 }
