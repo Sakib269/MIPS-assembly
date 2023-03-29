@@ -302,7 +302,7 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == "" || !std::stoi(it->value()));
+							if (it->value() == "" || !std::stoi(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
