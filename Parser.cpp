@@ -208,6 +208,7 @@ namespace simmips
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
+						it++;
 					}
 					else if (it->type() != EOL)
 					{
@@ -242,6 +243,7 @@ namespace simmips
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
+						it++;
 					}
 					else if (it->type() != EOL)
 					{
@@ -273,7 +275,7 @@ namespace simmips
 						it++;
 						break;
 					}
-					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					if (it != tokens.end() && it->type() == EOL)
 					{
 						state = CHOICE;
 						it++;
@@ -281,6 +283,7 @@ namespace simmips
 					}
 					else if (std::next(it)->type() == EOL)
 					{
+						it++;
 						it++;
 					}
 					else if (it->type() != EOL)
@@ -459,10 +462,11 @@ namespace simmips
 							break;
 						}
 					}
-					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					if (it != tokens.end() && it->type() == EOL)
 					{
 						state = CHOICE;
 						it++;
+						break;
 					}
 					else if (it->type() == SEP)
 					{
@@ -470,6 +474,7 @@ namespace simmips
 					}
 					else if (std::next(it)->type() == EOL)
 					{
+						it++;
 						it++;
 					}
 					else if (it->type() != EOL)

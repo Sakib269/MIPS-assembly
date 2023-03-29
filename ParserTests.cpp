@@ -1,5 +1,9 @@
 #include "Parser.hpp"
 #include "catch.hpp"
+#include "Lexer.hpp"
+#include "Token.hpp"
+#include <sstream>
+#include <ostream>
 
 using namespace simmips;
 
@@ -50,4 +54,13 @@ TEST_CASE("ParseError")
         REQUIRE(multiple_errors);  // Should evaluate to true.
         REQUIRE(multiple_errors.message() == "Undefined variable.");  // Should return the second error message.
     }
+   
+}
+TEST_CASE("ParseError 2")
+{
+    ParseError multiple_errors;
+    std::stringstream ss(".data\n avar:  .word 0 \n bvar: .half 1");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    multiple_errors = simmips::parse(tokens);
+    REQUIRE(multiple_errors == false);
 }
