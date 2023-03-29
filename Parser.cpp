@@ -507,6 +507,10 @@ namespace simmips
 							break;
 						}
 					}
+					if (state == ERR)
+					{
+						break;
+					}
 					if (it != tokens.end() && it->type() == EOL)
 					{
 						state = CHOICE;
