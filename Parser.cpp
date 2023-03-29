@@ -165,7 +165,7 @@ namespace simmips
 					}
 					else if (it->type() != EOL)
 					{
-						error.set("Error:1: No lines to parse");
+						error.set("Error:2: No lines to parse");
 						return error;
 						state = ERR;
 						break;
@@ -302,7 +302,7 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == "" || !std::stoi(it->value()))
+							if (it->value() == "" || !std::stod(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -310,7 +310,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							k = std::stoi(it->value());
+							k = std::stod(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
@@ -347,7 +347,7 @@ namespace simmips
 
 
 							it++;
-							if (!std::stoi(it->value()))
+							if (!std::stod(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -355,7 +355,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							k = std::stoi(it->value());
+							k = std::stod(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
@@ -391,7 +391,7 @@ namespace simmips
 
 
 							it++;
-							if (!std::stoi(it->value()))
+							if (!std::stod(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -399,7 +399,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							k = std::stoi(it->value());
+							k = std::stod(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
@@ -435,7 +435,7 @@ namespace simmips
 
 
 							it++;
-							if (!std::stoi(it->value()))
+							if (!std::stod(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -443,7 +443,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							k = std::stoi(it->value());
+							k = std::stod(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
