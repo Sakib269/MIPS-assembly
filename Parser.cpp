@@ -43,6 +43,15 @@ namespace simmips
 
 		return it == str.end();
 	}
+	bool isAlpha(const std::string& str)
+	{
+		auto it = std::find_if(str.begin(), str.end(), [](char const& c)
+			{
+				return !isalpha(c);
+			});
+
+		return it == str.end();
+	}
 
 	bool is_int_layout(const TokenList::const_iterator& it)
 	{
@@ -128,6 +137,10 @@ namespace simmips
 		return true;
 	}
 	bool inRange(double low, double high, double x)
+	{
+		return (low <= x && x <= high);
+	}
+	bool inRanges(signed low, signed high, signed x)
 	{
 		return (low <= x && x <= high);
 	}
@@ -302,7 +315,7 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == "" || !std::stod(it->value()))
+							if (it->value() == ""  || isAlpha(it->value()) || !std::stod(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -318,10 +331,10 @@ namespace simmips
 							if (sin == true)
 							{
 
-								if (!inRange(-2147483648, 2147483647, k))
+								if (!inRanges(-2147483648, 2147483647, k))
 								{
 									j = std::to_string(it->line());
-									error.set("Error:" + j + ":" + "Invalid int value");
+									error.set("Error:" + j + ":" + " Invalid int value");
 									state = ERR;
 									break;
 								}
@@ -347,7 +360,7 @@ namespace simmips
 
 
 							it++;
-							if (!std::stod(it->value()))
+							if (it->value() == "" || isAlpha(it->value()) || !std::stod(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -363,10 +376,10 @@ namespace simmips
 							if (sin == true)
 							{
 
-								if (!inRange(-32768, 32767, k))
+								if (!inRanges(-32768, 32767, k))
 								{
 									j = std::to_string(it->line());
-									error.set("Error:" + j + ":" + "Invalid int value");
+									error.set("Error:" + j + ":" + " Invalid int value");
 									state = ERR;
 									break;
 								}
@@ -376,7 +389,7 @@ namespace simmips
 								if (!inRange(0, 65535, k))
 								{
 									j = std::to_string(it->line());
-									error.set("Error:" + j + ":" + "Invalid int value");
+									error.set("Error:" + j + ":" + " Invalid int value");
 									state = ERR;
 									break;
 								}
@@ -391,7 +404,7 @@ namespace simmips
 
 
 							it++;
-							if (!std::stod(it->value()))
+							if (it->value() == "" || isAlpha(it->value()) || !std::stod(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -407,10 +420,10 @@ namespace simmips
 							if (sin == true)
 							{
 
-								if (!inRange(-128, 127, k))
+								if (!inRanges(-128, 127, k))
 								{
 									j = std::to_string(it->line());
-									error.set("Error:" + j + ":" + "Invalid int value");
+									error.set("Error:" + j + ":" + " Invalid int value");
 									state = ERR;
 									break;
 								}
@@ -420,7 +433,7 @@ namespace simmips
 								if (!inRange(0, 255, k))
 								{
 									j = std::to_string(it->line());
-									error.set("Error:" + j + ":" + "Invalid int value");
+									error.set("Error:" + j + ":" + " Invalid int value");
 									state = ERR;
 									break;
 								}
@@ -435,7 +448,7 @@ namespace simmips
 
 
 							it++;
-							if (!std::stod(it->value()))
+							if (it->value() == "" || isAlpha(it->value()) || !std::stod(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -451,10 +464,10 @@ namespace simmips
 							if (sin == true)
 							{
 
-								if (!inRange(-2147483648, 2147483647, k))
+								if (!inRanges(-2147483648, 2147483647, k))
 								{
 									j = std::to_string(it->line());
-									error.set("Error:" + j + ":" + "Invalid int value");
+									error.set("Error:" + j + ":" + " Invalid int value");
 									state = ERR;
 									break;
 								}
@@ -464,7 +477,7 @@ namespace simmips
 								if (!inRange(0, 4294967295, k))
 								{
 									j = std::to_string(it->line());
-									error.set("Error:" + j + ":" + "Invalid int value");
+									error.set("Error:" + j + ":" + " Invalid int value");
 									state = ERR;
 									break;
 								}
@@ -478,7 +491,7 @@ namespace simmips
 						if (it->type() != STRING_DELIM)
 						{
 							j = std::to_string(it->line());
-							error.set("Error:" + j + ":" + "Invalid int value");
+							error.set("Error:" + j + ":" + " Invalid int value");
 							state = ERR;
 							break;
 						}
@@ -489,7 +502,7 @@ namespace simmips
 						if (it->type() != STRING_DELIM)
 						{
 							j = std::to_string(it->line());
-							error.set("Error:" + j + ":" + "Invalid int value");
+							error.set("Error:" + j + ":" + " Invalid int value");
 							state = ERR;
 							break;
 						}
