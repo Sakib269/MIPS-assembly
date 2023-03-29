@@ -127,7 +127,7 @@ namespace simmips
 		// The token matches the constant format
 		return true;
 	}
-	bool inRange(unsigned low, unsigned high, unsigned x)
+	bool inRange(double low, double high, double x)
 	{
 		return (low <= x && x <= high);
 	}
