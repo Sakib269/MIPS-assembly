@@ -139,7 +139,7 @@ namespace simmips
 		int k = 0;
 		std::string j = "";
 		if (tokens.empty()) {
-			error.set("Error: 1 : No lines to parse");
+			error.set("Error:1: No lines to parse");
 			return error;
 		}
 		if (tokens.front().value() == ".data")
@@ -165,7 +165,7 @@ namespace simmips
 					}
 					else if (it->type() != EOL)
 					{
-						error.set("Error:" + j + ":" + "Invalid parse");
+						error.set("Error:1: No lines to parse");
 						return error;
 						state = ERR;
 						break;
@@ -302,6 +302,14 @@ namespace simmips
 
 
 							it++;
+							if (it->value() == "" || !std::stoi(it->value()));
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
 							k = std::stoi(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
@@ -309,7 +317,7 @@ namespace simmips
 							}
 							if (sin == true)
 							{
-								
+
 								if (!inRange(-2147483648, 2147483647, k))
 								{
 									j = std::to_string(it->line());
@@ -323,7 +331,7 @@ namespace simmips
 								if (!inRange(0, 4294967295, k))
 								{
 									j = std::to_string(it->line());
-									error.set("Error:" + j + ":" + "Invalid int value");
+									error.set("Error:" + j + ":" + " Invalid int value");
 									state = ERR;
 									break;
 								}
@@ -339,6 +347,14 @@ namespace simmips
 
 
 							it++;
+							if (!std::stoi(it->value()))
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
 							k = std::stoi(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
@@ -346,7 +362,7 @@ namespace simmips
 							}
 							if (sin == true)
 							{
-								
+
 								if (!inRange(-32768, 32767, k))
 								{
 									j = std::to_string(it->line());
@@ -375,6 +391,14 @@ namespace simmips
 
 
 							it++;
+							if (!std::stoi(it->value()))
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
 							k = std::stoi(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
@@ -382,7 +406,7 @@ namespace simmips
 							}
 							if (sin == true)
 							{
-								
+
 								if (!inRange(-128, 127, k))
 								{
 									j = std::to_string(it->line());
@@ -411,6 +435,14 @@ namespace simmips
 
 
 							it++;
+							if (!std::stoi(it->value()))
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
 							k = std::stoi(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
@@ -418,7 +450,7 @@ namespace simmips
 							}
 							if (sin == true)
 							{
-								
+
 								if (!inRange(-2147483648, 2147483647, k))
 								{
 									j = std::to_string(it->line());
