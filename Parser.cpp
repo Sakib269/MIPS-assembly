@@ -3,10 +3,12 @@
 #include <iostream>
 #include <algorithm>
 #include <cwctype>
-
+#include <vector>
 
 namespace simmips
 {
+	extern std::vector<std::string> var;
+	extern std::vector<std::string> val;
 	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, HALT, ERR };
 	void ParseError::set(const std::string& message)
 	{
