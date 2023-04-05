@@ -185,6 +185,7 @@ namespace simmips
 		bool sin = false;
 		double k = 0;
 		bool cons = false;
+		bool found = false;
 		std::string j = "";
 		std::vector<std::string> var;
 		std::vector<std::string> val;
@@ -468,6 +469,10 @@ namespace simmips
 								return error;
 								break;
 							}
+							if (it->type() == SEP) 
+							{
+								it++;
+							}
 							else if (!isDigit(it->value()) && it->type() == STRING)
 							{
 								for (size_t z = 0; z < var.size(); z++)
@@ -480,8 +485,17 @@ namespace simmips
 											sin = true;
 										}
 										cons = true;
+										found = true;
 										break;
 									}
+								}
+								if (found == false) 
+								{
+									state = ERR;
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									return error;
+									break;
 								}
 							}
 							else if (!std::stod(it->value()) || it->type() != STRING)
@@ -543,6 +557,7 @@ namespace simmips
 							it++;
 							cons = false;
 							sin = false;
+							found = false;
 						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".half")
@@ -558,7 +573,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							else if (!isDigit(it->value()) && it->type() == STRING)
+							else if (!isDigit(it->value()) && it->type() == STRING && it->value()[0] != '+' && it->value()[0] != '-')
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
@@ -570,8 +585,18 @@ namespace simmips
 											sin = true;
 										}
 										cons = true;
+										found = true;
 										break;
 									}
+									
+								}
+								if (found == false)
+								{
+									state = ERR;
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									return error;
+									break;
 								}
 							}
 							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
@@ -640,6 +665,7 @@ namespace simmips
 							it++;
 							cons = false;
 							sin = false;
+							found = false;
 						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".byte")
@@ -669,6 +695,15 @@ namespace simmips
 											sin = true;
 										}
 										cons = true;
+										found = true;
+										break;
+									}
+									if (found == false)
+									{
+										state = ERR;
+										j = std::to_string(it->line());
+										error.set("Error:" + j + ":" + " Invalid int value");
+										return error;
 										break;
 									}
 								}
@@ -730,6 +765,7 @@ namespace simmips
 							it++;
 							cons = false;
 							sin = false;
+							found = false;
 						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".space")
@@ -756,7 +792,11 @@ namespace simmips
 										k = std::stod(val[z]);
 										if (val[z][0] == '+' || val[z][0] == '-')
 										{
-											sin = true;
+											state = ERR;
+											j = std::to_string(it->line());
+											error.set("Error:" + j + ":" + " Invalid int value");
+											return error;
+											break;
 										}
 										cons = true;
 										break;
@@ -800,6 +840,7 @@ namespace simmips
 
 							it++;
 							cons = false;
+							found = false;
 						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".ascii")

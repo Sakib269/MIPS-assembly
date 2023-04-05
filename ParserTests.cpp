@@ -59,8 +59,49 @@ TEST_CASE("ParseError")
 TEST_CASE("ParseError 2")
 {
     ParseError multiple_errors;
-    std::stringstream ss("# A test file of data declarations only\n\t.data\n test = 2\nvar1: .ascii \"kamla\"\t\t\t# char var3 = 0\nvar4:\t.byte 1, 2, 3, 4, 5, 6, 7, 8");
+    std::stringstream ss("# A test file of data declarations only\n\t.data\n length:  \n .word 1,2,3 \n var2: .half 12");
     simmips::TokenList tokens = simmips::tokenize(ss);
     multiple_errors = simmips::parse(tokens);
+    REQUIRE(multiple_errors == false);
    
+}
+TEST_CASE("ParseError 3")
+{
+    ParseError multiple_errors;
+    std::stringstream ss("# A test file of data declarations only\n\t.data\n length:  \n .word 1,2,3 \n var2: .half 12");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    multiple_errors = simmips::parse(tokens);
+    REQUIRE(multiple_errors == false);
+}
+TEST_CASE("ParseError 4")
+{
+    ParseError multiple_errors;
+    std::stringstream ss("# A test file of data declarations only\n\t.data\n length:  \n .word 1,2,3 \n var2: .space 12");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    multiple_errors = simmips::parse(tokens);
+    REQUIRE(multiple_errors == false);
+}
+TEST_CASE("ParseError 5")
+{
+    ParseError multiple_errors;
+    std::stringstream ss("# A test file of data declarations only\n\t.data\n length:  \n .word 1,2,3 \n var2: .byte 3,4,5");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    multiple_errors = simmips::parse(tokens);
+    REQUIRE(multiple_errors == false);
+}
+TEST_CASE("ParseError 6")
+{
+    ParseError multiple_errors;
+    std::stringstream ss("# A test file of data declarations only\n\t.data\n length:  \n .word 1,2,3 \n var2: .half abc");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    multiple_errors = simmips::parse(tokens);
+    REQUIRE(multiple_errors == true);
+}
+TEST_CASE("ParseError 7")
+{
+    ParseError multiple_errors;
+    std::stringstream ss("# A test file of data declarations only\n\t.data\nvar2: .half -123");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    multiple_errors = simmips::parse(tokens);
+    REQUIRE(multiple_errors == false);
 }
