@@ -103,5 +103,13 @@ TEST_CASE("ParseError 7")
     std::stringstream ss("# A test file of data declarations only\n\t.data\nvar2: .space -10");
     simmips::TokenList tokens = simmips::tokenize(ss);
     multiple_errors = simmips::parse(tokens);
-    REQUIRE(multiple_errors == false);
+    REQUIRE(multiple_errors == true);
+}
+TEST_CASE("ParseError 8")
+{
+    ParseError multiple_errors;
+    std::stringstream ss("# A test file of data declarations only\n\t.data\nvar2: .ascii \"achoda");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    multiple_errors = simmips::parse(tokens);
+    REQUIRE(multiple_errors == true);
 }
