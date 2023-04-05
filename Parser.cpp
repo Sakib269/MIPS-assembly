@@ -458,8 +458,6 @@ namespace simmips
 					{
 						do
 						{
-
-
 							it++;
 							if (it->type() == EOL)
 							{
@@ -484,8 +482,9 @@ namespace simmips
 										found = true;
 										break;
 									}
+
 								}
-								if (found == false) 
+								if (found == false)
 								{
 									state = ERR;
 									j = std::to_string(it->line());
@@ -494,7 +493,7 @@ namespace simmips
 									break;
 								}
 							}
-							else if (!std::stod(it->value()) || it->type() != STRING)
+							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -522,15 +521,22 @@ namespace simmips
 									break;
 								}
 							}
+							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
 
-							else if (it->value()[0] == '+' || (it->value()[0] == '-'))
+							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
 							}
-							else if (sin == true && cons == false)
+							if (sin == true && cons == false)
 							{
-								k = stod(it->value());
-								//k = intmax_t(k);
+								k = std::stod(it->value());
 								if (!inRanges(-2147483648, 2147483647, k))
 								{
 									j = std::to_string(it->line());
@@ -584,7 +590,7 @@ namespace simmips
 										found = true;
 										break;
 									}
-									
+
 								}
 								if (found == false)
 								{
