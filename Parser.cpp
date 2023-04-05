@@ -234,6 +234,11 @@ namespace simmips
 						break;
 
 					}
+					if (it->value() == ".data")
+					{
+						state = DECLARATION;
+						break;
+					}
 
 					if (is_label(it))
 					{
@@ -289,6 +294,11 @@ namespace simmips
 						break;
 
 					}
+					if (it->value() == ".data")
+					{
+						state = DECLARATION;
+						break;
+					}
 					if (it == tokens.end())
 					{
 						state = HALT;
@@ -340,6 +350,11 @@ namespace simmips
 						return error;
 						break;
 
+					}
+					if (it->value() == ".data")
+					{
+						state = DECLARATION;
+						break;
 					}
 					if (it == tokens.end())
 					{
@@ -399,6 +414,11 @@ namespace simmips
 						return error;
 						break;
 
+					}
+					if (it->value() == ".data")
+					{
+						state = DECLARATION;
+						break;
 					}
 					if (it->value() == ".word")
 					{
@@ -464,7 +484,7 @@ namespace simmips
 							{
 								sin = true;
 							}
-							else if (sin == true)
+							else if (sin == true && cons == false)
 							{
 								k = stod(it->value());
 								//k = intmax_t(k);
@@ -476,7 +496,7 @@ namespace simmips
 									break;
 								}
 							}
-							else if (sin == false)
+							else if (sin == false && cons == false)
 							{
 								k = std::stof(it->value());
 								if (!inRange(0, 4294967295, k))
@@ -549,7 +569,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							
+
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
@@ -644,7 +664,7 @@ namespace simmips
 							{
 								sin = true;
 							}
-							if (sin == true)
+							if (sin == true && cons == false)
 							{
 								k = std::stod(it->value());
 								if (!inRanges(-128, 127, k))
@@ -655,7 +675,7 @@ namespace simmips
 									break;
 								}
 							}
-							else if (sin == false)
+							else if (sin == false && cons == false)
 							{
 								k = std::stod(it->value());
 								if (!inRange(0, 255, k))
@@ -742,7 +762,7 @@ namespace simmips
 					else if (it->value() == ".ascii")
 					{
 						it++;
-						if (it->type() != STRING_DELIM)
+						if (it->type() != STRING_DELIM || it->value() == "")
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
@@ -758,7 +778,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (it->type() != STRING_DELIM || it->type() == ERROR)
+						if (it->type() != STRING_DELIM || it->type() == ERROR || it->value() == "")
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
@@ -771,7 +791,7 @@ namespace simmips
 					else if (it->value() == ".asciiz")
 					{
 						it++;
-						if (it->type() != STRING_DELIM)
+						if (it->type() != STRING_DELIM || it->value() == "")
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
@@ -787,7 +807,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (it->type() != STRING_DELIM)
+						if (it->type() != STRING_DELIM || it->type() == ERROR || it->value() == "")
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
