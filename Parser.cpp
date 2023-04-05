@@ -244,7 +244,6 @@ namespace simmips
 					if (is_int_layout(it) || is_string_layout(it))
 					{
 						state = LAYOUT;
-						it++;
 						break;
 					}
 					if (is_constant(it, tokens.end(), var, val))
@@ -298,7 +297,6 @@ namespace simmips
 					if (is_int_layout(it) || is_string_layout(it))
 					{
 						state = LAYOUT;
-						it++;
 						break;
 					}
 					if (is_constant(it, tokens.end(), var, val))
