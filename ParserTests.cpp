@@ -100,7 +100,7 @@ TEST_CASE("ParseError 6")
 TEST_CASE("ParseError 7")
 {
     ParseError multiple_errors;
-    std::stringstream ss("# A test file of data declarations only\n\t.data\nvar2: .half -123");
+    std::stringstream ss("# A test file of data declarations only\n\t.data\nvar2: .space -10");
     simmips::TokenList tokens = simmips::tokenize(ss);
     multiple_errors = simmips::parse(tokens);
     REQUIRE(multiple_errors == false);

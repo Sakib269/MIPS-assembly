@@ -792,7 +792,7 @@ namespace simmips
 									if (it->value() == var[z])
 									{
 										k = std::stod(val[z]);
-										if (val[z][0] == '+' || val[z][0] == '-')
+										if (k < 0)
 										{
 											state = ERR;
 											j = std::to_string(it->line());
@@ -800,7 +800,20 @@ namespace simmips
 											return error;
 											break;
 										}
+										if (val[z][0] == '+' || val[z][0] == '-')
+										{
+											sin = true;
+										}
 										cons = true;
+										found = true;
+										break;
+									}
+									if (found == false)
+									{
+										state = ERR;
+										j = std::to_string(it->line());
+										error.set("Error:" + j + ":" + " Invalid int value");
+										return error;
 										break;
 									}
 								}
@@ -824,7 +837,14 @@ namespace simmips
 								}
 							}
 							k = std::stod(it->value());
-							if (it->value()[0] == '+' || (it->value()[0] == '-'))
+							if (k < 0) 
+							{
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								state = ERR;
+								break;
+							}
+							if ((it->value()[0] == '-'))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -872,6 +892,7 @@ namespace simmips
 							break;
 						}
 						it++;
+
 
 					}
 					else if (it->value() == ".asciiz")
