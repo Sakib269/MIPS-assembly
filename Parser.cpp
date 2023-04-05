@@ -140,7 +140,7 @@ namespace simmips
 	{
 		return (low <= x && x <= high);
 	}
-	bool inRanges(signed low, signed high, signed x)
+	bool inRanges(signed low, signed high, double x)
 	{
 		return (low <= x && x <= high);
 	}
@@ -149,7 +149,7 @@ namespace simmips
 	{
 		ParseError error;
 		bool sin = false;
-		int k = 0;
+		double k = 0;
 		std::string j = "";
 		if (tokens.empty()) {
 			error.set("Error:1: No lines to parse");
@@ -401,14 +401,15 @@ namespace simmips
 								return error;
 								break;
 							}
-							k = std::stod(it->value());
+							
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
 							}
 							if (sin == true)
 							{
-
+								k = stod(it->value());
+								//k = intmax_t(k);
 								if (!inRanges(-2147483648, 2147483647, k))
 								{
 									j = std::to_string(it->line());
@@ -419,6 +420,7 @@ namespace simmips
 							}
 							else if (sin == false)
 							{
+								k = std::stof(it->value());
 								if (!inRange(0, 4294967295, k))
 								{
 									j = std::to_string(it->line());
@@ -438,7 +440,7 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == "" || isAlpha(it->value()) || !std::stod(it->value()))
+							if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -482,7 +484,7 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == "" || isAlpha(it->value()))
+							if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -526,7 +528,7 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == "" || isAlpha(it->value()) || !std::stod(it->value()))
+							if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
 								j = std::to_string(it->line());
