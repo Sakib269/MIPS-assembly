@@ -204,6 +204,11 @@ namespace simmips
 					}
 					break;
 				case CHOICE:
+					if (it == tokens.end())
+					{
+						state = HALT;
+						break;
+					}
 					if (it->type() == ERROR)
 					{
 						state = ERR;
@@ -213,11 +218,7 @@ namespace simmips
 						break;
 
 					}
-					if (it == tokens.end())
-					{
-						state = HALT;
-						break;
-					}
+					
 					if (is_label(it))
 					{
 						state = LABEL;
@@ -244,7 +245,7 @@ namespace simmips
 						it++;
 						break;
 					}
-					else if (!is_constant(it, tokens.end())) 
+					else if (!is_constant(it, tokens.end()))
 					{
 						state = ERR;
 						j = std::to_string(it->line());
@@ -376,7 +377,7 @@ namespace simmips
 				case LAYOUT:
 
 
-					if (it->type() == ERROR) 
+					if (it->type() == ERROR)
 					{
 						state = ERR;
 						j = std::to_string(it->line());
@@ -392,7 +393,7 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == "" || isAlpha(it->value()) || !std::stod(it->value()))
+							if (it->value() == "" || !std::stod(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -428,7 +429,7 @@ namespace simmips
 							}
 							it++;
 
-						} while (it->type() != EOL);
+						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".half")
 					{
@@ -472,7 +473,7 @@ namespace simmips
 								}
 							}
 							it++;
-						} while (it->type() != EOL);
+						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".byte")
 					{
@@ -516,7 +517,7 @@ namespace simmips
 								}
 							}
 							it++;
-						} while (it->type() != EOL);
+						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".space")
 					{
@@ -551,7 +552,7 @@ namespace simmips
 							}
 
 							it++;
-						} while (it->type() != EOL);
+						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".ascii")
 					{
@@ -563,6 +564,16 @@ namespace simmips
 							state = ERR;
 							break;
 						}
+						it++;
+						if (it->type() != STRING || it->type() == ERROR)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						it++;
+
 					}
 					else if (it->value() == ".asciiz")
 					{
@@ -574,6 +585,16 @@ namespace simmips
 							state = ERR;
 							break;
 						}
+						it++;
+						if (it->type() != STRING || it->type() == ERROR)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						it++;
+
 					}
 					if (state == ERR)
 					{
@@ -597,10 +618,20 @@ namespace simmips
 
 						}
 					}
+					else if (it->type() == ERROR)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid int value");
+						state = ERR;
+						break;
+
+					}
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
 						it++;
+						state = CHOICE;
 					}
 					else if (it->type() != EOL)
 					{
