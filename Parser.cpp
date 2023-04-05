@@ -411,7 +411,7 @@ namespace simmips
 							it++;
 							if (!isDigit(it->value()) || it->type() != STRING)
 							{
-								for (int z = 0; z < var.size(); z++)
+								for (size_t z = 0; z < var.size(); z++)
 								{
 									if (it->value() == var[z])
 									{
@@ -493,7 +493,7 @@ namespace simmips
 							it++;
 							if (!isDigit(it->value()))
 							{
-								for (int z = 0; z < var.size(); z++)
+								for (size_t z = 0; z < var.size(); z++)
 								{
 									if (it->value() == var[z])
 									{
@@ -584,7 +584,7 @@ namespace simmips
 							it++;
 							if (!isDigit(it->value()))
 							{
-								for (int z = 0; z < var.size(); z++)
+								for (size_t z = 0; z < var.size(); z++)
 								{
 									if (it->value() == var[z])
 									{
@@ -672,7 +672,7 @@ namespace simmips
 							it++;
 							if (!isDigit(it->value()))
 							{
-								for (int z = 0; z < var.size(); z++)
+								for (size_t z = 0; z < var.size(); z++)
 								{
 									if (it->value() == var[z])
 									{
