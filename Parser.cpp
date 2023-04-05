@@ -426,7 +426,7 @@ namespace simmips
 						it++;
 						break;
 					}
-					if (!is_int_layout(it) || !is_string_layout(it) && it->type() != EOL)
+					if (!is_int_layout(it) || (!is_string_layout(it)) && (it->type() != EOL))
 					{
 						state = ERR;
 						j = std::to_string(it->line());
