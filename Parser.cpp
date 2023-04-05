@@ -426,6 +426,14 @@ namespace simmips
 						it++;
 						break;
 					}
+					if (!is_int_layout(it) || !is_string_layout(it) && it->type() != EOL)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid int value");
+						return error;
+						break;
+					}
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
