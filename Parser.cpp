@@ -393,7 +393,7 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == "" || !std::stod(it->value()))
+							if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
 								j = std::to_string(it->line());
