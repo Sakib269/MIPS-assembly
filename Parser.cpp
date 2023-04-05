@@ -107,6 +107,7 @@ namespace simmips
 	}
 	bool is_constant(TokenList::const_iterator& it, const TokenList::const_iterator& end, std::vector<std::string>& var, std::vector<std::string>& val)
 	{
+		bool sign = false;
 		if (it == end) {
 			return false;
 		}
@@ -137,16 +138,31 @@ namespace simmips
 
 		// Check that the following token is an integer
 		++it;
-
-		for (size_t i = 0; i < it->value().size(); i++)
+		if (it->value()[0] == '+' || (it->value()[0] == '-'))
 		{
-			if (!isdigit(it->value()[i]))
+			sign = true;
+			for (size_t i = 1; i < it->value().size(); i++)
 			{
-				return false;
+				if (!isdigit(it->value()[i]))
+				{
+					return false;
+				}
 			}
 		}
+		if (sign == false)
+		{
+			for (size_t i = 0; i < it->value().size(); i++)
+			{
+				if (!isdigit(it->value()[i]))
+				{
+					return false;
+				}
+			}
+		}
+		
 		val.push_back(it->value());
 		// The token matches the constant format
+		sign = false;
 		return true;
 	}
 	bool inRange(double low, double high, double x)
@@ -435,7 +451,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							else if (!isDigit(it->value()) || it->type() != STRING)
+							else if (!isDigit(it->value()) && it->type() == STRING)
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
@@ -517,7 +533,15 @@ namespace simmips
 						do
 						{
 							it++;
-							if (!isDigit(it->value()))
+							if (it->type() == EOL)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
+							else if (!isDigit(it->value()) || it->type() == STRING)
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
@@ -608,7 +632,15 @@ namespace simmips
 
 
 							it++;
-							if (!isDigit(it->value()))
+							if (it->type() == EOL)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
+							else if (!isDigit(it->value()) || it->type() == STRING)
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
@@ -696,7 +728,15 @@ namespace simmips
 
 
 							it++;
-							if (!isDigit(it->value()))
+							if (it->type() == EOL)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
+							if (!isDigit(it->value()) && it->type() == STRING)
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
