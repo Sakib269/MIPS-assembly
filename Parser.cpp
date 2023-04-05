@@ -43,6 +43,15 @@ namespace simmips
 
 		return it == str.end();
 	}
+	bool isDigit(const std::string& str)
+	{
+		auto it = std::find_if(str.begin(), str.end(), [](char const& c)
+			{
+				return !isdigit(c);
+			});
+
+		return it == str.end();
+	}
 	bool isAlpha(const std::string& str)
 	{
 		auto it = std::find_if(str.begin(), str.end(), [](char const& c)
@@ -94,7 +103,8 @@ namespace simmips
 
 		return true;
 	}
-	bool is_constant(TokenList::const_iterator& it, const TokenList::const_iterator& end) {
+	bool is_constant(TokenList::const_iterator& it, const TokenList::const_iterator& end, std::vector<std::string>& var, std::vector<std::string>& val)
+	{
 		if (it == end) {
 			return false;
 		}
@@ -116,6 +126,7 @@ namespace simmips
 				return false;
 			}
 		}
+		var.push_back(it->value());
 		it++;
 		// Check that EQUAL is found
 		if (it == end || it->type() != TokenType::EQUAL) {
@@ -132,7 +143,7 @@ namespace simmips
 				return false;
 			}
 		}
-
+		val.push_back(it->value());
 		// The token matches the constant format
 		return true;
 	}
@@ -150,7 +161,10 @@ namespace simmips
 		ParseError error;
 		bool sin = false;
 		double k = 0;
+		bool cons = false;
 		std::string j = "";
+		std::vector<std::string> var;
+		std::vector<std::string> val;
 		if (tokens.empty()) {
 			error.set("Error:1: No lines to parse");
 			return error;
@@ -218,7 +232,7 @@ namespace simmips
 						break;
 
 					}
-					
+
 					if (is_label(it))
 					{
 						state = LABEL;
@@ -231,7 +245,7 @@ namespace simmips
 						it++;
 						break;
 					}
-					if (is_constant(it, tokens.end()))
+					if (is_constant(it, tokens.end(), var, val))
 					{
 						state = CONSTANT;
 						if (it->value() == "")
@@ -245,7 +259,7 @@ namespace simmips
 						it++;
 						break;
 					}
-					else if (!is_constant(it, tokens.end()))
+					else if (!is_constant(it, tokens.end(), var, val))
 					{
 						state = ERR;
 						j = std::to_string(it->line());
@@ -285,7 +299,7 @@ namespace simmips
 						it++;
 						break;
 					}
-					if (is_constant(it, tokens.end()))
+					if (is_constant(it, tokens.end(), var, val))
 					{
 						state = CONSTANT;
 						if (it->value() == "")
@@ -343,7 +357,7 @@ namespace simmips
 						state = LAYOUT;
 						break;
 					}
-					if (is_constant(it, tokens.end()))
+					if (is_constant(it, tokens.end(), var, val))
 					{
 						state = CONSTANT;
 						if (it->value() == "")
@@ -393,7 +407,23 @@ namespace simmips
 
 
 							it++;
-							if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
+							if (!isDigit(it->value()) || it->type() != STRING)
+							{
+								for (int z = 0; z < var.size(); z++)
+								{
+									if (it->value() == var[z])
+									{
+										k = std::stod(val[z]);
+										if (val[z][0] == '+' || val[z][0] == '-')
+										{
+											sin = true;
+										}
+										cons = true;
+										break;
+									}
+								}
+							}
+							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -401,12 +431,32 @@ namespace simmips
 								return error;
 								break;
 							}
-							
-							if (it->value()[0] == '+' || (it->value()[0] == '-'))
+							if (cons == true && sin == true)
+							{
+								if (!inRanges(-2147483648, 2147483647, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							else if (cons == true && sin == false)
+							{
+								if (!inRange(0, 4294967295, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+
+							else if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
 							}
-							if (sin == true)
+							else if (sin == true)
 							{
 								k = stod(it->value());
 								//k = intmax_t(k);
@@ -430,17 +480,32 @@ namespace simmips
 								}
 							}
 							it++;
-
+							cons = false;
+							sin = false;
 						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".half")
 					{
 						do
 						{
-
-
 							it++;
-							if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
+							if (!isDigit(it->value()))
+							{
+								for (int z = 0; z < var.size(); z++)
+								{
+									if (it->value() == var[z])
+									{
+										k = std::stod(val[z]);
+										if (val[z][0] == '+' || val[z][0] == '-')
+										{
+											sin = true;
+										}
+										cons = true;
+										break;
+									}
+								}
+							}
+							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -448,14 +513,8 @@ namespace simmips
 								return error;
 								break;
 							}
-							k = std::stod(it->value());
-							if (it->value()[0] == '+' || (it->value()[0] == '-'))
+							if (cons == true && sin == true)
 							{
-								sin = true;
-							}
-							if (sin == true)
-							{
-
 								if (!inRanges(-32768, 32767, k))
 								{
 									j = std::to_string(it->line());
@@ -464,7 +523,7 @@ namespace simmips
 									break;
 								}
 							}
-							else if (sin == false)
+							else if (cons == true && sin == false)
 							{
 								if (!inRange(0, 65535, k))
 								{
@@ -474,7 +533,44 @@ namespace simmips
 									break;
 								}
 							}
+							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
+							
+							if (it->value()[0] == '+' || (it->value()[0] == '-'))
+							{
+								sin = true;
+							}
+							if (sin == true && cons == false)
+							{
+								k = std::stod(it->value());
+								if (!inRanges(-32768, 32767, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							else if (sin == false && cons == false)
+							{
+								k = std::stod(it->value());
+								if (!inRange(0, 65535, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
 							it++;
+							cons = false;
+							sin = false;
 						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".byte")
@@ -484,6 +580,50 @@ namespace simmips
 
 
 							it++;
+							if (!isDigit(it->value()))
+							{
+								for (int z = 0; z < var.size(); z++)
+								{
+									if (it->value() == var[z])
+									{
+										k = std::stod(val[z]);
+										if (val[z][0] == '+' || val[z][0] == '-')
+										{
+											sin = true;
+										}
+										cons = true;
+										break;
+									}
+								}
+							}
+							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
+							if (cons == true && sin == true)
+							{
+								if (!inRanges(-128, 127, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							else if (cons == true && sin == false)
+							{
+								if (!inRange(0, 255, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
 							if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
@@ -492,14 +632,13 @@ namespace simmips
 								return error;
 								break;
 							}
-							k = std::stod(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
 							}
 							if (sin == true)
 							{
-
+								k = std::stod(it->value());
 								if (!inRanges(-128, 127, k))
 								{
 									j = std::to_string(it->line());
@@ -510,6 +649,7 @@ namespace simmips
 							}
 							else if (sin == false)
 							{
+								k = std::stod(it->value());
 								if (!inRange(0, 255, k))
 								{
 									j = std::to_string(it->line());
@@ -528,6 +668,41 @@ namespace simmips
 
 
 							it++;
+							if (!isDigit(it->value()))
+							{
+								for (int z = 0; z < var.size(); z++)
+								{
+									if (it->value() == var[z])
+									{
+										k = std::stod(val[z]);
+										if (val[z][0] == '+' || val[z][0] == '-')
+										{
+											sin = true;
+										}
+										cons = true;
+										break;
+									}
+								}
+							}
+							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
+							if (cons == true)
+							{
+								if (!inRange(0, 4294967295, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+
 							if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
@@ -575,6 +750,14 @@ namespace simmips
 							break;
 						}
 						it++;
+						if (it->type() != STRING_DELIM || it->type() == ERROR)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						it++;
 
 					}
 					else if (it->value() == ".asciiz")
@@ -589,6 +772,14 @@ namespace simmips
 						}
 						it++;
 						if (it->type() != STRING || it->type() == ERROR)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != STRING_DELIM)
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
