@@ -541,7 +541,7 @@ namespace simmips
 							}
 							else if (sin == false && cons == false)
 							{
-								k = std::stof(it->value());
+								k = std::stod(it->value());
 								if (!inRange(0, 4294967295, k))
 								{
 									j = std::to_string(it->line());
