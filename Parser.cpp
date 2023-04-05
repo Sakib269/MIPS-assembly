@@ -83,6 +83,7 @@ namespace simmips
 
 		const Token& token = *it;
 
+
 		// Check if the token is an identifier
 		if (token.type() != simmips::TokenType::STRING)
 		{
@@ -90,6 +91,10 @@ namespace simmips
 		}
 
 		const std::string& identifier = token.value();
+		if (!isalpha(it->value()[0]))
+		{
+			return false;
+		}
 
 		// Check if the identifier ends with a colon
 		if (identifier.empty() || identifier.back() != ':') {
@@ -159,7 +164,7 @@ namespace simmips
 				}
 			}
 		}
-		
+
 		val.push_back(it->value());
 		// The token matches the constant format
 		sign = false;
@@ -289,6 +294,12 @@ namespace simmips
 						return error;
 						break;
 					}
+					else if (!is_label(it))
+					{
+						state = LABEL;
+						it++;
+						break;
+					}
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
@@ -336,6 +347,12 @@ namespace simmips
 							return error;
 							break;
 						}
+						it++;
+						break;
+					}
+					if (is_label(it))
+					{
+						state = LABEL;
 						it++;
 						break;
 					}
@@ -541,7 +558,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							else if (!isDigit(it->value()) || it->type() == STRING)
+							else if (!isDigit(it->value()) && it->type() == STRING)
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
@@ -640,7 +657,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							else if (!isDigit(it->value()) || it->type() == STRING)
+							else if (!isDigit(it->value()) && it->type() == STRING)
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
@@ -684,14 +701,6 @@ namespace simmips
 									break;
 								}
 							}
-							if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
-							{
-								state = ERR;
-								j = std::to_string(it->line());
-								error.set("Error:" + j + ":" + " Invalid int value");
-								return error;
-								break;
-							}
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
@@ -719,6 +728,8 @@ namespace simmips
 								}
 							}
 							it++;
+							cons = false;
+							sin = false;
 						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".space")
@@ -770,15 +781,6 @@ namespace simmips
 									break;
 								}
 							}
-
-							if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
-							{
-								state = ERR;
-								j = std::to_string(it->line());
-								error.set("Error:" + j + ":" + " Invalid int value");
-								return error;
-								break;
-							}
 							k = std::stod(it->value());
 							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
@@ -797,6 +799,7 @@ namespace simmips
 							}
 
 							it++;
+							cons = false;
 						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".ascii")
