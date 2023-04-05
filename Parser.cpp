@@ -685,7 +685,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							else if (!isDigit(it->value()) && it->type() == STRING)
+							else if (!isDigit(it->value()) && it->type() == STRING && it->value()[0] != '+' && it->value()[0] != '-')
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
@@ -785,7 +785,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							if (!isDigit(it->value()) && it->type() == STRING)
+							else if (!isDigit(it->value()) && it->type() == STRING && it->value()[0] != '+' && it->value()[0] != '-')
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
@@ -848,7 +848,7 @@ namespace simmips
 					else if (it->value() == ".ascii")
 					{
 						it++;
-						if (it->type() != STRING_DELIM || it->value() == "")
+						if (it->type() != STRING_DELIM || it->type() == ERROR)
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
@@ -864,7 +864,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (it->type() != STRING_DELIM || it->type() == ERROR || it->value() == "")
+						if (it->type() != STRING_DELIM || it->type() == ERROR)
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
@@ -877,7 +877,7 @@ namespace simmips
 					else if (it->value() == ".asciiz")
 					{
 						it++;
-						if (it->type() != STRING_DELIM || it->value() == "")
+						if (it->type() != STRING_DELIM || it->type() == ERROR)
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
@@ -893,7 +893,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (it->type() != STRING_DELIM || it->type() == ERROR || it->value() == "")
+						if (it->type() != STRING_DELIM || it->type() == ERROR)
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
