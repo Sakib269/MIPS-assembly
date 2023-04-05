@@ -469,11 +469,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							if (it->type() == SEP) 
-							{
-								it++;
-							}
-							else if (!isDigit(it->value()) && it->type() == STRING)
+							else if (!isDigit(it->value()) && it->type() == STRING && it->value()[0] != '+' && it->value()[0] != '-')
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
