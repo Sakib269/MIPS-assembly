@@ -409,7 +409,15 @@ namespace simmips
 
 
 							it++;
-							if (!isDigit(it->value()) || it->type() != STRING)
+							if (it->type() == EOL)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
+							else if (!isDigit(it->value()) || it->type() != STRING)
 							{
 								for (size_t z = 0; z < var.size(); z++)
 								{
@@ -425,7 +433,7 @@ namespace simmips
 									}
 								}
 							}
-							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
+							else if (!std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
 								j = std::to_string(it->line());
