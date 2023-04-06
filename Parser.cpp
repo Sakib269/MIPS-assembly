@@ -266,6 +266,7 @@ namespace simmips
 					{
 						state = LABEL;
 						it++;
+						
 						break;
 					}
 					if (is_int_layout(it) || is_string_layout(it))
@@ -428,10 +429,6 @@ namespace simmips
 					}
 					if (!is_int_layout(it) || (!is_string_layout(it)))
 					{
-						if (it->type() == EOL) 
-						{
-							break;
-						}
 						state = ERR;
 						j = std::to_string(it->line());
 						error.set("Error:" + j + ":" + " Invalid int value");
@@ -872,7 +869,23 @@ namespace simmips
 								return error;
 								break;
 							}
-							if (!inRange(0, 4294967295, k))
+							if ((it->value()[0] == '+'))
+							{
+								sin = true;
+							}
+							if (sin == true)
+							{
+								k = std::stod(it->value());
+								if (!inRanges(0, 2147483647, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									state = ERR;
+									break;
+								}
+
+							}
+							else if (!inRange(0, 4294967295, k))
 							{
 								j = std::to_string(it->line());
 								error.set("Error:" + j + ":" + " Invalid int value");
@@ -883,6 +896,7 @@ namespace simmips
 							it++;
 							cons = false;
 							found = false;
+							sin = false;
 						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".ascii")
@@ -904,7 +918,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (it->type() != STRING_DELIM)
+						if (it->type() != STRING_DELIM || it->type() == ERROR)
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
@@ -934,7 +948,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (it->type() != STRING_DELIM)
+						if (it->type() != STRING_DELIM || it->type() == ERROR)
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
