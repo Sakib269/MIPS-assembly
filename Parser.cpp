@@ -266,7 +266,7 @@ namespace simmips
 					{
 						state = LABEL;
 						it++;
-						
+
 						break;
 					}
 					if (is_int_layout(it) || is_string_layout(it))
@@ -791,8 +791,6 @@ namespace simmips
 					{
 						do
 						{
-
-
 							it++;
 							if (it->type() == EOL)
 							{
@@ -809,14 +807,6 @@ namespace simmips
 									if (it->value() == var[z])
 									{
 										k = std::stod(val[z]);
-										if (k < 0)
-										{
-											state = ERR;
-											j = std::to_string(it->line());
-											error.set("Error:" + j + ":" + " Invalid int value");
-											return error;
-											break;
-										}
 										if (val[z][0] == '+' || val[z][0] == '-')
 										{
 											sin = true;
@@ -825,14 +815,15 @@ namespace simmips
 										found = true;
 										break;
 									}
-									if (found == false)
-									{
-										state = ERR;
-										j = std::to_string(it->line());
-										error.set("Error:" + j + ":" + " Invalid int value");
-										return error;
-										break;
-									}
+
+								}
+								if (found == false)
+								{
+									state = ERR;
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									return error;
+									break;
 								}
 							}
 							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
@@ -843,7 +834,25 @@ namespace simmips
 								return error;
 								break;
 							}
-							if (cons == true)
+							if (k < 0)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid int value");
+								return error;
+								break;
+							}
+							if (cons == true && sin == true)
+							{
+								if (!inRanges(-2147483648, 2147483647, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									state = ERR;
+									break;
+								}
+							}
+							else if (cons == true && sin == false)
 							{
 								if (!inRange(0, 4294967295, k))
 								{
@@ -853,15 +862,7 @@ namespace simmips
 									break;
 								}
 							}
-							k = std::stod(it->value());
-							if (k < 0)
-							{
-								j = std::to_string(it->line());
-								error.set("Error:" + j + ":" + " Invalid int value");
-								state = ERR;
-								break;
-							}
-							if ((it->value()[0] == '-'))
+							else if (it->value() == "" || !std::stod(it->value()) || it->type() != STRING)
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -869,34 +870,53 @@ namespace simmips
 								return error;
 								break;
 							}
-							if ((it->value()[0] == '+'))
+
+							if (it->value()[0] == '+' || (it->value()[0] == '-'))
 							{
 								sin = true;
 							}
-							if (sin == true)
+							if (sin == true && cons == false)
 							{
 								k = std::stod(it->value());
-								if (!inRanges(0, 2147483647, k))
+								if (k < 0)
+								{
+									state = ERR;
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									return error;
+									break;
+								}
+								if (!inRanges(-2147483648, 2147483647, k))
 								{
 									j = std::to_string(it->line());
 									error.set("Error:" + j + ":" + " Invalid int value");
 									state = ERR;
 									break;
 								}
-
 							}
-							else if (!inRange(0, 4294967295, k))
+							else if (sin == false && cons == false)
 							{
-								j = std::to_string(it->line());
-								error.set("Error:" + j + ":" + " Invalid int value");
-								state = ERR;
-								break;
+								k = std::stod(it->value());
+								if (k < 0)
+								{
+									state = ERR;
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									return error;
+									break;
+								}
+								if (!inRange(0, 4294967295, k))
+								{
+									j = std::to_string(it->line());
+									error.set("Error:" + j + ":" + " Invalid int value");
+									state = ERR;
+									break;
+								}
 							}
-
 							it++;
 							cons = false;
-							found = false;
 							sin = false;
+							found = false;
 						} while (it->type() != EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".ascii")
