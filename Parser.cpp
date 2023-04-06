@@ -286,6 +286,14 @@ namespace simmips
 							break;
 						}
 						it++;
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							return error;
+							break;
+						}
 						break;
 					}
 					else if (!is_constant(it, tokens.end(), var, val))
@@ -350,6 +358,14 @@ namespace simmips
 							break;
 						}
 						it++;
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							return error;
+							break;
+						}
 						break;
 					}
 					if (is_label(it))
@@ -419,6 +435,14 @@ namespace simmips
 							break;
 						}
 						it++;
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							return error;
+							break;
+						}
 						break;
 					}
 					if (it != tokens.end() && it->type() == EOL)
@@ -921,13 +945,39 @@ namespace simmips
 					}
 					else if (it->value() == ".ascii")
 					{
-						do {
+						it++;
+						if (it->type() != STRING_DELIM)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != STRING || it->type() == ERROR)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != STRING_DELIM || it->type() == ERROR)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != EOL)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
 
-
-							it++;
-							
-
-						} while (it->type() == EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".asciiz")
 					{
@@ -956,7 +1006,13 @@ namespace simmips
 							break;
 						}
 						it++;
-
+						if (it->type() != EOL)
+						{
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
 					}
 					if (state == ERR)
 					{
