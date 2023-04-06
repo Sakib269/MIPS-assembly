@@ -921,16 +921,13 @@ namespace simmips
 					}
 					else if (it->value() == ".ascii")
 					{
-						it++;
-						if (it->type() != STRING_DELIM)
-						{
-							j = std::to_string(it->line());
-							error.set("Error:" + j + ":" + " Invalid int value");
-							state = ERR;
-							break;
-						}
+						do {
 
 
+							it++;
+							
+
+						} while (it->type() == EOL || it->type() == ERROR);
 					}
 					else if (it->value() == ".asciiz")
 					{
