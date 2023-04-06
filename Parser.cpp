@@ -929,23 +929,6 @@ namespace simmips
 							state = ERR;
 							break;
 						}
-						it++;
-						if (it->type() != STRING)
-						{
-							j = std::to_string(it->line());
-							error.set("Error:" + j + ":" + " Invalid int value");
-							state = ERR;
-							break;
-						}
-						it++;
-						if (it->type() != STRING_DELIM || it->type() == ERROR)
-						{
-							j = std::to_string(it->line());
-							error.set("Error:" + j + ":" + " Invalid int value");
-							state = ERR;
-							break;
-						}
-						it++;
 
 
 					}
