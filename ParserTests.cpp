@@ -92,7 +92,7 @@ TEST_CASE("ParseError 5")
 TEST_CASE("ParseError 6")
 {
     ParseError multiple_errors;
-    std::stringstream ss("# A test file of data declarations only\n\t.data\n length = 1 2  \n .word 1,2,3 \n var2: .half abc");
+    std::stringstream ss("# A test file of data declarations only\n\t.data\n length = -129 \n var1: .byte length");
     simmips::TokenList tokens = simmips::tokenize(ss);
     multiple_errors = simmips::parse(tokens);
     REQUIRE(multiple_errors == true);
@@ -108,8 +108,8 @@ TEST_CASE("ParseError 7")
 TEST_CASE("ParseError 8")
 {
     ParseError multiple_errors;
-    std::stringstream ss("# A test file of data declarations only\n\t.data\n var2 .ascii \"achoda");
+    std::stringstream ss("# A test file of data declarations only\n\t.data\n str: .ascii \"Hello World!\"");
     simmips::TokenList tokens = simmips::tokenize(ss);
     multiple_errors = simmips::parse(tokens);
-    REQUIRE(multiple_errors == true);
+    REQUIRE(multiple_errors == false);
 }

@@ -306,8 +306,10 @@ namespace simmips
 					}
 					else if (!is_label(it))
 					{
-						state = LABEL;
-						it++;
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid int value");
+						return error;
 						break;
 					}
 					else if (std::next(it)->type() == EOL)
@@ -970,14 +972,14 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (it->type() != EOL)
+						if (it->type() != EOL || it->type() == ERROR)
 						{
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid int value");
 							state = ERR;
 							break;
 						}
-
+						break;
 					}
 					else if (it->value() == ".asciiz")
 					{
@@ -1013,6 +1015,7 @@ namespace simmips
 							state = ERR;
 							break;
 						}
+						break;
 					}
 					if (state == ERR)
 					{
