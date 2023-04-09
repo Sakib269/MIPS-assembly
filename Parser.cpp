@@ -296,7 +296,7 @@ namespace simmips
 						}
 						break;
 					}
-					else if (!is_constant(it, tokens.end(), var, val))
+					else if (!is_constant(it, tokens.end(), var, val) && (it->type() != EOL))
 					{
 						state = ERR;
 						j = std::to_string(it->line());
@@ -304,7 +304,7 @@ namespace simmips
 						return error;
 						break;
 					}
-					else if (!is_label(it))
+					else if (!is_label(it) && (it->type() != EOL))
 					{
 						state = ERR;
 						j = std::to_string(it->line());

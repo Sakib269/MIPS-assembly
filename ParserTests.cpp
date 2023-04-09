@@ -107,9 +107,16 @@ TEST_CASE("ParseError 7")
 }
 TEST_CASE("ParseError 8")
 {
-    ParseError multiple_errors;
-    std::stringstream ss("# A test file of data declarations only\n\t.data\n str: .ascii \"Hello World!\"");
-    simmips::TokenList tokens = simmips::tokenize(ss);
-    multiple_errors = simmips::parse(tokens);
-    REQUIRE(multiple_errors == false);
+    std::string input = R"(
+  .data
+  var:    .ascii "abcdefg"
+  )";
+
+    std::istringstream iss(input);
+    TokenList tl = tokenize(iss);
+
+    auto err = parse(tl);
+    INFO(err.message());
+    REQUIRE_FALSE(err);
+    REQUIRE(err.message().empty());
 }
