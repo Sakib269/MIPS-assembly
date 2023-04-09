@@ -312,6 +312,11 @@ namespace simmips
 						return error;
 						break;
 					}
+					else if (it->type() == EOL)
+					{
+						it++;
+						it++;
+					}
 					else if (std::next(it)->type() == EOL)
 					{
 						it++;
