@@ -332,6 +332,12 @@ namespace simmips
 			error.set("Error:1: No lines to parse");
 			return error;
 		}
+		if (tokens.front().value() != ".data" || tokens.front().value() != ".text") 
+		{
+			state = ERR;
+			error.set("Error:1: No lines to parse");
+			return error;
+		}
 		if (tokens.front().value() == ".data" || tokens.front().value() == ".text")
 		{
 			StateType state = DECLARATION;
