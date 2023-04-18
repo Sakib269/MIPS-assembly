@@ -332,12 +332,6 @@ namespace simmips
 			error.set("Error:1: No lines to parse");
 			return error;
 		}
-		if (tokens.front().value() != ".data" || tokens.front().value() != ".text") 
-		{
-			state = ERR;
-			error.set("Error:1: No lines to parse");
-			return error;
-		}
 		if (tokens.front().value() == ".data" || tokens.front().value() == ".text")
 		{
 			StateType state = DECLARATION;
@@ -1696,7 +1690,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (it->type() != EOL) 
+						if (it->type() != EOL)
 						{
 							state = ERR;
 							j = std::to_string(it->line());
@@ -1785,7 +1779,7 @@ namespace simmips
 					if (it->value() == "move")
 					{
 						it++;
-						if (!is_register(it)) 
+						if (!is_register(it))
 						{
 							state = ERR;
 							j = std::to_string(it->line());
@@ -1822,7 +1816,7 @@ namespace simmips
 						}
 
 					}
-					else 
+					else
 					{
 						it++;
 						if (!is_register(it))
@@ -1876,8 +1870,14 @@ namespace simmips
 
 			} while ((state != ERR) && (state != HALT));
 		}
+		else
+		{
+			error.set("Error:1: No lines to parse");
+			return error;
+		}
 		return error;
 	}
+
 
 
 } // namespace si
