@@ -5,11 +5,13 @@
 #include <cwctype>
 #include <vector>
 
+using namespace std;
 namespace simmips
 {
 	extern std::vector<std::string> var;
 	extern std::vector<std::string> val;
-	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, HALT, ERR };
+	extern std::vector<std::string> labels;
+	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, HALT, DATA, ARITWO, ARITHREE, LOGICAL, MOVE, CONTROL, ERR };
 	void ParseError::set(const std::string& message)
 	{
 		// Set the error message.
@@ -79,20 +81,16 @@ namespace simmips
 		}
 		return false;
 	}
-	bool is_label(const TokenList::const_iterator& it) {
-
+	bool is_label(const TokenList::const_iterator& it, std::vector<std::string>& labels) {
 		const Token& token = *it;
 
-
 		// Check if the token is an identifier
-		if (token.type() != simmips::TokenType::STRING)
-		{
+		if (token.type() != simmips::TokenType::STRING) {
 			return false;
 		}
 
 		const std::string& identifier = token.value();
-		if (!isalpha(it->value()[0]))
-		{
+		if (!isalpha(it->value()[0])) {
 			return false;
 		}
 
@@ -104,6 +102,31 @@ namespace simmips
 		// Check that all characters in the identifier are either digits or alphabets
 		for (char c : identifier.substr(0, identifier.size() - 1)) {
 			if (!std::isalnum(c)) {
+				return false;
+			}
+		}
+
+		// Add the label to the vector if it meets the requirements
+		labels.push_back(identifier.substr(0, identifier.size() - 1));
+
+		return true;
+	}
+	bool is_immediate(string s)
+	{
+		if (s.empty()) {
+			return false;
+		}
+
+		if (s[0] == '-') {
+			s = s.substr(1);
+		}
+
+		if (s[0] == '0' && s.size() > 1 && s[1] != 'x') {
+			return false;
+		}
+
+		for (char c : s) {
+			if (!isdigit(c)) {
 				return false;
 			}
 		}
@@ -174,9 +197,124 @@ namespace simmips
 	{
 		return (low <= x && x <= high);
 	}
+	bool is_register(const TokenList::const_iterator& it) {
+		vector<string> registers = { "$zero", "$at", "$v0", "$v1", "$a0", "$a1", "$a2", "$a3",
+							   "$t0", "$t1", "$t2", "$t3", "$t4", "$t5", "$t6", "$t7",
+							   "$s0", "$s1", "$s2", "$s3", "$s4", "$s5", "$s6", "$s7",
+							   "$t8", "$t9", "$k0", "$k1", "$gp", "$sp", "$fp", "$ra",
+							   "$f0", "$f1", "$f2", "$f3", "$f4", "$f5", "$f6", "$f7",
+							   "$f8", "$f9", "$f10", "$f11", "$f12", "$f13", "$f14", "$f15",
+							   "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
+							   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31", "$0" };
+		for (string reg : registers) {
+			if (it->value() == reg) {
+				return true;
+			}
+		}
+		return false;
+	}
+	bool is_offset(string s) {
+		if (s.empty()) {
+			return false;
+		}
+
+		size_t offset_start_pos = 0;
+		size_t offset_end_pos = s.size();
+
+		if (s[0] == '-') {
+			offset_start_pos++;
+		}
+
+		for (size_t i = offset_start_pos; i < offset_end_pos; i++) {
+			if (!isdigit(s[i])) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	bool is_load_or_store_function(const TokenList::const_iterator& it) {
+		vector<string> load_functions = { "lw", "lb","lh", "li", "la", "sw", "sh", "sb" };
+		for (string func : load_functions) {
+			if (it->value() == func) {
+				return true;
+			}
+		}
+		return false;
+	}
+	bool is_logical_instruction(const TokenList::const_iterator& it) {
+		vector<string> logical_instructions = { "and", "nor", "not", "or", "xor" };
+		for (string inst : logical_instructions) {
+			if (it->value() == inst) {
+				return true;
+			}
+		}
+		return false;
+	}
+	bool is_control(const TokenList::const_iterator& it) {
+		vector<string> logical_instructions = { "j", "beq", "bne", "blt", "ble","bgt","bge" };
+		for (string inst : logical_instructions) {
+			if (it->value() == inst) {
+				return true;
+			}
+		}
+		return false;
+	}
+	bool is_arithmetic_three(const TokenList::const_iterator& it) {
+		vector<string> logical_instructions = { "add", "addu", "sub", "subu", "mul","mulo","mulou","div","divu","rem","remu" };
+		for (string inst : logical_instructions) {
+			if (it->value() == inst) {
+				return true;
+			}
+		}
+		return false;
+	}
+	bool is_arithmetic_two(const TokenList::const_iterator& it) {
+		vector<string> logical_instructions = { "mult", "multu", "div", "divu", "abs","neg" };
+		for (string inst : logical_instructions) {
+			if (it->value() == inst) {
+				return true;
+			}
+		}
+		return false;
+	}
+	bool is_move(const TokenList::const_iterator& it) {
+		vector<string> logical_instructions = { "move", "mfhi", "mflo", "mthi", "mtlo" };
+		for (string inst : logical_instructions) {
+			if (it->value() == inst) {
+				return true;
+			}
+		}
+		return false;
+	}
 	bool inRanges(signed low, signed high, double x)
 	{
 		return (low <= x && x <= high);
+	}
+	bool is_string_in_vector(const std::string& s, const std::vector<std::string>& vec)
+	{
+		return std::find(vec.begin(), vec.end(), s) != vec.end();
+	}
+	bool is_offset(const std::string& s) {
+		// Check if the string is empty
+		if (s.empty()) {
+			return false;
+		}
+
+		// Check if the first character is a digit or a minus sign
+		if (!std::isdigit(s[0]) && s[0] != '-') {
+			return false;
+		}
+
+		// Check if the remaining characters are digits
+		for (size_t i = 1; i < s.size(); i++) {
+			if (!std::isdigit(s[i])) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	ParseError parse(const TokenList& tokens)
@@ -189,11 +327,12 @@ namespace simmips
 		std::string j = "";
 		std::vector<std::string> var;
 		std::vector<std::string> val;
+		std::vector<std::string> labels;
 		if (tokens.empty()) {
 			error.set("Error:1: No lines to parse");
 			return error;
 		}
-		if (tokens.front().value() == ".data")
+		if (tokens.front().value() == ".data" || tokens.front().value() == ".text")
 		{
 			StateType state = DECLARATION;
 			auto it = tokens.begin();
@@ -213,7 +352,7 @@ namespace simmips
 						break;
 
 					}
-					if (it->value() == ".data")
+					if (it->value() == ".data" || it->value() == ".text")
 					{
 						it++;
 					}
@@ -262,7 +401,7 @@ namespace simmips
 						break;
 					}
 
-					if (is_label(it))
+					if (is_label(it, labels))
 					{
 						state = LABEL;
 						it++;
@@ -296,6 +435,36 @@ namespace simmips
 						}
 						break;
 					}
+					if (is_load_or_store_function(it))
+					{
+						state = DATA;
+						break;
+					}
+					if (is_arithmetic_two(it))
+					{
+						state = ARITWO;
+						break;
+					}
+					if (is_arithmetic_three(it))
+					{
+						state = ARITHREE;
+						break;
+					}
+					if (is_control(it))
+					{
+						state = CONTROL;
+						break;
+					}
+					if (is_logical_instruction(it))
+					{
+						state = LOGICAL;
+						break;
+					}
+					if (is_move(it))
+					{
+						state = MOVE;
+						break;
+					}
 					else if (!is_constant(it, tokens.end(), var, val) && (it->type() != EOL))
 					{
 						state = ERR;
@@ -304,7 +473,7 @@ namespace simmips
 						return error;
 						break;
 					}
-					else if (!is_label(it) && (it->type() != EOL))
+					else if (!is_label(it, labels) && (it->type() != EOL))
 					{
 						state = ERR;
 						j = std::to_string(it->line());
@@ -375,7 +544,7 @@ namespace simmips
 						}
 						break;
 					}
-					if (is_label(it))
+					if (is_label(it, labels))
 					{
 						state = LABEL;
 						it++;
@@ -419,7 +588,7 @@ namespace simmips
 						state = HALT;
 						break;
 					}
-					if (is_label(it))
+					if (is_label(it, labels))
 					{
 						state = LABEL;
 						it++;
@@ -1044,6 +1213,11 @@ namespace simmips
 
 						}
 					}
+					else if (it->value() == ".text")
+					{
+						state = DECLARATION;
+						it++;
+					}
 					else if (it->type() == ERROR)
 					{
 						state = ERR;
@@ -1065,6 +1239,505 @@ namespace simmips
 						break;
 					}
 					break;
+				case DATA:
+
+					if (it->value() == "li")
+					{
+						it++;
+						if (!is_register(it))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != SEP)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (!is_immediate(it->value()))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+						}
+						else if (it->type() == ERROR)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							state = ERR;
+							break;
+
+						}
+						else if (std::next(it)->type() == EOL)
+						{
+							it++;
+							it++;
+							state = CHOICE;
+						}
+						else if (it->type() != EOL)
+						{
+							state = ERR;
+							break;
+						}
+						break;
+					}
+					else
+					{
+						it++;
+						if (!is_register(it))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid Register");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != SEP)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid SEP");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (is_register(it) || is_string_in_vector(it->value(), labels))
+						{
+							it++;
+						}
+						else if (isDigit(it->value()))
+						{
+							it++;
+							if (it->type() != OPEN_PAREN)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid memref");
+								state = ERR;
+								break;
+							}
+							it++;
+							if (!is_register(it))
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid memref");
+								state = ERR;
+								break;
+							}
+							it++;
+							if (it->type() != CLOSE_PAREN)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid memref");
+								state = ERR;
+								break;
+							}
+							it++;
+						}
+						else
+						{
+							if (it->type() != OPEN_PAREN)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid memref");
+								state = ERR;
+								break;
+							}
+							it++;
+							if (!is_register(it))
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid memref");
+								state = ERR;
+								break;
+							}
+							it++;
+							if (it->type() != CLOSE_PAREN)
+							{
+								state = ERR;
+								j = std::to_string(it->line());
+								error.set("Error:" + j + ":" + " Invalid memref");
+								state = ERR;
+								break;
+							}
+							it++;
+						}
+						if (it->type() == ERROR)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid memref");
+							state = ERR;
+							break;
+						}
+						if (it->type() == EOL)
+						{
+							it++;
+						}
+						if (state == ERR)
+						{
+							break;
+						}
+
+					}
+					break;
+				case ARITWO:
+
+					it++;
+					if (!is_register(it))
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
+					it++;
+					if (it->type() != SEP)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
+					it++;
+					if (!is_register(it))
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
+					it++;
+					if (it->type() != EOL)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
+					break;
+				case ARITHREE:
+					it++;
+					if (!is_register(it))
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
+					it++;
+					if (it->type() != SEP)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
+					it++;
+					if (!is_register(it))
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
+					if (it->type() != SEP)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
+					it++;
+					if (!is_register(it) || !isDigit(it->value()))
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
+					if (it->type() != EOL)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
+					it++;
+					if (it->type() == ERROR)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid memref");
+						state = ERR;
+						break;
+					}
+					if (it->type() == EOL)
+					{
+						it++;
+					}
+					if (state == ERR)
+					{
+						break;
+					}
+
+
+
+
+					break;
+				case LOGICAL:
+					if (it->value() == "not")
+					{
+						it++;
+						if (!is_register(it))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid memref");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != SEP)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (!is_register(it) || isDigit(it->value()))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid memref");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+					}
+					else
+					{
+						it++;
+						if (!is_register(it))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != SEP)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (!is_register(it))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						if (it->type() != SEP)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (!is_register(it) || !isDigit(it->value()))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+					}
+
+					break;
+
+				case CONTROL:
+					if (it->value() == "j")
+					{
+						it++;
+						if (!is_string_in_vector(it->value(), labels))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid memref");
+							state = ERR;
+							break;
+						}
+					}
+					else
+					{
+						it++;
+						if (!is_register(it))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != SEP)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (!is_register(it) || !isDigit(it->value()))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						if (it->type() != SEP)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (!is_string_in_vector(it->value(), labels))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+					}
+
+					break;
+				case MOVE:
+					if (it->value() == "move")
+					{
+						it++;
+						if (!is_register(it)) 
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != SEP)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (!is_register(it))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+
+					}
+
+
+
+
+
+					break;
 				case ERR:
 
 
@@ -1080,10 +1753,6 @@ namespace simmips
 
 			} while ((state != ERR) && (state != HALT));
 		}
-		/*if (tokens.front().value() != ".text" && state != HALT)
-		{
-			error.set("No tokens to parse.");
-		}*/
 		return error;
 	}
 
