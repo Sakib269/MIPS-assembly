@@ -136,6 +136,7 @@ namespace simmips
 	bool is_constant(TokenList::const_iterator& it, const TokenList::const_iterator& end, std::vector<std::string>& var, std::vector<std::string>& val)
 	{
 		bool sign = false;
+
 		if (it == end) {
 			return false;
 		}
@@ -413,28 +414,6 @@ namespace simmips
 						state = LAYOUT;
 						break;
 					}
-					if (is_constant(it, tokens.end(), var, val))
-					{
-						state = CONSTANT;
-						if (it->value() == "")
-						{
-							state = ERR;
-							j = std::to_string(it->line());
-							error.set("Error:" + j + ":" + " Invalid int value");
-							return error;
-							break;
-						}
-						it++;
-						if (it->type() != EOL)
-						{
-							state = ERR;
-							j = std::to_string(it->line());
-							error.set("Error:" + j + ":" + " Invalid int value");
-							return error;
-							break;
-						}
-						break;
-					}
 					if (is_load_or_store_function(it))
 					{
 						state = DATA;
@@ -465,6 +444,29 @@ namespace simmips
 						state = MOVE;
 						break;
 					}
+					if (is_constant(it, tokens.end(), var, val))
+					{
+						state = CONSTANT;
+						if (it->value() == "")
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							return error;
+							break;
+						}
+						it++;
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid int value");
+							return error;
+							break;
+						}
+						break;
+					}
+					
 					else if (!is_constant(it, tokens.end(), var, val) && (it->type() != EOL))
 					{
 						state = ERR;
@@ -1288,6 +1290,12 @@ namespace simmips
 							break;
 
 						}
+						else if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+						{
+							state = CHOICE;
+							it++;
+							break;
+						}
 						else if (std::next(it)->type() == EOL)
 						{
 							it++;
@@ -1326,7 +1334,7 @@ namespace simmips
 						{
 							it++;
 						}
-						else if (isDigit(it->value()))
+						else if (isDigit(it->value()) && it->type() == STRING)
 						{
 							it++;
 							if (it->type() != OPEN_PAREN)
@@ -1504,6 +1512,7 @@ namespace simmips
 						state = ERR;
 						break;
 					}
+					it++;
 					if (it->type() != SEP)
 					{
 						state = ERR;
@@ -1513,15 +1522,7 @@ namespace simmips
 						break;
 					}
 					it++;
-					if (!is_register(it) || !isDigit(it->value()))
-					{
-						state = ERR;
-						j = std::to_string(it->line());
-						error.set("Error:" + j + ":" + " Invalid instruction");
-						state = ERR;
-						break;
-					}
-					if (it->type() != EOL)
+					if (!is_register(it) && !isDigit(it->value()))
 					{
 						state = ERR;
 						j = std::to_string(it->line());
@@ -1530,6 +1531,14 @@ namespace simmips
 						break;
 					}
 					it++;
+					if (it->type() != EOL)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						state = ERR;
+						break;
+					}
 					if (it->type() == ERROR)
 					{
 						state = ERR;
@@ -1699,6 +1708,12 @@ namespace simmips
 							break;
 
 						}
+						if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+						{
+							state = CHOICE;
+							it++;
+							break;
+						}
 					}
 					else
 					{
@@ -1721,7 +1736,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (!is_register(it) || !isDigit(it->value()))
+						if (!is_register(it) && !isDigit(it->value()))
 						{
 							state = ERR;
 							j = std::to_string(it->line());
@@ -1729,6 +1744,7 @@ namespace simmips
 							state = ERR;
 							break;
 						}
+						it++;
 						if (it->type() != SEP)
 						{
 							state = ERR;
