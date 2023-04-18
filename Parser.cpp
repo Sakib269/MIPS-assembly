@@ -395,7 +395,7 @@ namespace simmips
 						break;
 
 					}
-					if (it->value() == ".data")
+					if (it->value() == ".data" || it->value() == ".text")
 					{
 						state = DECLARATION;
 						break;
@@ -1632,6 +1632,16 @@ namespace simmips
 							state = ERR;
 							break;
 						}
+						it++;
+						if (it->type() != EOL) 
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid memref");
+							state = ERR;
+							break;
+
+						}
 					}
 					else
 					{
@@ -1732,11 +1742,27 @@ namespace simmips
 						}
 
 					}
-
-
-
-
-
+					else 
+					{
+						it++;
+						if (!is_register(it))
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						it++;
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+					}
 					break;
 				case ERR:
 
