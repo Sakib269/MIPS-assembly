@@ -507,7 +507,7 @@ namespace simmips
 						break;
 
 					}
-					if (it->value() == ".data")
+					if (it->value() == ".data" || it->value() == ".text")
 					{
 						state = DECLARATION;
 						break;
@@ -578,7 +578,7 @@ namespace simmips
 						break;
 
 					}
-					if (it->value() == ".data")
+					if (it->value() == ".data" || it->value() == ".text")
 					{
 						state = DECLARATION;
 						break;
@@ -658,7 +658,7 @@ namespace simmips
 						break;
 
 					}
-					if (it->value() == ".data")
+					if (it->value() == ".data" || it->value() == ".text")
 					{
 						state = DECLARATION;
 						break;
@@ -1395,9 +1395,22 @@ namespace simmips
 							state = ERR;
 							break;
 						}
-						if (it->type() == EOL)
+						if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+						{
+							state = CHOICE;
+							it++;
+							break;
+						}
+						else if (std::next(it)->type() == EOL)
 						{
 							it++;
+							it++;
+						}
+						else if (it->type() != EOL)
+						{
+							state = ERR;
+							break;
+
 						}
 						if (state == ERR)
 						{
@@ -1443,6 +1456,24 @@ namespace simmips
 						error.set("Error:" + j + ":" + " Invalid instruction");
 						state = ERR;
 						break;
+					}
+					it++;
+					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					{
+						state = CHOICE;
+						it++;
+						break;
+					}
+					else if (std::next(it)->type() == EOL)
+					{
+						it++;
+						it++;
+					}
+					else if (it->type() != EOL)
+					{
+						state = ERR;
+						break;
+
 					}
 					break;
 				case ARITHREE:
@@ -1507,13 +1538,22 @@ namespace simmips
 						state = ERR;
 						break;
 					}
-					if (it->type() == EOL)
+					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					{
+						state = CHOICE;
+						it++;
+						break;
+					}
+					else if (std::next(it)->type() == EOL)
 					{
 						it++;
+						it++;
 					}
-					if (state == ERR)
+					else if (it->type() != EOL)
 					{
+						state = ERR;
 						break;
+
 					}
 
 
@@ -1617,6 +1657,23 @@ namespace simmips
 						}
 						it++;
 					}
+					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					{
+						state = CHOICE;
+						it++;
+						break;
+					}
+					else if (std::next(it)->type() == EOL)
+					{
+						it++;
+						it++;
+					}
+					else if (it->type() != EOL)
+					{
+						state = ERR;
+						break;
+
+					}
 
 					break;
 
@@ -1698,6 +1755,23 @@ namespace simmips
 							state = ERR;
 							break;
 						}
+						if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+						{
+							state = CHOICE;
+							it++;
+							break;
+						}
+						else if (std::next(it)->type() == EOL)
+						{
+							it++;
+							it++;
+						}
+						else if (it->type() != EOL)
+						{
+							state = ERR;
+							break;
+
+						}
 					}
 
 					break;
@@ -1762,6 +1836,23 @@ namespace simmips
 							state = ERR;
 							break;
 						}
+					}
+					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					{
+						state = CHOICE;
+						it++;
+						break;
+					}
+					else if (std::next(it)->type() == EOL)
+					{
+						it++;
+						it++;
+					}
+					else if (it->type() != EOL)
+					{
+						state = ERR;
+						break;
+
 					}
 					break;
 				case ERR:
