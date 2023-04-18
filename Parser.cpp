@@ -1872,7 +1872,7 @@ namespace simmips
 		}
 		else
 		{
-			error.set("Error:1: No lines to parse");
+			error.set("Error:2: No lines to parse");
 			return error;
 		}
 		return error;
