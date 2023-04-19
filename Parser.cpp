@@ -284,7 +284,7 @@ namespace simmips
 		return false;
 	}
 	bool is_arithmetic_two(const TokenList::const_iterator& it) {
-		vector<string> logical_instructions = { "mult", "multu", "div", "divu", "abs","neg","negu"};
+		vector<string> logical_instructions = { "mult", "multu", "div", "divu", "abs","neg","negu" };
 		for (string inst : logical_instructions) {
 			if (it->value() == inst) {
 				return true;
@@ -1537,7 +1537,7 @@ namespace simmips
 					}
 					break;
 				case DIV:
-					if (!is_register(it) && !isDigit(it->value())) 
+					if (!is_register(it) && !isDigit(it->value()))
 					{
 						state = ERR;
 						j = std::to_string(it->line());
@@ -1551,6 +1551,14 @@ namespace simmips
 						state = ERR;
 						j = std::to_string(it->line());
 						error.set("Error:" + j + ":" + " Invalid instructions");
+						state = ERR;
+						break;
+					}
+					if (it->type() == ERROR)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid register");
 						state = ERR;
 						break;
 					}
@@ -1983,7 +1991,11 @@ namespace simmips
 		}
 		return error;
 	}
+	/*std::pair<ParseError, VirtualMachine> simmips::parseVM(const TokenList& tokens)
+	{
+		VirtualMachine vm(10,10);
 
+	}*/
 
 
 } // namespace si
