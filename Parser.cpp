@@ -325,6 +325,7 @@ namespace simmips
 		double k = 0;
 		bool cons = false;
 		bool found = false;
+		bool text = false;
 		std::string j = "";
 		std::vector<std::string> var;
 		std::vector<std::string> val;
@@ -353,9 +354,14 @@ namespace simmips
 						break;
 
 					}
-					if (it->value() == ".data" || it->value() == ".text")
+					if (it->value() == ".data")
 					{
 						it++;
+					}
+					if (it->value() == ".text")
+					{
+						it++;
+						text = true;
 					}
 					if (it->type() == EOL)
 					{
@@ -404,6 +410,14 @@ namespace simmips
 
 					if (is_label(it, labels))
 					{
+						if (it->value() == "main:" && text == false) 
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " No .text found");
+							return error;
+							break;
+						}
 						state = LABEL;
 						it++;
 
@@ -678,6 +692,11 @@ namespace simmips
 								return error;
 								break;
 							}
+							else if (it->value() == "0") 
+							{
+								it++;
+								break;
+							}
 							else if (!isDigit(it->value()) && it->type() == STRING && it->value()[0] != '+' && it->value()[0] != '-')
 							{
 								for (size_t z = 0; z < var.size(); z++)
@@ -784,6 +803,11 @@ namespace simmips
 								j = std::to_string(it->line());
 								error.set("Error:" + j + ":" + " Invalid int value");
 								return error;
+								break;
+							}
+							else if (it->value() == "0")
+							{
+								it++;
 								break;
 							}
 							else if (!isDigit(it->value()) && it->type() == STRING && it->value()[0] != '+' && it->value()[0] != '-')
@@ -894,6 +918,11 @@ namespace simmips
 								return error;
 								break;
 							}
+							else if (it->value() == "0")
+							{
+								it++;
+								break;
+							}
 							else if (!isDigit(it->value()) && it->type() == STRING && it->value()[0] != '+' && it->value()[0] != '-')
 							{
 								for (size_t z = 0; z < var.size(); z++)
@@ -1000,6 +1029,11 @@ namespace simmips
 								j = std::to_string(it->line());
 								error.set("Error:" + j + ":" + " Invalid int value");
 								return error;
+								break;
+							}
+							else if (it->value() == "0")
+							{
+								it++;
 								break;
 							}
 							else if (!isDigit(it->value()) && it->type() == STRING && it->value()[0] != '+' && it->value()[0] != '-')
@@ -1608,7 +1642,12 @@ namespace simmips
 							state = ERR;
 							break;
 						}
-						it++;
+						if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+						{
+							state = CHOICE;
+							it++;
+							break;
+						}
 					}
 					else
 					{
@@ -1828,6 +1867,12 @@ namespace simmips
 							j = std::to_string(it->line());
 							error.set("Error:" + j + ":" + " Invalid instruction");
 							state = ERR;
+							break;
+						}
+						if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+						{
+							state = CHOICE;
+							it++;
 							break;
 						}
 
