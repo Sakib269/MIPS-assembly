@@ -1,5 +1,5 @@
 #include "VirtualMachine.hpp"
-
+#include "VirtualMachineInterface.hpp"
 #include <stdexcept>
 
 namespace simmips {

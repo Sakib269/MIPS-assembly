@@ -8,6 +8,7 @@
 #include <iostream>	
 #include <list>
 #include "VirtualMachine.hpp"
+#include "VirtualMachineInterface.hpp"
 #include <vector>
 
 namespace simmips

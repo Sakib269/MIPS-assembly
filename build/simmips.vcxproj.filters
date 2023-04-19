@@ -13,6 +13,9 @@
     <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Parser.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Token.hpp">
@@ -22,6 +25,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Parser.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachineInterface.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachine.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
