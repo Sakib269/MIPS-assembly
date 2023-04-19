@@ -11,7 +11,7 @@ namespace simmips
 	extern std::vector<std::string> var;
 	extern std::vector<std::string> val;
 	extern std::vector<std::string> labels;
-	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, HALT, DATA, ARITWO, ARITHREE, LOGICAL, MOVE, CONTROL, ERR };
+	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, HALT, DATA, ARITWO, ARITHREE, DIV, LOGICAL, MOVE, CONTROL, ERR };
 	void ParseError::set(const std::string& message)
 	{
 		// Set the error message.
@@ -284,7 +284,7 @@ namespace simmips
 		return false;
 	}
 	bool is_arithmetic_two(const TokenList::const_iterator& it) {
-		vector<string> logical_instructions = { "mult", "multu", "div", "divu", "abs","neg" };
+		vector<string> logical_instructions = { "mult", "multu", "div", "divu", "abs","neg","negu"};
 		for (string inst : logical_instructions) {
 			if (it->value() == inst) {
 				return true;
@@ -422,7 +422,7 @@ namespace simmips
 
 					if (is_label(it, labels))
 					{
-						if (it->value() == "main:" && text == false) 
+						if (it->value() == "main:" && text == false)
 						{
 							state = ERR;
 							j = std::to_string(it->line());
@@ -492,7 +492,7 @@ namespace simmips
 						}
 						break;
 					}
-					
+
 					else if (!is_constant(it, tokens.end(), var, val) && (it->type() != EOL))
 					{
 						state = ERR;
@@ -704,7 +704,7 @@ namespace simmips
 								return error;
 								break;
 							}
-							else if (it->value() == "0") 
+							else if (it->value() == "0")
 							{
 								it++;
 								break;
@@ -1503,6 +1503,12 @@ namespace simmips
 						break;
 					}
 					it++;
+					if (it->type() == SEP)
+					{
+						state = DIV;
+						it++;
+						break;
+					}
 					if (it->type() != EOL)
 					{
 						state = ERR;
@@ -1511,7 +1517,7 @@ namespace simmips
 						state = ERR;
 						break;
 					}
-					it++;
+
 					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
 					{
 						state = CHOICE;
@@ -1528,6 +1534,23 @@ namespace simmips
 						state = ERR;
 						break;
 
+					}
+					break;
+				case DIV:
+					if (!is_register(it) && !isDigit(it->value())) 
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid register");
+						state = ERR;
+						break;
+					}
+					it++;
+					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					{
+						state = CHOICE;
+						it++;
+						break;
 					}
 					break;
 				case ARITHREE:
@@ -1717,7 +1740,7 @@ namespace simmips
 							state = ERR;
 							break;
 						}
-						
+
 					}
 					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
 					{
