@@ -1,42 +1,49 @@
-#ifndef VIRTUALMACHINE_HPP
-#define VIRTUALMACHINE_HPP
-
-#include <cstdlib>
-#include <string>
 #include <cstdint>
-
-
+#include <vector>
+#include <map>
+#include <string>
+#include <array>
 #include "VirtualMachineInterface.hpp"
 
 namespace simmips {
 
     class VirtualMachine : public VirtualMachineInterface {
     public:
-        VirtualMachine(std::size_t memory_size, std::size_t instruction_size);
-        std::size_t getMemorySize() const noexcept override;
-        std::size_t getInstructionSize() const noexcept override;
-        uint8_t getMemoryByte(uint32_t address) const override;
-        uint32_t getRegister(RegisterKind reg) const noexcept override;
-        uint32_t getCurrentSourceLine() const noexcept override;
-        bool isError() const noexcept override;
-        std::string getError() const noexcept override;
-        void step() override;
+        // Constructors and assignment operators for value and move semantics
+        VirtualMachine();
+        VirtualMachine(const VirtualMachine& other);
+        VirtualMachine(VirtualMachine&& other) noexcept;
+        VirtualMachine& operator=(const VirtualMachine& other);
+        VirtualMachine& operator=(VirtualMachine&& other) noexcept;
 
-        // Additional public members to set simulated memory, register contents, etc.
-        void setMemoryByte(uint32_t address, uint8_t value);
-        void setRegister(RegisterKind reg, uint32_t value);
-        void setCurrentSourceLine(uint32_t line_number);
-        void setError(const std::string& error);
+        // VirtualMachineInterface implementation
+        // ...
+        std::size_t getMemorySize() const noexcept;
+        std::size_t getInstructionSize() const noexcept;
+        uint8_t getMemoryByte(uint32_t address) const;
+        uint32_t getRegister(RegisterKind reg) const noexcept;
+        uint32_t getCurrentSourceLine() const noexcept;
+        bool isError() const noexcept;
+        std::string getError() const noexcept;
+        void step();
+
     private:
-        std::size_t memory_size_;
-        std::size_t instruction_size_;
-        uint8_t* memory_;
-        uint32_t registers_[35];
-        uint32_t current_source_line_;
-        bool is_error_;
-        std::string error_;
+        // Data structure 1: Registers
+        std::array<std::uint32_t, 34> registers;
+
+        // Data structure 2: Memory
+        std::vector<std::uint8_t> memory;
+
+        // Data structure 3a: Label to memory location associations
+        std::map<std::string, std::uint32_t> memoryLabels;
+
+        // Data structure 3b: Label to instruction index associations
+        std::map<std::string, std::size_t> instructionLabels;
+
+        // Data structure 4: Program
+        using Opcode = std::uint32_t;
+        using Operand = std::uint32_t;
+        std::vector<std::pair<Opcode, std::vector<Operand>>> program;
     };
 
-} // end namespace simmips
-
-#endif
+} // namespace simmips

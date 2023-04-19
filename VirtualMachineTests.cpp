@@ -2,17 +2,36 @@
 #include "catch.hpp"
 #include "VirtualMachine.hpp"
 
-TEST_CASE("VirtualMachine: getMemorySize") {
-    simmips::VirtualMachine vm{ 10, 10 };
-    REQUIRE(vm.getMemorySize() == 10);
-}
+TEST_CASE("VirtualMachine basic functionality") {
+    simmips::VirtualMachine vm;
 
-TEST_CASE("VirtualMachine: getInstructionSize") {
-    simmips::VirtualMachine vm{ 10, 10 };
-    REQUIRE(vm.getInstructionSize() == 10);
-}
-TEST_CASE("VirtualMachine: getMemoryByte") {
-    simmips::VirtualMachine vm{ 10, 10 };
-    vm.setMemoryByte(0, 42);
-    REQUIRE(vm.getMemoryByte(0) == 42);
+    SECTION("Memory size is correctly reported") {
+        REQUIRE(vm.getMemorySize() == 1024);
+    }
+
+    SECTION("Instruction size is initially zero") {
+        REQUIRE(vm.getInstructionSize() == 0);
+    }
+
+    SECTION("Reading memory byte at a valid address") {
+        REQUIRE_NOTHROW(vm.getMemoryByte(0));
+    }
+
+    SECTION("Reading memory byte at an invalid address") {
+        REQUIRE_THROWS_AS(vm.getMemoryByte(1024), std::range_error);
+    }
+
+    SECTION("Initial source line is zero") {
+        REQUIRE(vm.getCurrentSourceLine() == 0);
+    }
+
+    SECTION("Initial error state is false") {
+        REQUIRE(vm.isError() == false);
+    }
+
+    SECTION("No error message when not in error state") {
+        REQUIRE(vm.getError() == "");
+    }
+
+    // Add more test cases and sections as needed to test other functionalities
 }

@@ -1,72 +1,77 @@
 #include "VirtualMachine.hpp"
-#include "VirtualMachineInterface.hpp"
 #include <stdexcept>
-
 namespace simmips {
 
-    VirtualMachine::VirtualMachine(std::size_t memory_size, std::size_t instruction_size)
-        : memory_size_{ memory_size },
-        instruction_size_{ instruction_size },
-        memory_{ new uint8_t[memory_size] },
-        registers_{ 0 },
-        current_source_line_{ 0 },
-        is_error_{ false },
-        error_{ "" }
-    {}
+	VirtualMachine::VirtualMachine() : registers{}, memory(1024, 0), memoryLabels{}, instructionLabels{}, program{} {}
 
-    std::size_t VirtualMachine::getMemorySize() const noexcept {
-        return memory_size_;
-    }
+	VirtualMachine::VirtualMachine(const VirtualMachine& other) :
+		registers{ other.registers }, memory{ other.memory }, memoryLabels{ other.memoryLabels }, instructionLabels{ other.instructionLabels }, program{ other.program } {}
 
-    std::size_t VirtualMachine::getInstructionSize() const noexcept {
-        return instruction_size_;
-    }
+	VirtualMachine::VirtualMachine(VirtualMachine&& other) noexcept :
+		registers{ std::move(other.registers) }, memory{ std::move(other.memory) },
+		memoryLabels{ std::move(other.memoryLabels) }, instructionLabels{ std::move(other.instructionLabels) }, program{ std::move(other.program) } {}
 
-    uint8_t VirtualMachine::getMemoryByte(uint32_t address) const {
-        if (address >= memory_size_) {
-            throw std::range_error("Invalid memory address");
-        }
-        return memory_[address];
-    }
+	VirtualMachine& VirtualMachine::operator=(const VirtualMachine& other) {
+		registers = other.registers;
+		memory = other.memory;
+		memoryLabels = other.memoryLabels;
+		instructionLabels = other.instructionLabels;
+		program = other.program;
+		return *this;
+	}
 
-    uint32_t VirtualMachine::getRegister(RegisterKind reg) const noexcept {
-        return registers_[reg];
-    }
+	VirtualMachine& VirtualMachine::operator=(VirtualMachine&& other) noexcept {
+		registers = std::move(other.registers);
+		memory = std::move(other.memory);
+		memoryLabels = std::move(other.memoryLabels);
+		instructionLabels = std::move(other.instructionLabels);
+		program = std::move(other.program);
+		return *this;
+	}
 
-    uint32_t VirtualMachine::getCurrentSourceLine() const noexcept {
-        return current_source_line_;
-    }
+	// Implement VirtualMachineInterface methods and any other public members needed
+	// ...
+	std::size_t VirtualMachine::getMemorySize() const noexcept {
+		return memory.size();
+	}
 
-    bool VirtualMachine::isError() const noexcept {
-        return is_error_;
-    }
+	std::size_t VirtualMachine::getInstructionSize() const noexcept {
+		return program.size();
+	}
 
-    std::string VirtualMachine::getError() const noexcept {
-        return error_;
-    }
+	uint8_t VirtualMachine::getMemoryByte(uint32_t address) const {
+		if (address < memory.size()) {
+			return memory[address];
+		}
+		else {
+			throw std::range_error("Invalid memory address");
+		}
+	}
 
-    void VirtualMachine::step() {
-        // Implement the step function
-    }
+	uint32_t VirtualMachine::getRegister(RegisterKind reg) const noexcept {
+		return registers[reg];
+	}
 
-    void VirtualMachine::setMemoryByte(uint32_t address, uint8_t value) {
-        if (address >= memory_size_) {
-            throw std::range_error("Invalid memory address");
-        }
-        memory_[address] = value;
-    }
+	uint32_t VirtualMachine::getCurrentSourceLine() const noexcept {
+		// This is just an example. You may need to modify this based on how you store source line information.
+		return registers[RegisterPC];
+	}
 
-    void VirtualMachine::setRegister(RegisterKind reg, uint32_t value) {
-        registers_[reg] = value;
-    }
+	bool VirtualMachine::isError() const noexcept {
+		// Implement your error checking logic here.
+		// For example, you can use a boolean flag to indicate whether the VM is in an error state.
+		return false;
+	}
 
-    void VirtualMachine::setCurrentSourceLine(uint32_t line_number) {
-        current_source_line_ = line_number;
-    }
+	std::string VirtualMachine::getError() const noexcept {
+		// Implement your error message retrieval logic here.
+		// If the VM is not in an error state, return an empty string.
+		return "";
+	}
 
-    void VirtualMachine::setError(const std::string& error) {
-        is_error_ = true;
-        error_ = error;
-    }
-
-} // end namespace simmips
+	void VirtualMachine::step() {
+		// Implement the logic for executing one instruction here.
+		// Update memory, registers, program counter, and error state if necessary.
+		// If the VM is in an error state, this method should have no effect.
+	}
+} // namespace simmips
