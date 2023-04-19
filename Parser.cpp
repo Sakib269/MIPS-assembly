@@ -1535,7 +1535,17 @@ namespace simmips
 					}
 					break;
 				case DIV:
-					if (it->type() == STRING && !is_register(it) && !isDigit(it->value()))
+					if (it->type() != STRING)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid register");
+						state = ERR;
+						break;
+
+
+					}
+					if (!is_register(it) && !isDigit(it->value()))
 					{
 						state = ERR;
 						j = std::to_string(it->line());
