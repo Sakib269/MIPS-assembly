@@ -5,6 +5,7 @@
 #include <string>
 #include <cstdint>
 
+
 #include "VirtualMachineInterface.hpp"
 
 namespace simmips {
