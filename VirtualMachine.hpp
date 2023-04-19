@@ -1,3 +1,6 @@
+#pragma once
+#ifndef VIRTUALMACHINE_HPP
+#define VIRTUALMACHINE_HPP
 #include <cstdint>
 #include <vector>
 #include <map>
@@ -48,3 +51,4 @@ namespace simmips {
     };
 
 } // namespace simmips
+#endif

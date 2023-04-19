@@ -2001,13 +2001,13 @@ namespace simmips
 		}
 		return error;
 	}
-	/*std::pair<ParseError, VirtualMachine> parseVM(const TokenList& tokens)
+	std::pair<ParseError, VirtualMachine> parseVM(const TokenList& tokens)
 	{
 		ParseError err;
 		VirtualMachine vm;
 
 		std::tie(err, vm) = parseVM(tokens);
 		return pair<ParseError, VirtualMachine>(err, vm);
-	}*/
+	}
 
 } // namespace si
