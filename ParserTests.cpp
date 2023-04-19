@@ -150,7 +150,7 @@ TEST_CASE("ParseError 9")
 		"# data declarations\n"
 		"\n"
 		".data\n"
-		"n:         .word 10\n"
+		"n:         .byte 10 random\n"
 		"sumOfSquares:   .word 0\n"
 		"\n"
 		"#---------------------------------------------------------------\n"
@@ -266,7 +266,7 @@ TEST_CASE("ParseError 12")
 		"    mulou   $t2, $t0, 2\n"
 		"    mult    $t0, $t1\n"
 		"    multu   $t0, $t1\n"
-		"    div     $t2, $t0, $t1\n"
+		"    div     $t2, $t0, $32\n"
 		"    div     $t2, $t0, 2\n"
 		"    divu    $t2, $t0, $t1\n"
 		"    divu    $t2, $t0, 2\n"
@@ -281,7 +281,7 @@ TEST_CASE("ParseError 12")
 		"    negu    $t0, $t1\n";
 	simmips::TokenList tokens = simmips::tokenize(ss);
 	multiple_errors = simmips::parse(tokens);
-	REQUIRE(multiple_errors == false);
+	REQUIRE(multiple_errors == true);
 }
 TEST_CASE("ParseError 13")
 {

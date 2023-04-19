@@ -1276,12 +1276,6 @@ namespace simmips
 						break;
 
 					}
-					else if (std::next(it)->type() == EOL)
-					{
-						it++;
-						it++;
-						state = CHOICE;
-					}
 					else if (it->type() != EOL)
 					{
 						state = ERR;
@@ -1538,7 +1532,7 @@ namespace simmips
 					}
 					break;
 				case DIV:
-					if (!is_register(it) && !isDigit(it->value()))
+					if (!is_register(it) && !isDigit(it->value()) && it->type() != EOL)
 					{
 						state = ERR;
 						j = std::to_string(it->line());
