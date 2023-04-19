@@ -12,6 +12,9 @@ Lexer.cpp
 Lexer.hpp
 Parser.hpp
 Parser.cpp
+VirtualMachineInterface.hpp
+VirtualMachine.hpp
+VirtualMachine.cpp
 )
 
 # add source for library unit tests here
@@ -20,6 +23,7 @@ set(LIB_TEST_SOURCE
   TokenTests.cpp
   LexerTests.cpp
   ParserTests.cpp
+  VirtualMachineTests.cpp
 )
 
 # add source for tui modules here
