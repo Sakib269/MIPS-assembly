@@ -388,7 +388,7 @@ TEST_CASE("ParseError 16")
 		"# data declarations\n"
 		"\n"
 		".data\n"
-		"n:             .word 10\n"
+		"n:             .half 10  \n"
 		"sumOfSquares:  .word 0\n"
 		"\n"
 		"#---------------------------------------------------------------\n"

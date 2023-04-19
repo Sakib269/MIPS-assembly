@@ -8,6 +8,7 @@
 #include <iostream>	
 #include <list>
 #include "VirtualMachine.hpp"
+#include <vector>
 
 namespace simmips
 {
@@ -29,12 +30,17 @@ namespace simmips
 		/// returns string that contains the error message if set
 		/// returns empty string otherwise
 		std::string message();
-
+		
 		
 	private:
 		std::string error_message;
+		std::vector<std::string> val;
+		std::vector<std::string> var;
 	};
 
+	std::pair<ParseError, VirtualMachine> parseVM(const TokenList& tokens);
 	ParseError parse(const TokenList& tokens);
+	//ParseError is_constant(TokenList::const_iterator& it, const TokenList::const_iterator& end);
+	
 }
 #endif

@@ -1,0 +1,5 @@
+if(EXISTS "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/unit_tests_tests-b858cb2.cmake")
+  include("C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/unit_tests_tests-b858cb2.cmake")
+else()
+  add_test(unit_tests_NOT_BUILT-b858cb2 unit_tests_NOT_BUILT-b858cb2)
+endif()

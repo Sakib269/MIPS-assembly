@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\simmips.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Token.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Lexer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Parser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Token.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Lexer.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Parser.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{292BEED6-67BC-3732-884F-318F2EAA086A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{47DEB896-ED0E-3BAE-A0B8-4DFB7AD4619F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
