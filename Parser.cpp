@@ -1546,6 +1546,14 @@ namespace simmips
 						break;
 					}
 					it++;
+					if (it->type() != EOL)
+					{
+						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instructions");
+						state = ERR;
+						break;
+					}
 					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
 					{
 						state = CHOICE;
