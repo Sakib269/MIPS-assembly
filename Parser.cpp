@@ -1279,6 +1279,9 @@ namespace simmips
 					else if (it->type() != EOL)
 					{
 						state = ERR;
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid int value");
+						state = ERR;
 						break;
 					}
 					break;
@@ -1532,7 +1535,7 @@ namespace simmips
 					}
 					break;
 				case DIV:
-					if (!is_register(it) && !isDigit(it->value()) && it->type() != EOL)
+					if (it->type() == STRING && !is_register(it) && !isDigit(it->value()))
 					{
 						state = ERR;
 						j = std::to_string(it->line());
@@ -1967,7 +1970,8 @@ namespace simmips
 					break;
 				case ERR:
 
-
+					j = std::to_string(it->line());
+					error.set("Error:" + j + ":" + " Invalid instruction");
 					return error;
 					break;
 
@@ -1987,13 +1991,13 @@ namespace simmips
 		}
 		return error;
 	}
-	std::pair<ParseError, VirtualMachine> parseVM(const TokenList& tokens)
+	/*std::pair<ParseError, VirtualMachine> parseVM(const TokenList& tokens)
 	{
 		ParseError err;
 		VirtualMachine vm;
 
 		std::tie(err, vm) = parseVM(tokens);
 		return pair<ParseError, VirtualMachine>(err, vm);
-	}
+	}*/
 
 } // namespace si
