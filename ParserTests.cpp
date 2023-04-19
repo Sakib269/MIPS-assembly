@@ -431,9 +431,65 @@ TEST_CASE("ParseError 17")
 		<< "divu $t2, $t0, 2\n"
 		<< "div $t0, $t1\n"
 		<< "divu $t0, $t1\n"
-		<< "rem $t2, $t0, $t1\n";
+		<< "div $t2, $t0, $t1\n";
 		
 	simmips::TokenList tokens = simmips::tokenize(ss);
 	multiple_errors = simmips::parse(tokens);
 	REQUIRE(multiple_errors == false);
+}
+TEST_CASE("ParseError 18")
+{
+	ParseError errors;
+	std::stringstream ss;
+	ss << "# a test of bitwise operations\n"
+		"\n"
+		".data\n"
+		"x:    .word   1\n"
+		"y:    .word   1\n"
+		"z:    .space  4\n"
+		"\n"
+		".text\n"
+		"main:\n"
+		"    lw      $t0, x\n"
+		"    lw      $t1, y\n"
+		"    and     $t2, $t0, $t1\n"
+		"    and     $t2, $t0, 2\n"
+		"    or      $t2, $t0, $t1\n"
+		"    or      $t2, $t0, 2\n"
+		"    xor     $t2, $t0, $t1\n"
+		"    xor     $t2, $t0, 2\n"
+		"    nor     $t2, $t0, $t1\n"
+		"    nor     $t2, $t0, 2\n"
+		"    not     $t0, $t1\n";
+	simmips::TokenList tokens = simmips::tokenize(ss);
+	errors = simmips::parse(tokens);
+	REQUIRE(errors == false);
+}
+TEST_CASE("ParseError 19")
+{
+	ParseError multiple_errors;
+	std::stringstream ss;
+	ss << "# a test of load and store instructions\n"
+		"\n"
+		".data\n"
+		"x:    .word   1\n"
+		"y:    .word   1\n"
+		"\n"
+		".text\n"
+		"main:\n"
+		"    lb      $t0, x\n"
+		"    lh      $t0, x\n"
+		"    lw      $t0, x\n"
+		"    sb      $t0, x\n"
+		"    sh      $t0, x\n"
+		"    sw      $t0, x\n"
+		"    lb      $t0, 10000\n"
+		"    lh      $t0, 10000\n"
+		"    lw      $t0, 10000\n"
+		"    sb      $t0, 10000\n"
+		"    sh      $t0, 10000\n"
+		"    sw      $t0, 10000\n";
+	simmips::TokenList tokens = simmips::tokenize(ss);
+	multiple_errors = simmips::parse(tokens);
+	REQUIRE(multiple_errors == true);
 }

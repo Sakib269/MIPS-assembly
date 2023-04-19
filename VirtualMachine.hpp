@@ -5,6 +5,7 @@
 #include <array>
 #include "VirtualMachineInterface.hpp"
 
+
 namespace simmips {
 
     class VirtualMachine : public VirtualMachineInterface {

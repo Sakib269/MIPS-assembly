@@ -1568,6 +1568,7 @@ namespace simmips
 						it++;
 						break;
 					}
+
 					break;
 				case ARITHREE:
 					it++;
@@ -1991,15 +1992,14 @@ namespace simmips
 		}
 		return error;
 	}
-	/*std::pair<ParseError, VirtualMachine> parseVM(const TokenList& tokens) 
+	std::pair<ParseError, VirtualMachine> parseVM(const TokenList& tokens)
 	{
+		ParseError err;
 		VirtualMachine vm;
-		ParseError error;
-		if (tokens.empty()) 
-		{
-			return std::pair<ParseError, VirtualMachine>(error, vm);
-		}
-		return std::pair<ParseError, VirtualMachine>(error,vm);
-	}*/
+		TokenList tl;
+
+		std::tie(err, vm) = parseVM(tl);
+		return pair<ParseError, VirtualMachine>(err, vm);
+	}
 
 } // namespace si

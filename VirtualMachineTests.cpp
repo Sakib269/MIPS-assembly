@@ -1,10 +1,12 @@
 
 #include "catch.hpp"
 #include "VirtualMachine.hpp"
+#include "VirtualMachineInterface.hpp"
+
+using namespace simmips;
 
 TEST_CASE("VirtualMachine basic functionality") {
     simmips::VirtualMachine vm;
-
     SECTION("Memory size is correctly reported") {
         REQUIRE(vm.getMemorySize() == 1024);
     }
@@ -32,6 +34,13 @@ TEST_CASE("VirtualMachine basic functionality") {
     SECTION("No error message when not in error state") {
         REQUIRE(vm.getError() == "");
     }
+    SECTION("Nasd") 
+    {
+   
+
+ 
+    }
+ 
 
     // Add more test cases and sections as needed to test other functionalities
 }
