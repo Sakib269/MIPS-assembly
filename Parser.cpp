@@ -1996,9 +1996,8 @@ namespace simmips
 	{
 		ParseError err;
 		VirtualMachine vm;
-		TokenList tl;
 
-		std::tie(err, vm) = parseVM(tl);
+		std::tie(err, vm) = parseVM(tokens);
 		return pair<ParseError, VirtualMachine>(err, vm);
 	}
 
