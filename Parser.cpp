@@ -200,13 +200,25 @@ namespace simmips
 	}
 	bool is_register(const TokenList::const_iterator& it) {
 		vector<string> registers = { "$zero", "$at", "$v0", "$v1", "$a0", "$a1", "$a2", "$a3",
-							   "$t0", "$t1", "$t2", "$t3", "$t4", "$t5", "$t6", "$t7",
-							   "$s0", "$s1", "$s2", "$s3", "$s4", "$s5", "$s6", "$s7",
-							   "$t8", "$t9", "$k0", "$k1", "$gp", "$sp", "$fp", "$ra",
-							   "$f0", "$f1", "$f2", "$f3", "$f4", "$f5", "$f6", "$f7",
-							   "$f8", "$f9", "$f10", "$f11", "$f12", "$f13", "$f14", "$f15",
-							   "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
-							   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31", "$0" };
+						   "$t0", "$t1", "$t2", "$t3", "$t4", "$t5", "$t6", "$t7",
+						   "$s0", "$s1", "$s2", "$s3", "$s4", "$s5", "$s6", "$s7",
+						   "$t8", "$t9", "$k0", "$k1", "$gp", "$sp", "$fp", "$ra",
+						   "$f0", "$f1", "$f2", "$f3", "$f4", "$f5", "$f6", "$f7",
+						   "$f8", "$f9", "$f10", "$f11", "$f12", "$f13", "$f14", "$f15",
+						   "$f16", "$f17", "$f18", "$f19", "$f20", "$f21", "$f22", "$f23",
+						   "$f24", "$f25", "$f26", "$f27", "$f28", "$f29", "$f30", "$f31",
+						   "$0", "$1", "$2", "$3", "$4", "$5", "$6", "$7",
+						   "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15",
+						   "$16", "$17", "$18", "$19", "$20", "$21", "$22", "$23",
+						   "$24", "$25", "$26", "$27", "$28", "$29", "$30", "$31",
+						   "$fcsr", "$fir", "$fcc0", "$fcc1", "$fcc2", "$fcc3", "$f0.0", "$f0.1",
+						   "$f1.0", "$f1.1", "$f2.0", "$f2.1", "$f3.0", "$f3.1", "$f4.0", "$f4.1",
+						   "$f5.0", "$f5.1", "$f6.0", "$f6.1", "$f7.0", "$f7.1", "$f8.0", "$f8.1",
+						   "$f9.0", "$f9.1", "$f10.0", "$f10.1", "$f11.0", "$f11.1", "$f12.0", "$f12.1",
+						   "$f13.0", "$f13.1", "$f14.0", "$f14.1", "$f15.0", "$f15.1", "$f16.0", "$f16.1",
+						   "$f17.0", "$f17.1", "$f18.0", "$f18.1", "$f19.0", "$f19.1", "$f20.0", "$f20.1",
+						   "$f21.0", "$f21.1", "$f22.0", "$f22.1", "$f23.0", "$f23.1", "$f24.0", "$f24.1",
+						   "$f25.0", "$f25.1", "$f26.0", "$f26.1", "$f27.0", "$f27.1", "$f28.0", "$f28." };
 		for (string reg : registers) {
 			if (it->value() == reg) {
 				return true;
@@ -1678,6 +1690,7 @@ namespace simmips
 							state = ERR;
 							break;
 						}
+						it++;
 						if (it->type() != SEP)
 						{
 							state = ERR;
@@ -1687,15 +1700,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (!is_register(it) || !isDigit(it->value()))
-						{
-							state = ERR;
-							j = std::to_string(it->line());
-							error.set("Error:" + j + ":" + " Invalid instruction");
-							state = ERR;
-							break;
-						}
-						if (it->type() != EOL)
+						if (!is_register(it) && !isDigit(it->value()) && !is_string_in_vector(it->value(), var))
 						{
 							state = ERR;
 							j = std::to_string(it->line());
@@ -1704,6 +1709,15 @@ namespace simmips
 							break;
 						}
 						it++;
+						if (it->type() != EOL)
+						{
+							state = ERR;
+							j = std::to_string(it->line());
+							error.set("Error:" + j + ":" + " Invalid instruction");
+							state = ERR;
+							break;
+						}
+						
 					}
 					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
 					{
@@ -1793,7 +1807,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (!is_string_in_vector(it->value(), labels))
+						if (!is_string_in_vector(it->value(), labels) && (std::next(std::next(it))->value().substr(0, std::next(std::next(it))->value().size() - 1) != it->value()))
 						{
 							state = ERR;
 							j = std::to_string(it->line());
