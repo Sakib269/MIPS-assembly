@@ -1991,16 +1991,14 @@ namespace simmips
 		}
 		return error;
 	}
-	/*std::pair<ParseError, VirtualMachine> simmips::parseVM(const TokenList& tokens)
-	{
-		VirtualMachine vm(10,10);
-
-	}*/
-
 	std::pair<ParseError, VirtualMachine> parseVM(const TokenList& tokens) 
 	{
 		VirtualMachine vm(10, 10);
 		ParseError error;
+		if (tokens.empty()) 
+		{
+			return std::pair<ParseError, VirtualMachine>(error, vm);
+		}
 		return std::pair<ParseError, VirtualMachine>(error,vm);
 	}
 
