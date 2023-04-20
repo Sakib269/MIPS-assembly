@@ -112,7 +112,8 @@
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message></Message>
+      <Message>
+      </Message>
       <Command>setlocal
 "C:\Program Files\CMake\bin\cmake.exe" -D TEST_TARGET=unit_tests -D "TEST_EXECUTABLE=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/Debug/unit_tests.exe" -D TEST_EXECUTOR= -D "TEST_WORKING_DIR=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build" -D TEST_SPEC= -D TEST_EXTRA_ARGS= -D TEST_PROPERTIES= -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_LIST=unit_tests_TESTS -D "CTEST_FILE=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/unit_tests_tests-b858cb2.cmake" -P "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/cmake/CatchAddTests.cmake"
 if %errorlevel% neq 0 goto :cmEnd
@@ -165,7 +166,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message></Message>
+      <Message>
+      </Message>
       <Command>setlocal
 "C:\Program Files\CMake\bin\cmake.exe" -D TEST_TARGET=unit_tests -D "TEST_EXECUTABLE=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/Release/unit_tests.exe" -D TEST_EXECUTOR= -D "TEST_WORKING_DIR=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build" -D TEST_SPEC= -D TEST_EXTRA_ARGS= -D TEST_PROPERTIES= -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_LIST=unit_tests_TESTS -D "CTEST_FILE=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/unit_tests_tests-b858cb2.cmake" -P "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/cmake/CatchAddTests.cmake"
 if %errorlevel% neq 0 goto :cmEnd
@@ -218,7 +220,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message></Message>
+      <Message>
+      </Message>
       <Command>setlocal
 "C:\Program Files\CMake\bin\cmake.exe" -D TEST_TARGET=unit_tests -D "TEST_EXECUTABLE=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/MinSizeRel/unit_tests.exe" -D TEST_EXECUTOR= -D "TEST_WORKING_DIR=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build" -D TEST_SPEC= -D TEST_EXTRA_ARGS= -D TEST_PROPERTIES= -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_LIST=unit_tests_TESTS -D "CTEST_FILE=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/unit_tests_tests-b858cb2.cmake" -P "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/cmake/CatchAddTests.cmake"
 if %errorlevel% neq 0 goto :cmEnd
@@ -270,7 +273,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ProxyFileName>%(Filename)_p.c</ProxyFileName>
     </Midl>
     <PostBuildEvent>
-      <Message></Message>
+      <Message>
+      </Message>
       <Command>setlocal
 "C:\Program Files\CMake\bin\cmake.exe" -D TEST_TARGET=unit_tests -D "TEST_EXECUTABLE=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/RelWithDebInfo/unit_tests.exe" -D TEST_EXECUTOR= -D "TEST_WORKING_DIR=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build" -D TEST_SPEC= -D TEST_EXTRA_ARGS= -D TEST_PROPERTIES= -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_LIST=unit_tests_TESTS -D "CTEST_FILE=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/unit_tests_tests-b858cb2.cmake" -P "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/cmake/CatchAddTests.cmake"
 if %errorlevel% neq 0 goto :cmEnd
@@ -368,6 +372,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachineInterface.hpp" />
     <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachine.hpp" />
     <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachine.cpp" />
+    <ClInclude Include="VirtualMachineGUI.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\ZERO_CHECK.vcxproj">
