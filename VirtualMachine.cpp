@@ -327,7 +327,7 @@ namespace simmips {
 				registers[stringToRegisterKind("$lo")] = quotient;
 				registers[RegisterHi] = remainder;
 			}
-			else 
+			else
 			{
 				return;
 			}
@@ -553,7 +553,8 @@ namespace simmips {
 					int32_t signed_value = *reinterpret_cast<int32_t*>(&memory[address]);
 					registers[stringToRegisterKind(instr.reg[0])] = static_cast<int32_t>(signed_value);
 				}
-				else {
+				else
+				{
 					errorstate = true;
 				}
 			}
@@ -564,13 +565,13 @@ namespace simmips {
 				{
 					address = static_cast<int32_t>(labelIter->second);
 				}
-				else if (instr.reg[1] == "0") 
+				else if (instr.reg[1] == "0")
 				{
 					address = 0;
 				}
 				else
 				{
-					
+
 					int baseRegister = stringToRegisterKind(instr.reg[1]);
 					address = registers[baseRegister];
 				}
@@ -603,12 +604,13 @@ namespace simmips {
 		{
 
 			int32_t address = 0;;
+			int offset = stod(instr.reg[1]);
 			if (instr.reg.size() == 3)
 			{
 				auto labelIter = memoryLabels.find(instr.reg[2]);
 				if (labelIter != memoryLabels.end()) {
 					// Base is a label, use the address associated with the label
-					address = static_cast<int32_t>(labelIter->second);
+					address = offset + static_cast<int32_t>(labelIter->second);
 				}
 				else {
 					// Base is not a label, use it as a register index
