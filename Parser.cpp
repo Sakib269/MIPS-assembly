@@ -415,6 +415,7 @@ namespace simmips
 					{
 						it++;
 						text = true;
+						data = false;
 					}
 					if (it->type() == EOL)
 					{
@@ -580,6 +581,7 @@ namespace simmips
 					else if (it->type() == EOL)
 					{
 						it++;
+						state = CHOICE;
 						break;
 					}
 					else if (std::next(it)->type() == EOL)
@@ -1535,7 +1537,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (is_register(it) || is_string_in_vector(it->value(), labels) || is_immediate(it->value()))
+						if (is_register(it) || is_string_in_vector(it->value(), labels) || is_immediate(it->value()) && std::next(it)->type() != OPEN_PAREN)
 						{
 							args.push_back(it->value());
 							vm.addInstruction(temp, args);
@@ -1544,7 +1546,7 @@ namespace simmips
 							args.clear();
 							it++;
 						}
-						else if (isDigit(it->value()) && it->type() == STRING)
+						else if (isDigit(it->value()) && it->type() == STRING && std::next(it)->type() == OPEN_PAREN)
 						{
 							args.push_back(it->value());
 							it++;
