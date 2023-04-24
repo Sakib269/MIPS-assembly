@@ -711,6 +711,10 @@ namespace simmips {
 				{
 					address = static_cast<int32_t>(labelIter->second);
 				}
+				else if (instr.reg[1] == "0") 
+				{
+					address = 0;
+				}
 				else
 				{
 					int baseRegister = stringToRegisterKind(instr.reg[1]);

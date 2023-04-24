@@ -134,3 +134,33 @@ TEST_CASE("vm 13")
 
 
 }
+TEST_CASE("vm 14")
+{
+    VirtualMachine vm;
+    std::stringstream ss(".data\nVALUE = 12\nvar:    .word 31\n\n.text\nmain:\n\tlw $t0, var\n\taddu $t1, $t0, VALUE\n\taddu $t2, $t1, $t0\n");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    vm = simmips::parseVM(tokens).second;
+    while (vm.getRegister(RegisterPC) != vm.getInstructionSize() && !vm.isError())
+    {
+        vm.step();
+    }
+
+    REQUIRE(vm.getInstructionSize() == 3);
+
+
+}
+TEST_CASE("vm 15")
+{
+    VirtualMachine vm;
+    std::stringstream ss(".data\nr1:     .space 4\nr2:     .space 12\nr3:     .space 4\nvar:    .word 7\n\n.text\nmain:\n        la $t0, r2\n\tlw $t1, var\n\n\tsw $t1, 0\n\tsw $t1, $t0\n\tsw $t1, 4($t0)\n\tsw $t1, 8(r2)\n\tsw $t1, r3\n");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    vm = simmips::parseVM(tokens).second;
+    while (vm.getRegister(RegisterPC) != vm.getInstructionSize() && !vm.isError())
+    {
+        vm.step();
+    }
+
+    REQUIRE(vm.getInstructionSize() == 7);
+
+
+}
