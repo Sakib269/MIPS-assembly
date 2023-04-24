@@ -534,12 +534,13 @@ namespace simmips {
 		{
 
 			int32_t address = 0;
-			int offset = stod(instr.reg[1]);
+			
 			if (instr.reg.size() == 3)
 			{
 				auto labelIter = memoryLabels.find(instr.reg[2]);
 				if (labelIter != memoryLabels.end()) {
 					// Base is a label, use the address associated with the label
+					int offset = stod(instr.reg[1]);
 					address = offset + static_cast<int32_t>(labelIter->second);
 				}
 				else {
@@ -604,12 +605,13 @@ namespace simmips {
 		{
 
 			int32_t address = 0;;
-			int offset = stod(instr.reg[1]);
+			
 			if (instr.reg.size() == 3)
 			{
 				auto labelIter = memoryLabels.find(instr.reg[2]);
 				if (labelIter != memoryLabels.end()) {
 					// Base is a label, use the address associated with the label
+					int offset = stod(instr.reg[1]);
 					address = offset + static_cast<int32_t>(labelIter->second);
 				}
 				else {
