@@ -334,10 +334,9 @@ namespace simmips {
 		}
 		else if (instr.opcode == "and")
 		{
-			uint32_t destRegister = stringToRegisterKind(instr.reg[0]);
-			uint32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
-			uint32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
-
+			int32_t destRegister = stringToRegisterKind(instr.reg[0]);
+			int32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
+			int32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
 
 
 			registers[destRegister] = registers[srcRegister1] & registers[srcRegister2];
@@ -346,18 +345,18 @@ namespace simmips {
 		}
 		else if (instr.opcode == "or")
 		{
-			uint32_t destRegister = stringToRegisterKind(instr.reg[0]);
-			uint32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
-			uint32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
+			int32_t destRegister = stringToRegisterKind(instr.reg[0]);
+			int32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
+			int32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
 
 			registers[destRegister] = registers[srcRegister1] | registers[srcRegister2];
 
 		}
 		else if (instr.opcode == "xor")
 		{
-			uint32_t destRegister = stringToRegisterKind(instr.reg[0]);
-			uint32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
-			uint32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
+			int32_t destRegister = stringToRegisterKind(instr.reg[0]);
+			int32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
+			int32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
 
 
 			registers[destRegister] = registers[srcRegister1] ^ registers[srcRegister2];
@@ -367,8 +366,8 @@ namespace simmips {
 		}
 		else if (instr.opcode == "not")
 		{
-			uint32_t destRegister = stringToRegisterKind(instr.reg[0]);
-			uint32_t srcRegister = stringToRegisterKind(instr.reg[1]);
+			int32_t destRegister = stringToRegisterKind(instr.reg[0]);
+			int32_t srcRegister = stringToRegisterKind(instr.reg[1]);
 
 			registers[destRegister] = ~registers[srcRegister];
 
@@ -534,7 +533,7 @@ namespace simmips {
 		{
 
 			int32_t address = 0;
-			
+
 			if (instr.reg.size() == 3)
 			{
 				auto labelIter = memoryLabels.find(instr.reg[2]);
@@ -568,7 +567,7 @@ namespace simmips {
 				}
 				else if (instr.reg[1] == "0")
 				{
-					address = 0;
+					registers[RegisterPC] = program.size();
 					errorstate = true;
 					return;
 				}
@@ -607,7 +606,7 @@ namespace simmips {
 		{
 
 			int32_t address = 0;;
-			
+
 			if (instr.reg.size() == 3)
 			{
 				auto labelIter = memoryLabels.find(instr.reg[2]);
@@ -627,6 +626,7 @@ namespace simmips {
 					*reinterpret_cast<int32_t*>(&memory[address]) = registers[stringToRegisterKind(instr.reg[0])];
 				}
 				else {
+					registers[RegisterPC] = program.size();
 					errorstate = true;
 				}
 			}
