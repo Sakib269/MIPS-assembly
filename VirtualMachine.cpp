@@ -191,7 +191,7 @@ namespace simmips {
 		}
 		else {
 			// Handle unsupported data types if necessary
-			isError();
+			errorstate = true;
 		}
 	}
 	void VirtualMachine::addMemoryLabel(const std::string& label, std::uint32_t memoryIndex)
@@ -208,7 +208,7 @@ namespace simmips {
 		}
 		return "";
 	}
-	bool VirtualMachine::isValidMemoryAddress(int32_t address, int8_t dataSize) const
+	bool VirtualMachine::isValidMemoryAddress(int32_t address, uint8_t dataSize) const
 	{
 		// Check for misaligned access
 		if (address % dataSize != 0) {
@@ -216,7 +216,7 @@ namespace simmips {
 		}
 
 		// Check if the address is within the bounds of the memory array
-		if (address < 0 || address + dataSize > memory.size()) {
+		if (address < 0 || static_cast<std::size_t>(address + dataSize) > memory.size()) {
 			return false;
 		}
 
