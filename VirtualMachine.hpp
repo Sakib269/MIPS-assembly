@@ -53,13 +53,13 @@ namespace simmips {
 
         // Data structure 3a: Label to memory location associations
         std::map<std::string, std::uint32_t> memoryLabels;
-        std::map<std::string, std::uint32_t> workout;
 
         // Data structure 3b: Label to instruction index associations
         std::map<std::string, std::size_t> instructionLabels;
 
         // Data structure 4: Program
         std::vector<Instruction> program;
+        std::map<std::string, std::uint32_t> workout;
     };
 
 } // namespace simmips
