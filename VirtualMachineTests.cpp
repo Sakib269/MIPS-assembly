@@ -110,7 +110,7 @@ TEST_CASE("vm 12")
     std::stringstream ss(".data\n\t.space 8\nvar1:\t.word 1\nvar2:\t.word -2\n\n\t.text\nmain:\n\tla $t0, var1\n\n\tlw $t1, 0\n\tlw $t2, $t0\n\tlw $t3, 4($t0)\n\tlw $t4, 4(var1)\n\tlw $t5, var2\n");
     simmips::TokenList tokens = simmips::tokenize(ss);
     vm = simmips::parseVM(tokens).second;
-    while (vm.getRegister(RegisterPC) != vm.getInstructionSize()) 
+    while (vm.getRegister(RegisterPC) != vm.getInstructionSize() && !vm.isError()) 
     {
         vm.step();
     }

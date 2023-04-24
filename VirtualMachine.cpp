@@ -569,6 +569,8 @@ namespace simmips {
 				else if (instr.reg[1] == "0")
 				{
 					address = 0;
+					errorstate = true;
+					return;
 				}
 				else
 				{
