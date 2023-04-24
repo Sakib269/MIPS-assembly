@@ -402,32 +402,53 @@ namespace simmips {
 		{
 			int32_t destRegister = stringToRegisterKind(instr.reg[0]);
 			int32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
-			int32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
+			auto it = workout.find(instr.reg[2]);
+			if (it != workout.end())
+			{
+				int32_t x = it->second;
+				registers[destRegister] = registers[srcRegister1] & x;
 
-
-			registers[destRegister] = registers[srcRegister1] & registers[srcRegister2];
-
-
+			}
+			else
+			{
+				int32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
+				registers[destRegister] = registers[srcRegister1] & registers[srcRegister2];
+			}
 		}
 		else if (instr.opcode == "or")
 		{
 			int32_t destRegister = stringToRegisterKind(instr.reg[0]);
 			int32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
-			int32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
+			auto it = workout.find(instr.reg[2]);
+			if (it != workout.end())
+			{
+				int32_t x = it->second;
+				registers[destRegister] = registers[srcRegister1] | x;
 
-			registers[destRegister] = registers[srcRegister1] | registers[srcRegister2];
+			}
+			else
+			{
+				int32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
+				registers[destRegister] = registers[srcRegister1] | registers[srcRegister2];
+			}
 
 		}
 		else if (instr.opcode == "xor")
 		{
 			int32_t destRegister = stringToRegisterKind(instr.reg[0]);
 			int32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
-			int32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
+			auto it = workout.find(instr.reg[2]);
+			if (it != workout.end())
+			{
+				int32_t x = it->second;
+				registers[destRegister] = registers[srcRegister1] ^ x;
 
-
-			registers[destRegister] = registers[srcRegister1] ^ registers[srcRegister2];
-
-
+			}
+			else
+			{
+				int32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
+				registers[destRegister] = registers[srcRegister1] ^ registers[srcRegister2];
+			}
 
 		}
 		else if (instr.opcode == "not")
@@ -711,7 +732,7 @@ namespace simmips {
 				{
 					address = static_cast<int32_t>(labelIter->second);
 				}
-				else if (instr.reg[1] == "0") 
+				else if (instr.reg[1] == "0")
 				{
 					address = 0;
 				}

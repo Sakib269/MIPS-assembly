@@ -2237,7 +2237,6 @@ namespace simmips
 					break;
 				case NOP:
 					args.push_back(it->value());
-					instructionIndex++;
 					it++;
 					if (it->type() != EOL)
 					{
@@ -2253,6 +2252,7 @@ namespace simmips
 						it++;
 						break;
 					}
+					instructionIndex++;
 					break;
 				case ERR:
 
