@@ -130,7 +130,7 @@ namespace simmips {
 	uint32_t VirtualMachine::getRegister(RegisterKind reg) const noexcept
 	{
 
-		return registers[static_cast<std::size_t>(reg)];
+		return registers[static_cast<std::uint32_t>(reg)];
 	}
 
 	uint32_t VirtualMachine::getCurrentSourceLine() const noexcept {
@@ -539,7 +539,7 @@ namespace simmips {
 				auto labelIter = memoryLabels.find(instr.reg[2]);
 				if (labelIter != memoryLabels.end()) {
 					// Base is a label, use the address associated with the label
-					address = static_cast<int32_t>(labelIter->second);
+					address = 4 + static_cast<int32_t>(labelIter->second);
 				}
 				else {
 					// Base is not a label, use it as a register index

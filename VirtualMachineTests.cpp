@@ -116,5 +116,6 @@ TEST_CASE("vm 12")
     }
     
     REQUIRE(vm.getInstructionSize() == 6);
+    REQUIRE(vm.getRegister(Register12) == -2);
 
 }
