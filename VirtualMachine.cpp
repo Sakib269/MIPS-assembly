@@ -10,7 +10,7 @@ namespace simmips {
 	}
 
 	VirtualMachine::VirtualMachine(const VirtualMachine& other) :
-		registers{ other.registers }, memory{ other.memory }, memoryLabels{ other.memoryLabels }, instructionLabels{ other.instructionLabels }, program{ other.program },workout{other.workout}
+		registers{ other.registers }, memory{ other.memory }, memoryLabels{ other.memoryLabels }, instructionLabels{ other.instructionLabels }, program{ other.program }, workout{ other.workout }
 	{
 		errorstate = false;
 	}
@@ -262,29 +262,78 @@ namespace simmips {
 
 		if (instr.opcode == "add")
 		{
-			if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])]) > INT32_MAX)
+			auto label = workout.find(instr.reg[2]);
+			if (label != workout.end())
 			{
-				errorstate = true;
-				return;
+				int x = label->second;
+				if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + x) > INT32_MAX)
+				{
+					errorstate = true;
+					return;
+				}
+				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + x;
 			}
-			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])];
+			else
+			{
+				if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])]) > INT32_MAX)
+				{
+					errorstate = true;
+					return;
+				}
+				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])];
+			}
+
+
 		}
 		else if (instr.opcode == "addu")
 		{
-			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])];
+			auto label = workout.find(instr.reg[2]);
+			if (label != workout.end())
+			{
+				int x = label->second;
+				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + x;
+			}
+			else
+			{
+
+				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])];
+			}
 		}
 		else if (instr.opcode == "sub")
 		{
-			if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])]) > INT32_MAX)
+			auto label = workout.find(instr.reg[2]);
+			if (label != workout.end())
 			{
-				errorstate = true;
-				return;
+				int x = label->second;
+				if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - x) > INT32_MAX)
+				{
+					errorstate = true;
+					return;
+				}
+				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - x;
 			}
-			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])];
+			else
+			{
+				if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])]) > INT32_MAX)
+				{
+					errorstate = true;
+					return;
+				}
+				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])];
+			}
 		}
 		else if (instr.opcode == "subu")
 		{
-			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])];
+			auto label = workout.find(instr.reg[2]);
+			if (label != workout.end())
+			{
+				int x = label->second;
+				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - x;
+			}
+			else
+			{
+				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])];
+			}
 		}
 		else if (instr.opcode == "mult")
 		{
