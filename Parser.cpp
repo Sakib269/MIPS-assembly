@@ -2236,7 +2236,7 @@ namespace simmips
 					}
 					break;
 				case NOP:
-					args.push_back(it->value());
+					temp = it->value();
 					it++;
 					if (it->type() != EOL)
 					{
@@ -2246,13 +2246,14 @@ namespace simmips
 						return std::pair<ParseError, VirtualMachine>(error, vm);
 						break;
 					}
+					vm.addInstruction(temp, args);
+					instructionIndex++;
 					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
 					{
 						state = CHOICE;
 						it++;
 						break;
 					}
-					instructionIndex++;
 					break;
 				case ERR:
 

@@ -261,7 +261,30 @@ TEST_CASE("vm 29")
 		vm.step();
 	}
 
-	REQUIRE(vm.getInstructionSize() == 4);
+	REQUIRE(vm.getInstructionSize() == 5);
+
+
+}
+TEST_CASE("vm 30")
+{
+	VirtualMachine vm;
+	std::stringstream ss;
+	ss << R"(
+    .data
+    .text
+    main:
+        nop
+        j next
+        nop
+    next:
+        nop
+        j main
+)";
+
+	simmips::TokenList tokens = simmips::tokenize(ss);
+	vm = simmips::parseVM(tokens).second;
+
+	REQUIRE(vm.getInstructionSize() == 5);
 
 
 }
