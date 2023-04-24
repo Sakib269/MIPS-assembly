@@ -549,7 +549,8 @@ namespace simmips {
 				}
 				if (isValidMemoryAddress(address, 4))
 				{
-					registers[stringToRegisterKind(instr.reg[0])] = *reinterpret_cast<int32_t*>(&memory[address]);
+					int32_t signed_value = *reinterpret_cast<int32_t*>(&memory[address]);
+					registers[stringToRegisterKind(instr.reg[0])] = static_cast<int32_t>(signed_value);
 				}
 				else {
 					errorstate = true;
@@ -574,7 +575,8 @@ namespace simmips {
 				}
 				if (isValidMemoryAddress(address, 4))
 				{
-					registers[stringToRegisterKind(instr.reg[0])] = *reinterpret_cast<int32_t*>(&memory[address]);
+					int32_t signed_value = *reinterpret_cast<int32_t*>(&memory[address]);
+					registers[stringToRegisterKind(instr.reg[0])] = static_cast<int32_t>(signed_value);
 				}
 				else {
 					errorstate = true;

@@ -1463,7 +1463,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (!is_immediate(it->value()) || stod(it->value()) > INT32_MAX)
+						if (!is_immediate(it->value()))
 						{
 							state = ERR;
 							j = std::to_string(it->line());
