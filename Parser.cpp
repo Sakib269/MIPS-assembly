@@ -1537,7 +1537,8 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (is_register(it) || is_string_in_vector(it->value(), labels) || is_immediate(it->value()) && std::next(it)->type() != OPEN_PAREN)
+						if (is_register(it) || is_string_in_vector(it->value(), labels) || (is_immediate(it->value()) && std::next(it)->type() != OPEN_PAREN))
+
 						{
 							args.push_back(it->value());
 							vm.addInstruction(temp, args);
