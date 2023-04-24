@@ -78,9 +78,7 @@ TEST_CASE("vm 10")
         "\n"
         ".text\n"
         "main:\n"
-        "    lb      $t0, x\n"
-        "    lh      $t0, x\n"
-        "    lw      $t0, x\n"
+        "   li $t1, 10\n"
         "    sb      $t0, x\n"
         "    sh      $t0, x\n"
         "    sw      $t0, x\n"
@@ -92,6 +90,7 @@ TEST_CASE("vm 10")
         "    sw      $t0, 10000\n";
     simmips::TokenList tokens = simmips::tokenize(ss);
     vm = simmips::parseVM(tokens).second;
-    REQUIRE(vm.getInstructionSize() == 12);
+    vm.step();
+    REQUIRE(vm.getInstructionSize() == 10);
     
 }

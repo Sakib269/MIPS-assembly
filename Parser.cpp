@@ -883,6 +883,7 @@ namespace simmips
 								}
 							}
 							vm.addMemoryLabel(templabel, memoryAddress);
+							vm.storeMemory(memoryAddress, ".word", k);
 							memoryAddress += 4;
 							templabel.clear();
 							it++;
@@ -1454,7 +1455,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (!is_immediate(it->value()))
+						if (!is_immediate(it->value()) || stod(it->value()) > INT32_MAX)
 						{
 							state = ERR;
 							j = std::to_string(it->line());

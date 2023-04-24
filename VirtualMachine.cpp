@@ -297,11 +297,16 @@ namespace simmips {
 			int dividend = registers[stringToRegisterKind(instr.reg[0])];
 			int divisor = registers[stringToRegisterKind(instr.reg[1])];
 
-			int quotient = dividend / divisor;
-			int remainder = dividend % divisor;
+			if (divisor != 0)
+			{
+				int quotient = dividend / divisor;
+				int remainder = dividend % divisor;
+				registers[stringToRegisterKind("$lo")] = quotient;
+				registers[RegisterHi] = remainder;
+			}
 
-			registers[stringToRegisterKind("$lo")] = quotient;
-			registers[RegisterHi] = remainder;
+
+
 
 		}
 		else if (instr.opcode == "divu")
@@ -309,11 +314,13 @@ namespace simmips {
 			int dividend = registers[stringToRegisterKind(instr.reg[0])];
 			int divisor = registers[stringToRegisterKind(instr.reg[1])];
 
-			int quotient = dividend / divisor;
-			int remainder = dividend % divisor;
-
-			registers[stringToRegisterKind("$lo")] = quotient;
-			registers[RegisterHi] = remainder;
+			if (divisor != 0)
+			{
+				int quotient = dividend / divisor;
+				int remainder = dividend % divisor;
+				registers[stringToRegisterKind("$lo")] = quotient;
+				registers[RegisterHi] = remainder;
+			}
 
 		}
 		else if (instr.opcode == "and")
@@ -322,17 +329,10 @@ namespace simmips {
 			uint32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
 			uint32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
 
-			if (destRegister < registers.size() &&
-				srcRegister1 < registers.size() &&
-				srcRegister2 < registers.size()) {
 
-				registers[destRegister] = registers[srcRegister1] & registers[srcRegister2];
-			}
-			else
-			{
-				// Handle out-of-bounds error, e.g., set error state
-				errorstate = true;
-			}
+
+			registers[destRegister] = registers[srcRegister1] & registers[srcRegister2];
+
 
 		}
 		else if (instr.opcode == "or")
@@ -341,17 +341,7 @@ namespace simmips {
 			uint32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
 			uint32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
 
-			if (destRegister < registers.size() &&
-				srcRegister1 < registers.size() &&
-				srcRegister2 < registers.size()) {
-
-				registers[destRegister] = registers[srcRegister1] | registers[srcRegister2];
-			}
-			else
-			{
-				// Handle out-of-bounds error, e.g., set error state
-				errorstate = true;
-			}
+			registers[destRegister] = registers[srcRegister1] | registers[srcRegister2];
 
 		}
 		else if (instr.opcode == "xor")
@@ -360,17 +350,10 @@ namespace simmips {
 			uint32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
 			uint32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
 
-			if (destRegister < registers.size() &&
-				srcRegister1 < registers.size() &&
-				srcRegister2 < registers.size()) {
 
-				registers[destRegister] = registers[srcRegister1] ^ registers[srcRegister2];
-			}
-			else
-			{
-				// Handle out-of-bounds error, e.g., set error state
-				errorstate = true;
-			}
+			registers[destRegister] = registers[srcRegister1] ^ registers[srcRegister2];
+
+
 
 		}
 		else if (instr.opcode == "not")
@@ -378,15 +361,8 @@ namespace simmips {
 			uint32_t destRegister = stringToRegisterKind(instr.reg[0]);
 			uint32_t srcRegister = stringToRegisterKind(instr.reg[1]);
 
-			if (destRegister < registers.size() &&
-				srcRegister < registers.size()) {
+			registers[destRegister] = ~registers[srcRegister];
 
-				registers[destRegister] = ~registers[srcRegister];
-			}
-			else
-			{
-				errorstate = true;
-			}
 
 		}
 		else if (instr.opcode == "j")
