@@ -643,7 +643,8 @@ namespace simmips {
 				{
 					*reinterpret_cast<int32_t*>(&memory[address]) = registers[stringToRegisterKind(instr.reg[0])];
 				}
-				else {
+				else 
+				{
 					errorstate = true;
 				}
 			}
@@ -651,6 +652,7 @@ namespace simmips {
 		else if (instr.opcode == "nop")
 		{
 			registers[32] += 1;
+			return;
 		}
 
 		// Update $pc (register 32) to point to the next instruction

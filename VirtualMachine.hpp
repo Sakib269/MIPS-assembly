@@ -34,13 +34,13 @@ namespace simmips {
             std::string opcode;
             std::vector<std::string> reg;
         };
-        void VirtualMachine::addInstruction(std::string opcode, const std::vector<std::string>& args);
-        void VirtualMachine::addInstructionLabel(const std::string& label, std::uint32_t instructionIndex);
-        void VirtualMachine::addMemoryLabel(const std::string& label, std::uint32_t memoryIndex);
-        void VirtualMachine::storeMemory(uint32_t address, const std::string& dataType, int32_t value);
-        void VirtualMachine::storeMemory(uint32_t address, const std::string& dataType, const std::string& value);
+        void addInstruction(std::string opcode, const std::vector<std::string>& args);
+        void addInstructionLabel(const std::string& label, std::uint32_t instructionIndex);
+        void addMemoryLabel(const std::string& label, std::uint32_t memoryIndex);
+        void storeMemory(uint32_t address, const std::string& dataType, int32_t value);
+        void storeMemory(uint32_t address, const std::string& dataType, const std::string& value);
         //void VirtualMachine::executeInstruction(const std::string& opcode, const std::vector<std::string>& args);
-        bool VirtualMachine::isValidMemoryAddress(int32_t address, int dataSize) const;
+        bool isValidMemoryAddress(int32_t address, int dataSize) const;
     private:
         // Data structure 1: Registers
         std::array<std::uint32_t, 34> registers;

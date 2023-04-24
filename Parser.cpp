@@ -372,7 +372,6 @@ namespace simmips
 		bool found = false;
 		bool text = false;
 		bool data = false;
-		bool labelfound = false;
 		std::string j = "";
 		std::string temp = "";
 		std::string templabel = "";
@@ -2228,7 +2227,7 @@ namespace simmips
 						it++;
 						break;
 					}
-
+					break;
 				case ERR:
 
 					j = std::to_string(it->line());
