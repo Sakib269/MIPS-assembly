@@ -451,6 +451,24 @@ namespace simmips {
 			}
 
 		}
+		else if (instr.opcode == "nor")
+		{
+			int32_t destRegister = stringToRegisterKind(instr.reg[0]);
+			int32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
+			auto it = workout.find(instr.reg[2]);
+			if (it != workout.end())
+			{
+				int32_t x = it->second;
+				registers[destRegister] = ~(registers[srcRegister1] | x);
+
+			}
+			else
+			{
+				int32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
+				registers[destRegister] = ~(registers[srcRegister1] | registers[srcRegister2]);
+			}
+
+		}
 		else if (instr.opcode == "not")
 		{
 			int32_t destRegister = stringToRegisterKind(instr.reg[0]);
