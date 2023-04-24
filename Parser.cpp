@@ -13,7 +13,8 @@ namespace simmips
 	extern std::vector<std::string> val;
 	extern std::vector<std::string> labels;
 	extern std::vector<std::string> args;
-	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, HALT, DATA, ARITWO, ARITHREE, DIV, LOGICAL, MOVE,NOP, CONTROL, ERR };
+	extern std::map<std::string, std::uint32_t> constants;
+	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, HALT, DATA, ARITWO, ARITHREE, DIV, LOGICAL, MOVE, NOP, CONTROL, ERR };
 	void ParseError::set(const std::string& message)
 	{
 		// Set the error message.
@@ -368,6 +369,7 @@ namespace simmips
 		VirtualMachine vm;
 		bool sin = false;
 		double k = 0;
+		int conscount = 0;
 		bool cons = false;
 		bool found = false;
 		bool text = false;
@@ -375,6 +377,8 @@ namespace simmips
 		std::string j = "";
 		std::string temp = "";
 		std::string templabel = "";
+		string z = "";
+		int p = 0;
 		std::vector<std::string> var;
 		std::vector<std::string> val;
 		std::vector<std::string> labels;
@@ -557,6 +561,10 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						p = stoi(val[conscount]);
+						z = var[conscount];
+						vm.addConstants(z, p);
+						conscount++;
 						break;
 					}
 
@@ -643,6 +651,10 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						p = stoi(val[conscount]);
+						z = var[conscount];
+						vm.addConstants(z, p);
+						conscount++;
 						break;
 					}
 					if (is_label(it, labels))
@@ -728,6 +740,10 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						p = stoi(val[conscount]);
+						z = var[conscount];
+						vm.addConstants(z, p);
+						conscount++;
 						break;
 					}
 					if (it != tokens.end() && it->type() == EOL)
@@ -736,7 +752,7 @@ namespace simmips
 						it++;
 						break;
 					}
-					
+
 					if (!is_int_layout(it) || (!is_string_layout(it)))
 					{
 						state = ERR;
@@ -1028,7 +1044,7 @@ namespace simmips
 					{
 						do
 						{
-							
+
 							it++;
 							if (it->type() == EOL)
 							{
@@ -1334,7 +1350,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						
+
 						if (it->type() != EOL || it->type() == ERROR)
 						{
 							j = std::to_string(it->line());
@@ -1463,7 +1479,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (!is_immediate(it->value()))
+						if (!is_immediate(it->value()) && !is_string_in_vector(it->value(), var))
 						{
 							state = ERR;
 							j = std::to_string(it->line());
@@ -2223,7 +2239,7 @@ namespace simmips
 					args.push_back(it->value());
 					instructionIndex++;
 					it++;
-					if (it->type() != EOL) 
+					if (it->type() != EOL)
 					{
 						j = std::to_string(it->line());
 						error.set("Error:" + j + ":" + " Invalid instruction");

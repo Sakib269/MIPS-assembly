@@ -4,14 +4,23 @@
 #include <stdexcept>
 namespace simmips {
 
-	VirtualMachine::VirtualMachine() : registers{}, memory(1024, 0), memoryLabels{}, instructionLabels{}, program{} {}
+	VirtualMachine::VirtualMachine() : registers{}, memory(1024, 0), memoryLabels{}, instructionLabels{}, program{}, workout{}
+	{
+		errorstate = false;
+	}
 
 	VirtualMachine::VirtualMachine(const VirtualMachine& other) :
-		registers{ other.registers }, memory{ other.memory }, memoryLabels{ other.memoryLabels }, instructionLabels{ other.instructionLabels }, program{ other.program } {}
+		registers{ other.registers }, memory{ other.memory }, memoryLabels{ other.memoryLabels }, instructionLabels{ other.instructionLabels }, program{ other.program },workout{other.workout}
+	{
+		errorstate = false;
+	}
 
 	VirtualMachine::VirtualMachine(VirtualMachine&& other) noexcept :
 		registers{ std::move(other.registers) }, memory{ std::move(other.memory) },
-		memoryLabels{ std::move(other.memoryLabels) }, instructionLabels{ std::move(other.instructionLabels) }, program{ std::move(other.program) } {}
+		memoryLabels{ std::move(other.memoryLabels) }, instructionLabels{ std::move(other.instructionLabels) }, program{ std::move(other.program) }, workout{ std::move(other.workout) }
+	{
+		errorstate = false;
+	}
 
 	VirtualMachine& VirtualMachine::operator=(const VirtualMachine& other) {
 		registers = other.registers;
@@ -19,6 +28,8 @@ namespace simmips {
 		memoryLabels = other.memoryLabels;
 		instructionLabels = other.instructionLabels;
 		program = other.program;
+		errorstate = other.errorstate;
+		workout = other.workout;
 		return *this;
 	}
 
@@ -28,6 +39,8 @@ namespace simmips {
 		memoryLabels = std::move(other.memoryLabels);
 		instructionLabels = std::move(other.instructionLabels);
 		program = std::move(other.program);
+		errorstate = std::move(other.errorstate);
+		workout = std::move(other.workout);
 		return *this;
 	}
 
@@ -197,6 +210,10 @@ namespace simmips {
 	void VirtualMachine::addMemoryLabel(const std::string& label, std::uint32_t memoryIndex)
 	{
 		memoryLabels[label] = memoryIndex;
+	}
+	void VirtualMachine::addConstants(const std::string& label, std::uint32_t constant)
+	{
+		workout[label] = constant;
 	}
 
 	std::string VirtualMachine::getError() const noexcept {
@@ -525,7 +542,17 @@ namespace simmips {
 		}
 		else if (instr.opcode == "li")
 		{
-			int32_t das = stod(instr.reg[1]);
+			int das = 0;
+			auto labelIter = workout.find(instr.reg[1]);
+			if (labelIter != workout.end())
+			{
+				// Base is a label, use the address associated with the label
+				das = labelIter->second;
+			}
+			else
+			{
+				das = stod(instr.reg[1]);
+			}
 			registers[stringToRegisterKind(instr.reg[0])] = das;
 
 		}
@@ -567,9 +594,7 @@ namespace simmips {
 				}
 				else if (instr.reg[1] == "0")
 				{
-					registers[RegisterPC] = program.size();
-					errorstate = true;
-					return;
+					address = 0;
 				}
 				else
 				{

@@ -34,8 +34,6 @@ namespace simmips
 		
 	private:
 		std::string error_message;
-		std::vector<std::string> val;
-		std::vector<std::string> var;
 	};
 
 	std::pair<ParseError, VirtualMachine> parseVM(const TokenList& tokens);
