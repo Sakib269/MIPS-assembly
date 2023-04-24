@@ -40,7 +40,7 @@ namespace simmips {
         void storeMemory(uint32_t address, const std::string& dataType, int32_t value);
         void storeMemory(uint32_t address, const std::string& dataType, const std::string& value);
         //void VirtualMachine::executeInstruction(const std::string& opcode, const std::vector<std::string>& args);
-        bool isValidMemoryAddress(int32_t address, int dataSize) const;
+        bool isValidMemoryAddress(int32_t address, uint8_t dataSize) const;
     private:
         // Data structure 1: Registers
         std::array<std::uint32_t, 34> registers;
