@@ -245,7 +245,7 @@ namespace simmips {
 
 		if (instr.opcode == "add")
 		{
-			if (registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])] > INT32_MAX)
+			if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])]) > INT32_MAX)
 			{
 				errorstate = true;
 				return;
@@ -258,7 +258,7 @@ namespace simmips {
 		}
 		else if (instr.opcode == "sub")
 		{
-			if (registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])] > INT32_MAX)
+			if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])]) > INT32_MAX)
 			{
 				errorstate = true;
 				return;
