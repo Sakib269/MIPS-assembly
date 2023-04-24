@@ -94,3 +94,13 @@ TEST_CASE("vm 10")
     REQUIRE(vm.getInstructionSize() == 10);
     
 }
+TEST_CASE("vm 11")
+{
+    VirtualMachine vm;
+    std::stringstream ss(".data\n.text\nmain:\tj main\n");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    vm = simmips::parseVM(tokens).second;
+    vm.step();
+    REQUIRE(vm.getInstructionSize() == 1);
+
+}

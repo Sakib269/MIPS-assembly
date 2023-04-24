@@ -245,11 +245,12 @@ namespace simmips {
 
 		if (instr.opcode == "add")
 		{
-			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])];
-			if (registers[stringToRegisterKind(instr.reg[0])] > INT32_MAX)
+			if (registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])] > INT32_MAX)
 			{
 				errorstate = true;
+				return;
 			}
+			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])];
 		}
 		else if (instr.opcode == "addu")
 		{
@@ -257,11 +258,12 @@ namespace simmips {
 		}
 		else if (instr.opcode == "sub")
 		{
-			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])];
-			if (registers[stringToRegisterKind(instr.reg[0])] > INT32_MAX)
+			if (registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])] > INT32_MAX)
 			{
 				errorstate = true;
+				return;
 			}
+			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])];
 		}
 		else if (instr.opcode == "subu")
 		{
@@ -304,6 +306,10 @@ namespace simmips {
 				registers[stringToRegisterKind("$lo")] = quotient;
 				registers[RegisterHi] = remainder;
 			}
+			else
+			{
+				return;
+			}
 
 
 
@@ -321,7 +327,10 @@ namespace simmips {
 				registers[stringToRegisterKind("$lo")] = quotient;
 				registers[RegisterHi] = remainder;
 			}
-
+			else 
+			{
+				return;
+			}
 		}
 		else if (instr.opcode == "and")
 		{
@@ -432,6 +441,7 @@ namespace simmips {
 				else
 				{
 					errorstate = true;
+					return;
 				}
 			}
 
@@ -451,6 +461,7 @@ namespace simmips {
 				else
 				{
 					errorstate = true;
+					return;
 				}
 			}
 
@@ -470,6 +481,7 @@ namespace simmips {
 				else
 				{
 					errorstate = true;
+					return;
 				}
 			}
 
@@ -489,6 +501,7 @@ namespace simmips {
 				else
 				{
 					errorstate = true;
+					return;
 				}
 			}
 

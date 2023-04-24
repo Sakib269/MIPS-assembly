@@ -699,6 +699,11 @@ namespace simmips
 						state = LAYOUT;
 						break;
 					}
+					if (text == true && it != tokens.end())
+					{
+						state = CHOICE;
+						break;
+					}
 					if (is_constant(it, tokens.end(), var, val))
 					{
 						state = CONSTANT;
@@ -729,6 +734,7 @@ namespace simmips
 						it++;
 						break;
 					}
+					
 					if (!is_int_layout(it) || (!is_string_layout(it)))
 					{
 						state = ERR;
