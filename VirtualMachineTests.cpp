@@ -236,3 +236,32 @@ TEST_CASE("vm 19")
 
 
 }
+TEST_CASE("vm 29")
+{
+	VirtualMachine vm;
+	std::stringstream ss;
+	ss << R"(
+    .data
+    VALUE = 3
+    var1:   .word 12
+    var2:   .word 10
+    .text
+    main:
+        lw $t0, var1
+        lw $t1, var2
+        not $t2, $t0
+        not $t2, $t1
+        not $t2, VALUE
+)";
+
+	simmips::TokenList tokens = simmips::tokenize(ss);
+	vm = simmips::parseVM(tokens).second;
+	while (vm.getRegister(RegisterPC) != vm.getInstructionSize() && !vm.isError())
+	{
+		vm.step();
+	}
+
+	REQUIRE(vm.getInstructionSize() == 4);
+
+
+}

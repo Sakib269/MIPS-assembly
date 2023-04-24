@@ -472,9 +472,19 @@ namespace simmips {
 		else if (instr.opcode == "not")
 		{
 			int32_t destRegister = stringToRegisterKind(instr.reg[0]);
-			int32_t srcRegister = stringToRegisterKind(instr.reg[1]);
+			auto it = workout.find(instr.reg[1]);
+			if (it != workout.end())
+			{
+				int x = it->second;
+				registers[destRegister] = ~x;
+			}
+			else 
+			{
+				int32_t srcRegister = stringToRegisterKind(instr.reg[1]);
 
-			registers[destRegister] = ~registers[srcRegister];
+				registers[destRegister] = ~registers[srcRegister];
+			}
+			
 
 
 		}
