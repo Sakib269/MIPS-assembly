@@ -208,7 +208,7 @@ namespace simmips {
 		}
 		return "";
 	}
-	bool VirtualMachine::isValidMemoryAddress(int32_t address, uint8_t dataSize) const
+	bool VirtualMachine::isValidMemoryAddress(int32_t address, int8_t dataSize) const
 	{
 		// Check for misaligned access
 		if (address % dataSize != 0) {
@@ -322,9 +322,9 @@ namespace simmips {
 			uint32_t srcRegister1 = stringToRegisterKind(instr.reg[1]);
 			uint32_t srcRegister2 = stringToRegisterKind(instr.reg[2]);
 
-			if (destRegister >= 0 && destRegister < registers.size() &&
-				srcRegister1 >= 0 && srcRegister1 < registers.size() &&
-				srcRegister2 >= 0 && srcRegister2 < registers.size()) {
+			if (destRegister < registers.size() &&
+				srcRegister1 < registers.size() &&
+				srcRegister2 < registers.size()) {
 
 				registers[destRegister] = registers[srcRegister1] & registers[srcRegister2];
 			}
