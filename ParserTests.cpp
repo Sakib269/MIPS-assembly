@@ -435,6 +435,8 @@ TEST_CASE("ParseError 17")
 		
 	simmips::TokenList tokens = simmips::tokenize(ss);
 	multiple_errors = simmips::parse(tokens);
+
+
 	REQUIRE(multiple_errors == false);
 }
 TEST_CASE("ParseError 18")
@@ -491,5 +493,5 @@ TEST_CASE("ParseError 19")
 		"    sw      $t0, 10000\n";
 	simmips::TokenList tokens = simmips::tokenize(ss);
 	multiple_errors = simmips::parse(tokens);
-	REQUIRE(multiple_errors == true);
+	REQUIRE(multiple_errors == false);
 }

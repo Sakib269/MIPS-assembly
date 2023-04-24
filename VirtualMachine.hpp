@@ -8,7 +8,6 @@
 #include <array>
 #include "VirtualMachineInterface.hpp"
 
-
 namespace simmips {
 
     class VirtualMachine : public VirtualMachineInterface {
@@ -30,13 +29,25 @@ namespace simmips {
         bool isError() const noexcept;
         std::string getError() const noexcept;
         void step();
-
+        struct Instruction 
+        {
+            std::string opcode;
+            std::vector<std::string> reg;
+        };
+        void VirtualMachine::addInstruction(std::string opcode, const std::vector<std::string>& args);
+        void VirtualMachine::addInstructionLabel(const std::string& label, std::uint32_t instructionIndex);
+        void VirtualMachine::addMemoryLabel(const std::string& label, std::uint32_t memoryIndex);
+        void VirtualMachine::storeMemory(uint32_t address, const std::string& dataType, int32_t value);
+        void VirtualMachine::storeMemory(uint32_t address, const std::string& dataType, const std::string& value);
+        //void VirtualMachine::executeInstruction(const std::string& opcode, const std::vector<std::string>& args);
+        bool VirtualMachine::isValidMemoryAddress(int32_t address, int dataSize) const;
     private:
         // Data structure 1: Registers
         std::array<std::uint32_t, 34> registers;
-
+        //std::array<std::string, 1000> instructionarr;
         // Data structure 2: Memory
         std::vector<std::uint8_t> memory;
+        bool errorstate = false;
 
         // Data structure 3a: Label to memory location associations
         std::map<std::string, std::uint32_t> memoryLabels;
@@ -45,9 +56,7 @@ namespace simmips {
         std::map<std::string, std::size_t> instructionLabels;
 
         // Data structure 4: Program
-        using Opcode = std::uint32_t;
-        using Operand = std::uint32_t;
-        std::vector<std::pair<Opcode, std::vector<Operand>>> program;
+        std::vector<Instruction> program;
     };
 
 } // namespace simmips

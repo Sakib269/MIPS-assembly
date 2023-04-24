@@ -2,6 +2,11 @@
 #include "catch.hpp"
 #include "VirtualMachine.hpp"
 #include "VirtualMachineInterface.hpp"
+#include "Parser.hpp"
+#include "Lexer.hpp"
+#include "Token.hpp"
+#include <sstream>
+#include <ostream>
 
 using namespace simmips;
 
@@ -34,12 +39,7 @@ TEST_CASE("VirtualMachine basic functionality") {
     SECTION("No error message when not in error state") {
         REQUIRE(vm.getError() == "");
     }
-    SECTION("Nasd") 
-    {
-   
-
- 
-    }
+  
  
 
     // Add more test cases and sections as needed to test other functionalities
@@ -65,4 +65,33 @@ TEST_CASE("VirtualMachine: value and move semantics", "[VirtualMachine]") {
     // Verify that vm2's state is undefined
     REQUIRE(vm2.getMemorySize() == 0);
     REQUIRE(vm2.getInstructionSize() == 0);
+}
+TEST_CASE("vm 10")
+{
+    VirtualMachine vm;
+    std::stringstream ss;
+    ss << "# a test of load and store instructions\n"
+        "\n"
+        ".data\n"
+        "x:    .word   1\n"
+        "y:    .word   1\n"
+        "\n"
+        ".text\n"
+        "main:\n"
+        "    lb      $t0, x\n"
+        "    lh      $t0, x\n"
+        "    lw      $t0, x\n"
+        "    sb      $t0, x\n"
+        "    sh      $t0, x\n"
+        "    sw      $t0, x\n"
+        "    lb      $t0, 10000\n"
+        "    lh      $t0, 10000\n"
+        "    lw      $t0, 10000\n"
+        "    sb      $t0, 10000\n"
+        "    sh      $t0, 10000\n"
+        "    sw      $t0, 10000\n";
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    vm = simmips::parseVM(tokens).second;
+    REQUIRE(vm.getInstructionSize() == 12);
+    
 }

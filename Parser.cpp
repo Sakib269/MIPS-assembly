@@ -12,7 +12,8 @@ namespace simmips
 	extern std::vector<std::string> var;
 	extern std::vector<std::string> val;
 	extern std::vector<std::string> labels;
-	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, HALT, DATA, ARITWO, ARITHREE, DIV, LOGICAL, MOVE, CONTROL, ERR };
+	extern std::vector<std::string> args;
+	enum StateType { DECLARATION, CHOICE, CONSTANT, LABEL, LAYOUT, HALT, DATA, ARITWO, ARITHREE, DIV, LOGICAL, MOVE,NOP, CONTROL, ERR };
 	void ParseError::set(const std::string& message)
 	{
 		// Set the error message.
@@ -21,7 +22,7 @@ namespace simmips
 
 	ParseError::operator bool() const noexcept
 	{
-		if (!error_message.empty()) 
+		if (!error_message.empty())
 		{
 			return true;
 		}
@@ -84,6 +85,26 @@ namespace simmips
 			return true;
 		}
 		return false;
+	}
+	bool is_label2(const TokenList::const_iterator& it) {
+		const Token& token = *it;
+
+		// Check if the token is an identifier
+		if (token.type() != simmips::TokenType::STRING) {
+			return false;
+		}
+
+		const std::string& identifier = token.value();
+		if (!isalpha(it->value()[0])) {
+			return false;
+		}
+		// Check that all characters in the identifier are either digits or alphabets
+		for (char c : identifier.substr(0, identifier.size() - 1)) {
+			if (!std::isalnum(c)) {
+				return false;
+			}
+		}
+		return true;
 	}
 	bool is_label(const TokenList::const_iterator& it, std::vector<std::string>& labels) {
 		const Token& token = *it;
@@ -350,12 +371,20 @@ namespace simmips
 		bool cons = false;
 		bool found = false;
 		bool text = false;
+		bool data = false;
+		bool labelfound = false;
 		std::string j = "";
+		std::string temp = "";
+		std::string templabel = "";
 		std::vector<std::string> var;
 		std::vector<std::string> val;
 		std::vector<std::string> labels;
+		std::vector<std::string> args;
+		std::uint32_t memoryAddress = 0;
+		std::size_t instructionIndex = 0;
 		if (tokens.empty()) {
 			error.set("Error:1: No lines to parse");
+			vm.getError();
 			return std::pair<ParseError, VirtualMachine>(error, vm);
 		}
 		if (tokens.front().value() == ".data" || tokens.front().value() == ".text")
@@ -380,6 +409,7 @@ namespace simmips
 					}
 					if (it->value() == ".data")
 					{
+						data = true;
 						it++;
 					}
 					if (it->value() == ".text")
@@ -398,6 +428,7 @@ namespace simmips
 						error.set("Error:2: No lines to parse");
 						//return error;
 						return std::pair<ParseError, VirtualMachine>(error, vm);
+						vm.isError();
 						state = ERR;
 						break;
 					}
@@ -445,6 +476,20 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						if (it->value() == "main:")
+						{
+							instructionIndex = 0;
+						}
+						if (data == true)
+						{
+							templabel = it->value().substr(0, it->value().size() - 1);
+						}
+						if (text == true)
+						{
+							templabel = it->value().substr(0, it->value().size() - 1);
+							vm.addInstructionLabel(templabel, instructionIndex);
+							templabel.clear();
+						}
 						state = LABEL;
 						it++;
 
@@ -483,6 +528,11 @@ namespace simmips
 					if (is_move(it))
 					{
 						state = MOVE;
+						break;
+					}
+					if (it->value() == "nop")
+					{
+						state = NOP;
 						break;
 					}
 					if (is_constant(it, tokens.end(), var, val))
@@ -833,6 +883,9 @@ namespace simmips
 									break;
 								}
 							}
+							vm.addMemoryLabel(templabel, memoryAddress);
+							memoryAddress += 4;
+							templabel.clear();
 							it++;
 							cons = false;
 							sin = false;
@@ -953,6 +1006,10 @@ namespace simmips
 									break;
 								}
 							}
+							vm.addMemoryLabel(templabel, memoryAddress);
+							vm.storeMemory(memoryAddress, ".half", k);
+							memoryAddress += 2;
+							templabel.clear();
 							it++;
 							cons = false;
 							sin = false;
@@ -963,6 +1020,7 @@ namespace simmips
 					{
 						do
 						{
+							
 							it++;
 							if (it->type() == EOL)
 							{
@@ -1072,6 +1130,10 @@ namespace simmips
 									break;
 								}
 							}
+							vm.addMemoryLabel(templabel, memoryAddress);
+							vm.storeMemory(memoryAddress, ".byte", k);
+							memoryAddress += 1;
+							templabel.clear();
 							it++;
 							cons = false;
 							sin = false;
@@ -1220,6 +1282,10 @@ namespace simmips
 									break;
 								}
 							}
+							vm.addMemoryLabel(templabel, memoryAddress);
+							//vm.storeMemory(memoryAddress, ".byte", k);
+							memoryAddress += k;
+							templabel.clear();
 							it++;
 							cons = false;
 							sin = false;
@@ -1246,6 +1312,10 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						vm.addMemoryLabel(templabel, memoryAddress);
+						vm.storeMemory(memoryAddress, ".ascii", it->value());
+						memoryAddress += it->value().size();
+						templabel.clear();
 						it++;
 						if (it->type() != STRING_DELIM || it->type() == ERROR)
 						{
@@ -1256,6 +1326,7 @@ namespace simmips
 							break;
 						}
 						it++;
+						
 						if (it->type() != EOL || it->type() == ERROR)
 						{
 							j = std::to_string(it->line());
@@ -1286,6 +1357,10 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						vm.addMemoryLabel(templabel, memoryAddress);
+						vm.storeMemory(memoryAddress, ".asciiz", it->value());
+						memoryAddress += it->value().size() + 1;
+						templabel.clear();
 						it++;
 						if (it->type() != STRING_DELIM || it->type() == ERROR)
 						{
@@ -1296,6 +1371,7 @@ namespace simmips
 							break;
 						}
 						it++;
+						vm.addMemoryLabel(templabel, memoryAddress);
 						if (it->type() != EOL)
 						{
 							j = std::to_string(it->line());
@@ -1304,6 +1380,7 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+
 						break;
 					}
 					if (state == ERR)
@@ -1356,6 +1433,8 @@ namespace simmips
 
 					if (it->value() == "li")
 					{
+
+						temp = it->value();
 						it++;
 						if (!is_register(it))
 						{
@@ -1365,6 +1444,7 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
 						it++;
 						if (it->type() != SEP)
 						{
@@ -1383,6 +1463,11 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
+						vm.addInstruction(temp, args);
+						temp.clear();
+						args.clear();
+						instructionIndex++;
 						it++;
 						if (it->type() != EOL)
 						{
@@ -1405,6 +1490,7 @@ namespace simmips
 						{
 							state = CHOICE;
 							it++;
+
 							break;
 						}
 						else if (std::next(it)->type() == EOL)
@@ -1422,6 +1508,7 @@ namespace simmips
 					}
 					else
 					{
+						temp = it->value();
 						it++;
 						if (!is_register(it))
 						{
@@ -1431,6 +1518,7 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
 						it++;
 						if (it->type() != SEP)
 						{
@@ -1441,12 +1529,18 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (is_register(it) || is_string_in_vector(it->value(), labels))
+						if (is_register(it) || is_string_in_vector(it->value(), labels) || is_immediate(it->value()))
 						{
+							args.push_back(it->value());
+							vm.addInstruction(temp, args);
+							instructionIndex++;
+							temp.clear();
+							args.clear();
 							it++;
 						}
 						else if (isDigit(it->value()) && it->type() == STRING)
 						{
+							args.push_back(it->value());
 							it++;
 							if (it->type() != OPEN_PAREN)
 							{
@@ -1457,7 +1551,7 @@ namespace simmips
 								break;
 							}
 							it++;
-							if (!is_register(it))
+							if (!is_register(it) && !is_string_in_vector(it->value(), labels) && !is_immediate(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -1465,6 +1559,7 @@ namespace simmips
 								return std::pair<ParseError, VirtualMachine>(error, vm);
 								break;
 							}
+							args.push_back(it->value());
 							it++;
 							if (it->type() != CLOSE_PAREN)
 							{
@@ -1474,6 +1569,10 @@ namespace simmips
 								return std::pair<ParseError, VirtualMachine>(error, vm);
 								break;
 							}
+							vm.addInstruction(temp, args);
+							temp.clear();
+							args.clear();
+							instructionIndex++;
 							it++;
 						}
 						else
@@ -1487,7 +1586,7 @@ namespace simmips
 								break;
 							}
 							it++;
-							if (!is_register(it))
+							if (!is_register(it) && !is_string_in_vector(it->value(), labels) && !is_immediate(it->value()))
 							{
 								state = ERR;
 								j = std::to_string(it->line());
@@ -1495,6 +1594,7 @@ namespace simmips
 								return std::pair<ParseError, VirtualMachine>(error, vm);
 								break;
 							}
+							args.push_back(it->value());
 							it++;
 							if (it->type() != CLOSE_PAREN)
 							{
@@ -1504,6 +1604,10 @@ namespace simmips
 								return std::pair<ParseError, VirtualMachine>(error, vm);
 								break;
 							}
+							vm.addInstruction(temp, args);
+							temp.clear();
+							args.clear();
+							instructionIndex++;
 							it++;
 						}
 						if (it->type() == ERROR)
@@ -1540,6 +1644,7 @@ namespace simmips
 					break;
 				case ARITWO:
 
+					temp = it->value();
 					it++;
 					if (!is_register(it))
 					{
@@ -1549,6 +1654,7 @@ namespace simmips
 						return std::pair<ParseError, VirtualMachine>(error, vm);
 						break;
 					}
+					args.push_back(it->value());
 					it++;
 					if (it->type() != SEP)
 					{
@@ -1567,6 +1673,7 @@ namespace simmips
 						return std::pair<ParseError, VirtualMachine>(error, vm);
 						break;
 					}
+					args.push_back(it->value());
 					it++;
 					if (it->type() == SEP)
 					{
@@ -1582,7 +1689,10 @@ namespace simmips
 						return std::pair<ParseError, VirtualMachine>(error, vm);
 						break;
 					}
-
+					vm.addInstruction(temp, args);
+					temp.clear();
+					args.clear();
+					instructionIndex++;
 					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
 					{
 						state = CHOICE;
@@ -1620,6 +1730,11 @@ namespace simmips
 						return std::pair<ParseError, VirtualMachine>(error, vm);
 						break;
 					}
+					args.push_back(it->value());
+					vm.addInstruction(temp, args);
+					temp.clear();
+					args.clear();
+					instructionIndex++;
 					it++;
 					if (it->type() != EOL)
 					{
@@ -1646,6 +1761,7 @@ namespace simmips
 
 					break;
 				case ARITHREE:
+					temp = it->value();
 					it++;
 					if (!is_register(it))
 					{
@@ -1655,6 +1771,7 @@ namespace simmips
 						return std::pair<ParseError, VirtualMachine>(error, vm);
 						break;
 					}
+					args.push_back(it->value());
 					it++;
 					if (it->type() != SEP)
 					{
@@ -1673,6 +1790,7 @@ namespace simmips
 						return std::pair<ParseError, VirtualMachine>(error, vm);
 						break;
 					}
+					args.push_back(it->value());
 					it++;
 					if (it->type() != SEP)
 					{
@@ -1691,7 +1809,12 @@ namespace simmips
 						return std::pair<ParseError, VirtualMachine>(error, vm);
 						break;
 					}
+					args.push_back(it->value());
 					it++;
+					vm.addInstruction(temp, args);
+					instructionIndex++;
+					temp.clear();
+					args.clear();
 					if (it->type() != EOL)
 					{
 						state = ERR;
@@ -1733,6 +1856,7 @@ namespace simmips
 				case LOGICAL:
 					if (it->value() == "not")
 					{
+						temp = it->value();
 						it++;
 						if (!is_register(it))
 						{
@@ -1742,6 +1866,7 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
 						it++;
 						if (it->type() != SEP)
 						{
@@ -1760,6 +1885,11 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
+						vm.addInstruction(temp, args);
+						instructionIndex++;
+						temp.clear();
+						args.clear();
 						it++;
 						if (it->type() != EOL)
 						{
@@ -1778,6 +1908,7 @@ namespace simmips
 					}
 					else
 					{
+						temp = it->value();
 						it++;
 						if (!is_register(it))
 						{
@@ -1787,6 +1918,7 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
 						it++;
 						if (it->type() != SEP)
 						{
@@ -1805,6 +1937,7 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
 						it++;
 						if (it->type() != SEP)
 						{
@@ -1823,6 +1956,11 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
+						vm.addInstruction(temp, args);
+						instructionIndex++;
+						temp.clear();
+						args.clear();
 						it++;
 						if (it->type() != EOL)
 						{
@@ -1857,21 +1995,27 @@ namespace simmips
 				case CONTROL:
 					if (it->value() == "j")
 					{
+						temp = it->value();
 						it++;
-						if (!is_string_in_vector(it->value(), labels))
+						if (!is_label2(it))
 						{
 							state = ERR;
 							j = std::to_string(it->line());
-							error.set("Error:" + j + ":" + " Invalid memref");
+							error.set("Error:" + j + ":" + " Invalid instruction");
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
+						vm.addInstruction(temp, args);
+						instructionIndex++;
+						temp.clear();
+						args.clear();
 						it++;
 						if (it->type() != EOL)
 						{
 							state = ERR;
 							j = std::to_string(it->line());
-							error.set("Error:" + j + ":" + " Invalid memref");
+							error.set("Error:" + j + ":" + " Invalid instruction");
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 
@@ -1885,6 +2029,7 @@ namespace simmips
 					}
 					else
 					{
+						temp = it->value();
 						it++;
 						if (!is_register(it))
 						{
@@ -1894,6 +2039,7 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
 						it++;
 						if (it->type() != SEP)
 						{
@@ -1912,6 +2058,7 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
 						it++;
 						if (it->type() != SEP)
 						{
@@ -1922,7 +2069,7 @@ namespace simmips
 							break;
 						}
 						it++;
-						if (!is_string_in_vector(it->value(), labels) && (std::next(std::next(it))->value().substr(0, std::next(std::next(it))->value().size() - 1) != it->value()))
+						if (!is_label2(it))
 						{
 							state = ERR;
 							j = std::to_string(it->line());
@@ -1930,6 +2077,11 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
+						vm.addInstruction(temp, args);
+						instructionIndex++;
+						temp.clear();
+						args.clear();
 						it++;
 						if (it->type() != EOL)
 						{
@@ -1962,6 +2114,7 @@ namespace simmips
 				case MOVE:
 					if (it->value() == "move")
 					{
+						temp = it->value();
 						it++;
 						if (!is_register(it))
 						{
@@ -1971,6 +2124,7 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
 						it++;
 						if (it->type() != SEP)
 						{
@@ -1989,6 +2143,11 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
+						vm.addInstruction(temp, args);
+						instructionIndex++;
+						temp.clear();
+						args.clear();
 						it++;
 						if (it->type() != EOL)
 						{
@@ -2008,6 +2167,7 @@ namespace simmips
 					}
 					else
 					{
+						temp = it->value();
 						it++;
 						if (!is_register(it))
 						{
@@ -2017,6 +2177,11 @@ namespace simmips
 							return std::pair<ParseError, VirtualMachine>(error, vm);
 							break;
 						}
+						args.push_back(it->value());
+						vm.addInstruction(temp, args);
+						instructionIndex++;
+						args.clear();
+						temp.clear();
 						it++;
 						if (it->type() != EOL)
 						{
@@ -2045,6 +2210,25 @@ namespace simmips
 
 					}
 					break;
+				case NOP:
+					args.push_back(it->value());
+					instructionIndex++;
+					it++;
+					if (it->type() != EOL) 
+					{
+						j = std::to_string(it->line());
+						error.set("Error:" + j + ":" + " Invalid instruction");
+						//return error;
+						return std::pair<ParseError, VirtualMachine>(error, vm);
+						break;
+					}
+					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
+					{
+						state = CHOICE;
+						it++;
+						break;
+					}
+
 				case ERR:
 
 					j = std::to_string(it->line());

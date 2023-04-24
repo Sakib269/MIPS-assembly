@@ -1,4 +1,6 @@
 #include "VirtualMachine.hpp"
+#include "Parser.hpp"
+#include "Token.hpp"
 #include <stdexcept>
 namespace simmips {
 
@@ -47,9 +49,88 @@ namespace simmips {
 			throw std::range_error("Invalid memory address");
 		}
 	}
+	std::map<std::string, RegisterKind> registerMap =
+	{
+	{"$0", RegisterKind::Register00},
+	{"$1", RegisterKind::Register01},
+	{"$2", RegisterKind::Register02},
+	{"$3", RegisterKind::Register03},
+	{"$4", RegisterKind::Register04},
+	{"$5", RegisterKind::Register05},
+	{"$6", RegisterKind::Register06},
+	{"$7", RegisterKind::Register07},
+	{"$8", RegisterKind::Register08},
+	{"$9", RegisterKind::Register09},
+	{"$10", RegisterKind::Register10},
+	{"$11", RegisterKind::Register11},
+	{"$12", RegisterKind::Register12},
+	{"$13", RegisterKind::Register13},
+	{"$14", RegisterKind::Register14},
+	{"$15", RegisterKind::Register15},
+	{"$16", RegisterKind::Register16},
+	{"$17", RegisterKind::Register17},
+	{"$18", RegisterKind::Register18},
+	{"$19", RegisterKind::Register19},
+	{"$20", RegisterKind::Register20},
+	{"$21", RegisterKind::Register21},
+	{"$22", RegisterKind::Register22},
+	{"$23", RegisterKind::Register23},
+	{"$24", RegisterKind::Register24},
+	{"$25", RegisterKind::Register25},
+	{"$26", RegisterKind::Register26},
+	{"$27", RegisterKind::Register27},
+	{"$28", RegisterKind::Register28},
+	{"$29", RegisterKind::Register29},
+	{"$30", RegisterKind::Register30},
+	{"$31", RegisterKind::Register31},
+	{"$zero", RegisterKind::Register00},
+	{"$at", RegisterKind::Register01},
+	{"$v0", RegisterKind::Register02},
+	{"$v1", RegisterKind::Register03},
+	{"$a0", RegisterKind::Register04},
+	{"$a1", RegisterKind::Register05},
+	{"$a2", RegisterKind::Register06},
+	{"$a3", RegisterKind::Register07},
+	{"$t0", RegisterKind::Register08},
+	{"$t1", RegisterKind::Register09},
+	{"$t2", RegisterKind::Register10},
+	{"$t3", RegisterKind::Register11},
+	{"$t4", RegisterKind::Register12},
+	{"$t5", RegisterKind::Register13},
+	{"$t6", RegisterKind::Register14},
+	{"$t7", RegisterKind::Register15},
+	{"$s0", RegisterKind::Register16},
+	{"$s1", RegisterKind::Register17},
+	{"$s2", RegisterKind::Register18},
+	{"$s3", RegisterKind::Register19},
+	{"$s4", RegisterKind::Register20},
+	{"$s5", RegisterKind::Register21},
+	{"$s6", RegisterKind::Register22},
+	{"$s7", RegisterKind::Register23},
+	{"$t8", RegisterKind::Register24},
+	{"$t9", RegisterKind::Register25},
+	{"$k0", RegisterKind::Register26},
+	{"$k1", RegisterKind::Register27},
+	{"$gp", RegisterKind::Register28},
+	{"$sp", RegisterKind::Register29},
+	{"$fp", RegisterKind::Register30},
+	{"$ra",RegisterKind::Register31},
+	{"$pc",RegisterKind::RegisterPC},
+	{"$hi",RegisterKind::RegisterHi},
+	{"$lo",RegisterKind::RegisterLo}
+	};
+	RegisterKind stringToRegisterKind(const std::string& str) {
+		auto it = registerMap.find(str);
+		if (it != registerMap.end()) {
+			return it->second;
+		}
+		throw std::runtime_error("Invalid register string");
+	}
 
-	uint32_t VirtualMachine::getRegister(RegisterKind reg) const noexcept {
-		return registers[reg];
+	uint32_t VirtualMachine::getRegister(RegisterKind reg) const noexcept
+	{
+
+		return registers[static_cast<std::size_t>(reg)];
 	}
 
 	uint32_t VirtualMachine::getCurrentSourceLine() const noexcept {
@@ -60,18 +141,519 @@ namespace simmips {
 	bool VirtualMachine::isError() const noexcept {
 		// Implement your error checking logic here.
 		// For example, you can use a boolean flag to indicate whether the VM is in an error state.
+		if (errorstate == true)
+		{
+			return true;
+		}
+
 		return false;
+	}
+	void VirtualMachine::addInstruction(std::string opcode, const std::vector<std::string>& args)
+	{
+		Instruction instr{ opcode, args };
+		program.push_back(instr);
+	}
+	void VirtualMachine::addInstructionLabel(const std::string& label, std::uint32_t instructionIndex)
+	{
+		instructionLabels[label] = instructionIndex;
+	}
+	void VirtualMachine::storeMemory(uint32_t address, const std::string& dataType, const std::string& value) {
+		if (dataType == ".ascii" || dataType == ".asciiz") {
+			if (address + value.size() < memory.size()) {
+				for (size_t i = 0; i < value.size(); ++i) {
+					memory[address + i] = static_cast<uint8_t>(value[i]);
+				}
+				if (dataType == ".asciiz") {
+					memory[address + value.size()] = '\0';
+				}
+			}
+		}
+	}
+	void VirtualMachine::storeMemory(uint32_t address, const std::string& dataType, int32_t value)
+	{
+		if (dataType == ".byte") {
+			if (address < memory.size()) {
+				memory[address] = static_cast<uint8_t>(value);
+			}
+		}
+		else if (dataType == ".half") {
+			if (address + 1 < memory.size()) {
+				memory[address] = static_cast<uint8_t>(value & 0xFF);
+				memory[address + 1] = static_cast<uint8_t>((value >> 8) & 0xFF);
+			}
+		}
+		else if (dataType == ".word") {
+			if (address + 3 < memory.size()) {
+				for (int i = 0; i < 4; ++i) {
+					memory[address + i] = static_cast<uint8_t>((value >> (i * 8)) & 0xFF);
+				}
+			}
+		}
+		else {
+			// Handle unsupported data types if necessary
+			isError();
+		}
+	}
+	void VirtualMachine::addMemoryLabel(const std::string& label, std::uint32_t memoryIndex)
+	{
+		memoryLabels[label] = memoryIndex;
 	}
 
 	std::string VirtualMachine::getError() const noexcept {
 		// Implement your error message retrieval logic here.
 		// If the VM is not in an error state, return an empty string.
+		if (isError())
+		{
+			return "Virtual machine is in an error state";
+		}
 		return "";
+	}
+	bool VirtualMachine::isValidMemoryAddress(int32_t address, int dataSize) const
+	{
+		// Check for misaligned access
+		if (address % dataSize != 0) {
+			return false;
+		}
+
+		// Check if the address is within the bounds of the memory array
+		if (address < 0 || address + dataSize > memory.size()) {
+			return false;
+		}
+
+		return true;
 	}
 
 	void VirtualMachine::step() {
 		// Implement the logic for executing one instruction here.
 		// Update memory, registers, program counter, and error state if necessary.
 		// If the VM is in an error state, this method should have no effect.
+		if (isError()) {
+			// Do nothing if the virtual machine is in an error state
+			return;
+		}
+		std::size_t instructionIndex = registers[32];
+
+		if (instructionIndex >= program.size()) {
+			// Handle invalid instruction index, e.g., set error state
+			isError();
+			return;
+		}
+		// Get the current instruction index from the $pc register (register 32)
+		// Check if the instruction index is valid
+		Instruction instr = program[instructionIndex];
+		// Fetch and execute the instruction
+
+		if (instr.opcode == "add")
+		{
+			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])];
+			if (registers[stringToRegisterKind(instr.reg[0])] > INT32_MAX)
+			{
+				errorstate = true;
+			}
+		}
+		else if (instr.opcode == "addu")
+		{
+			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])];
+		}
+		else if (instr.opcode == "sub")
+		{
+			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])];
+			if (registers[stringToRegisterKind(instr.reg[0])] > INT32_MAX)
+			{
+				errorstate = true;
+			}
+		}
+		else if (instr.opcode == "subu")
+		{
+			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])];
+		}
+		else if (instr.opcode == "mult")
+		{
+			int srcRegister1 = stringToRegisterKind(instr.reg[0]);
+			int srcRegister2 = stringToRegisterKind(instr.reg[1]);
+
+			int64_t op1 = static_cast<int64_t>(registers[srcRegister1]);
+			int64_t op2 = static_cast<int64_t>(registers[srcRegister2]);
+			int64_t result = op1 * op2;
+
+			registers[RegisterHi] = static_cast<int32_t>(result >> 32);
+			registers[RegisterLo] = static_cast<int32_t>(result & 0xFFFFFFFF);
+		}
+		else if (instr.opcode == "multu")
+		{
+			int srcRegister1 = stringToRegisterKind(instr.reg[0]);
+			int srcRegister2 = stringToRegisterKind(instr.reg[1]);
+
+			int64_t op1 = static_cast<int64_t>(registers[srcRegister1]);
+			int64_t op2 = static_cast<int64_t>(registers[srcRegister2]);
+			int64_t result = op1 * op2;
+
+			registers[RegisterHi] = static_cast<int32_t>(result >> 32);
+			registers[RegisterLo] = static_cast<int32_t>(result & 0xFFFFFFFF);
+
+		}
+		else if (instr.opcode == "div")
+		{
+			int dividend = registers[stringToRegisterKind(instr.reg[0])];
+			int divisor = registers[stringToRegisterKind(instr.reg[1])];
+
+			int quotient = dividend / divisor;
+			int remainder = dividend % divisor;
+
+			registers[stringToRegisterKind("$lo")] = quotient;
+			registers[RegisterHi] = remainder;
+
+		}
+		else if (instr.opcode == "divu")
+		{
+			int dividend = registers[stringToRegisterKind(instr.reg[0])];
+			int divisor = registers[stringToRegisterKind(instr.reg[1])];
+
+			int quotient = dividend / divisor;
+			int remainder = dividend % divisor;
+
+			registers[stringToRegisterKind("$lo")] = quotient;
+			registers[RegisterHi] = remainder;
+
+		}
+		else if (instr.opcode == "and")
+		{
+			int destRegister = stringToRegisterKind(instr.reg[0]);
+			int srcRegister1 = stringToRegisterKind(instr.reg[1]);
+			int srcRegister2 = stringToRegisterKind(instr.reg[2]);
+
+			if (destRegister >= 0 && destRegister < registers.size() &&
+				srcRegister1 >= 0 && srcRegister1 < registers.size() &&
+				srcRegister2 >= 0 && srcRegister2 < registers.size()) {
+
+				registers[destRegister] = registers[srcRegister1] & registers[srcRegister2];
+			}
+			else
+			{
+				// Handle out-of-bounds error, e.g., set error state
+				errorstate = true;
+			}
+
+		}
+		else if (instr.opcode == "or")
+		{
+			int destRegister = stringToRegisterKind(instr.reg[0]);
+			int srcRegister1 = stringToRegisterKind(instr.reg[1]);
+			int srcRegister2 = stringToRegisterKind(instr.reg[2]);
+
+			if (destRegister >= 0 && destRegister < registers.size() &&
+				srcRegister1 >= 0 && srcRegister1 < registers.size() &&
+				srcRegister2 >= 0 && srcRegister2 < registers.size()) {
+
+				registers[destRegister] = registers[srcRegister1] | registers[srcRegister2];
+			}
+			else
+			{
+				// Handle out-of-bounds error, e.g., set error state
+				errorstate = true;
+			}
+
+		}
+		else if (instr.opcode == "xor")
+		{
+			int destRegister = stringToRegisterKind(instr.reg[0]);
+			int srcRegister1 = stringToRegisterKind(instr.reg[1]);
+			int srcRegister2 = stringToRegisterKind(instr.reg[2]);
+
+			if (destRegister >= 0 && destRegister < registers.size() &&
+				srcRegister1 >= 0 && srcRegister1 < registers.size() &&
+				srcRegister2 >= 0 && srcRegister2 < registers.size()) {
+
+				registers[destRegister] = registers[srcRegister1] ^ registers[srcRegister2];
+			}
+			else
+			{
+				// Handle out-of-bounds error, e.g., set error state
+				errorstate = true;
+			}
+
+		}
+		else if (instr.opcode == "not")
+		{
+			int destRegister = stringToRegisterKind(instr.reg[0]);
+			int srcRegister = stringToRegisterKind(instr.reg[1]);
+
+			if (destRegister >= 0 && destRegister < registers.size() &&
+				srcRegister >= 0 && srcRegister < registers.size()) {
+
+				registers[destRegister] = ~registers[srcRegister];
+			}
+			else
+			{
+				errorstate = true;
+			}
+
+		}
+		else if (instr.opcode == "j")
+		{
+			auto it = instructionLabels.find(instr.reg[0]);
+			if (it != instructionLabels.end())
+			{
+				registers[32] = it->second;
+				return;
+			}
+			else
+			{
+				errorstate = true;
+			}
+
+		}
+		else if (instr.opcode == "beq")
+		{
+			int srcreg1 = registers[stringToRegisterKind(instr.reg[0])];
+			int srcreg2 = registers[stringToRegisterKind(instr.reg[1])];
+			if (srcreg1 == srcreg2)
+			{
+				auto it = instructionLabels.find(instr.reg[2]);
+				if (it != instructionLabels.end())
+				{
+					registers[32] = it->second;
+					return;
+				}
+				else
+				{
+					errorstate = true;
+				}
+			}
+
+		}
+		else if (instr.opcode == "bne")
+		{
+			int srcreg1 = registers[stringToRegisterKind(instr.reg[0])];
+			int srcreg2 = registers[stringToRegisterKind(instr.reg[1])];
+			if (srcreg1 != srcreg2)
+			{
+				auto it = instructionLabels.find(instr.reg[2]);
+				if (it != instructionLabels.end())
+				{
+					registers[32] = it->second;
+					return;
+				}
+				else
+				{
+					errorstate = true;
+				}
+			}
+
+		}
+		else if (instr.opcode == "blt")
+		{
+			int srcreg1 = registers[stringToRegisterKind(instr.reg[0])];
+			int srcreg2 = registers[stringToRegisterKind(instr.reg[1])];
+			if (srcreg1 < srcreg2)
+			{
+				auto it = instructionLabels.find(instr.reg[2]);
+				if (it != instructionLabels.end())
+				{
+					registers[32] = it->second;
+					return;
+				}
+				else
+				{
+					errorstate = true;
+				}
+			}
+
+		}
+		else if (instr.opcode == "ble")
+		{
+			int srcreg1 = registers[stringToRegisterKind(instr.reg[0])];
+			int srcreg2 = registers[stringToRegisterKind(instr.reg[1])];
+			if (srcreg1 <= srcreg2)
+			{
+				auto it = instructionLabels.find(instr.reg[2]);
+				if (it != instructionLabels.end())
+				{
+					registers[32] = it->second;
+					return;
+				}
+				else
+				{
+					errorstate = true;
+				}
+			}
+
+		}
+		else if (instr.opcode == "bgt")
+		{
+			int srcreg1 = registers[stringToRegisterKind(instr.reg[0])];
+			int srcreg2 = registers[stringToRegisterKind(instr.reg[1])];
+			if (srcreg1 > srcreg2)
+			{
+				auto it = instructionLabels.find(instr.reg[2]);
+				if (it != instructionLabels.end())
+				{
+					registers[32] = it->second;
+					return;
+				}
+				else
+				{
+					errorstate = true;
+				}
+			}
+
+		}
+		else if (instr.opcode == "bge")
+		{
+			int srcreg1 = registers[stringToRegisterKind(instr.reg[0])];
+			int srcreg2 = registers[stringToRegisterKind(instr.reg[1])];
+			if (srcreg1 >= srcreg2)
+			{
+				auto it = instructionLabels.find(instr.reg[2]);
+				if (it != instructionLabels.end())
+				{
+					registers[32] = it->second;
+					return;
+				}
+				else
+				{
+					errorstate = true;
+				}
+			}
+
+		}
+		else if (instr.opcode == "move")
+		{
+
+			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])];
+
+		}
+		else if (instr.opcode == "mflo")
+		{
+
+			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind("$lo")];
+
+		}
+		else if (instr.opcode == "mfhi")
+		{
+
+			registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind("$hi")];
+
+		}
+		else if (instr.opcode == "li")
+		{
+			int32_t das = stod(instr.reg[1]);
+			registers[stringToRegisterKind(instr.reg[0])] = das;
+
+		}
+		else if (instr.opcode == "lw")
+		{
+
+			int32_t address;
+			if (instr.reg.size() == 3)
+			{
+				auto labelIter = memoryLabels.find(instr.reg[2]);
+				if (labelIter != memoryLabels.end()) {
+					// Base is a label, use the address associated with the label
+					address = static_cast<int32_t>(labelIter->second);
+				}
+				else {
+					// Base is not a label, use it as a register index
+					int baseRegister = stringToRegisterKind(instr.reg[2]);
+					int offset = stod(instr.reg[1]);
+					address = registers[baseRegister] + offset;
+				}
+				if (isValidMemoryAddress(address, 4))
+				{
+					registers[stringToRegisterKind(instr.reg[0])] = *reinterpret_cast<int32_t*>(&memory[address]);
+				}
+				else {
+					errorstate = true;
+				}
+			}
+			else if (instr.reg.size() == 2)
+			{
+				auto labelIter = memoryLabels.find(instr.reg[1]);
+				if (labelIter != memoryLabels.end())
+				{
+					address = static_cast<int32_t>(labelIter->second);
+				}
+				else
+				{
+					int baseRegister = stringToRegisterKind(instr.reg[1]);
+					address = registers[baseRegister];
+				}
+				if (isValidMemoryAddress(address, 4))
+				{
+					registers[stringToRegisterKind(instr.reg[0])] = *reinterpret_cast<int32_t*>(&memory[address]);
+				}
+				else {
+					errorstate = true;
+				}
+			}
+		}
+		else if (instr.opcode == "la")
+		{
+
+			int32_t address;
+			auto labelIter = memoryLabels.find(instr.reg[1]);
+			if (labelIter != memoryLabels.end())
+			{
+				address = static_cast<int32_t>(labelIter->second);
+			}
+			else
+			{
+				errorstate = true;
+			}
+			registers[stringToRegisterKind(instr.reg[0])] = address;
+		}
+		else if (instr.opcode == "sw")
+		{
+
+			int32_t address;
+			if (instr.reg.size() == 3)
+			{
+				auto labelIter = memoryLabels.find(instr.reg[2]);
+				if (labelIter != memoryLabels.end()) {
+					// Base is a label, use the address associated with the label
+					address = static_cast<int32_t>(labelIter->second);
+				}
+				else {
+					// Base is not a label, use it as a register index
+					int baseRegister = stringToRegisterKind(instr.reg[2]);
+					int offset = stod(instr.reg[1]);
+					address = registers[baseRegister] + offset;
+				}
+				if (isValidMemoryAddress(address, 4))
+				{
+					*reinterpret_cast<int32_t*>(&memory[address]) = registers[stringToRegisterKind(instr.reg[0])];
+				}
+				else {
+					errorstate = true;
+				}
+			}
+			else if (instr.reg.size() == 2)
+			{
+				auto labelIter = memoryLabels.find(instr.reg[1]);
+				if (labelIter != memoryLabels.end())
+				{
+					address = static_cast<int32_t>(labelIter->second);
+				}
+				else
+				{
+					int baseRegister = stringToRegisterKind(instr.reg[1]);
+					address = registers[baseRegister];
+				}
+				if (isValidMemoryAddress(address, 4))
+				{
+					*reinterpret_cast<int32_t*>(&memory[address]) = registers[stringToRegisterKind(instr.reg[0])];
+				}
+				else {
+					errorstate = true;
+				}
+			}
+		}
+		else if (instr.opcode == "nop")
+		{
+			registers[32] += 1;
+		}
+
+		// Update $pc (register 32) to point to the next instruction
+		registers[32] += 1;
 	}
 } // namespace simmips
