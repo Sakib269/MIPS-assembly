@@ -45,7 +45,7 @@ namespace simmips {
         bool isValidMemoryAddress(int32_t address, uint8_t dataSize) const;
     private:
         // Data structure 1: Registers
-        std::array<std::uint32_t, 34> registers;
+        std::array<std::uint32_t, 35> registers;
         //std::array<std::string, 1000> instructionarr;
         // Data structure 2: Memory
         std::vector<std::uint8_t> memory;
