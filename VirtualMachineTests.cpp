@@ -194,3 +194,18 @@ TEST_CASE("vm 17")
 
 
 }
+TEST_CASE("vm 18")
+{
+    VirtualMachine vm;
+    std::stringstream ss(".data\nVALUE = 2\nvar1:   .word 1\nvar2:   .word 12\nvar3:   .word -1\n\n.text\nmain:\n        lw $t0, var1\n        lw $t1, var2\n        lw $t2, var3\n        sub $t3, $t0, VALUE # 1-2 = -1\n        sub $t4, $t1, $t0 # 12-1 = 11\n        sub $t5, $t2, VALUE # -1-2 = -3");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    vm = simmips::parseVM(tokens).second;
+    while (vm.getRegister(RegisterPC) != vm.getInstructionSize() && !vm.isError())
+    {
+        vm.step();
+    }
+
+    REQUIRE(vm.getInstructionSize() == 6);
+
+
+}
