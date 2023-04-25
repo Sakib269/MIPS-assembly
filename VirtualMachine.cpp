@@ -352,7 +352,7 @@ namespace simmips {
 				if (instr.reg[2][0] == '$')
 				{
 					int op2 = registers[stringToRegisterKind(instr.reg[2])];
-					result = op1 + op2;
+					result = op1 - op2;
 				}
 				else
 				{
@@ -385,7 +385,7 @@ namespace simmips {
 			if (instr.reg[2][0] == '$')
 			{
 				int op2 = registers[stringToRegisterKind(instr.reg[2])];
-				result = op1 + op2;
+				result = op1 - op2;
 			}
 			else
 			{
