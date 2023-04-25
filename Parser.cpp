@@ -807,6 +807,9 @@ namespace simmips
 							}
 							else if (it->value() == "0")
 							{
+								vm.addMemoryLabel(templabel, memoryAddress);
+								vm.storeMemory(memoryAddress, ".word", 0);
+								memoryAddress += 4;
 								it++;
 								break;
 							}
@@ -932,6 +935,9 @@ namespace simmips
 							}
 							else if (it->value() == "0")
 							{
+								vm.addMemoryLabel(templabel, memoryAddress);
+								vm.storeMemory(memoryAddress, ".word", 0);
+								memoryAddress += 2;
 								it++;
 								break;
 							}
@@ -1057,6 +1063,9 @@ namespace simmips
 							}
 							else if (it->value() == "0")
 							{
+								vm.addMemoryLabel(templabel, memoryAddress);
+								vm.storeMemory(memoryAddress, ".word", 0);
+								memoryAddress += 1;
 								it++;
 								break;
 							}
