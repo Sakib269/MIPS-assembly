@@ -266,21 +266,36 @@ namespace simmips {
 			if (label != workout.end())
 			{
 				int x = label->second;
-				if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + x) > INT32_MAX)
+				int op1 = registers[stringToRegisterKind(instr.reg[1])];
+				int result = op1 + x;
+				if ((result) > INT32_MAX)
 				{
 					errorstate = true;
 					return;
 				}
-				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + x;
+				registers[stringToRegisterKind(instr.reg[0])] = result;
 			}
 			else
 			{
-				if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])]) > INT32_MAX)
+				int op1 = registers[stringToRegisterKind(instr.reg[1])];
+				int op2 = 0;
+				int result = 0;
+				if (instr.reg[2][0] == '$')
+				{
+					int op2 = registers[stringToRegisterKind(instr.reg[2])];
+					result = op1 + op2;
+				}
+				else 
+				{
+					op2 = stoi(instr.reg[2]);
+					result = op1 + op2;
+				}
+				if (result > INT32_MAX)
 				{
 					errorstate = true;
 					return;
 				}
-				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])];
+				registers[stringToRegisterKind(instr.reg[0])] = result;
 			}
 
 
@@ -291,12 +306,27 @@ namespace simmips {
 			if (label != workout.end())
 			{
 				int x = label->second;
-				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + x;
+				int op1 = registers[stringToRegisterKind(instr.reg[1])];
+				int result = op1 + x;
+				registers[stringToRegisterKind(instr.reg[0])] = result;
 			}
 			else
 			{
+				int op1 = registers[stringToRegisterKind(instr.reg[1])];
+				int op2 = 0;
+				int result = 0;
+				if (instr.reg[2][0] == '$')
+				{
+					int op2 = registers[stringToRegisterKind(instr.reg[2])];
+					result = op1 + op2;
+				}
+				else
+				{
+					op2 = stoi(instr.reg[2]);
+					result = op1 + op2;
+				}
 
-				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] + registers[stringToRegisterKind(instr.reg[2])];
+				registers[stringToRegisterKind(instr.reg[0])] = result;
 			}
 		}
 		else if (instr.opcode == "sub")
@@ -305,35 +335,65 @@ namespace simmips {
 			if (label != workout.end())
 			{
 				int x = label->second;
-				if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - x) > INT32_MAX)
+				int op1 = registers[stringToRegisterKind(instr.reg[1])];
+				int result = op1 - x;
+				if ((result) > INT32_MAX)
 				{
 					errorstate = true;
 					return;
 				}
-				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - x;
+				registers[stringToRegisterKind(instr.reg[0])] = result;
 			}
 			else
 			{
-				if ((registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])]) > INT32_MAX)
+				int op1 = registers[stringToRegisterKind(instr.reg[1])];
+				int op2 = 0;
+				int result = 0;
+				if (instr.reg[2][0] == '$')
+				{
+					int op2 = registers[stringToRegisterKind(instr.reg[2])];
+					result = op1 + op2;
+				}
+				else
+				{
+					op2 = stoi(instr.reg[2]);
+					result = op1 - op2;
+				}
+				if (result > INT32_MAX)
 				{
 					errorstate = true;
 					return;
 				}
-				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])];
+				registers[stringToRegisterKind(instr.reg[0])] = result;
 			}
 		}
 		else if (instr.opcode == "subu")
 		{
-			auto label = workout.find(instr.reg[2]);
-			if (label != workout.end())
+		auto label = workout.find(instr.reg[2]);
+		if (label != workout.end())
+		{
+			int x = label->second;
+			int op1 = registers[stringToRegisterKind(instr.reg[1])];
+			int result = op1 - x;
+			registers[stringToRegisterKind(instr.reg[0])] = result;
+		}
+		else
+		{
+			int op1 = registers[stringToRegisterKind(instr.reg[1])];
+			int op2 = 0;
+			int result = 0;
+			if (instr.reg[2][0] == '$')
 			{
-				int x = label->second;
-				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - x;
+				int op2 = registers[stringToRegisterKind(instr.reg[2])];
+				result = op1 + op2;
 			}
 			else
 			{
-				registers[stringToRegisterKind(instr.reg[0])] = registers[stringToRegisterKind(instr.reg[1])] - registers[stringToRegisterKind(instr.reg[2])];
+				op2 = stoi(instr.reg[2]);
+				result = op1 - op2;
 			}
+			registers[stringToRegisterKind(instr.reg[0])] = result;
+		}
 		}
 		else if (instr.opcode == "mult")
 		{
@@ -478,13 +538,13 @@ namespace simmips {
 				int x = it->second;
 				registers[destRegister] = ~x;
 			}
-			else 
+			else
 			{
 				int32_t srcRegister = stringToRegisterKind(instr.reg[1]);
 
 				registers[destRegister] = ~registers[srcRegister];
 			}
-			
+
 
 
 		}

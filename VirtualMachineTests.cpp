@@ -335,8 +335,36 @@ TEST_CASE("vm 31")
 
 	simmips::TokenList tokens = simmips::tokenize(ss);
 	vm = simmips::parseVM(tokens).second;
-	
+
 	REQUIRE(vm.getInstructionSize() == 24);
+
+
+}
+TEST_CASE("vm 32")
+{
+	VirtualMachine vm;
+	std::stringstream ss;
+	ss << R"(.data
+n:		.word 10
+sumOfSquares:	.word 0
+.text
+main:
+	lw $t0,n
+	li $t1,1
+	li $t2,0
+sumLoop:
+	mult $t1, $t1
+	mflo $t3
+	add $t2, $t2, $t3
+	add $t1, $t1, 1
+	ble $t1, $t0, sumLoop
+	sw  $t2, sumOfSquares
+end:
+	j end)";
+
+	simmips::TokenList tokens = simmips::tokenize(ss);
+	vm = simmips::parseVM(tokens).second;
+	REQUIRE(vm.getInstructionSize() == 10);
 
 
 }
