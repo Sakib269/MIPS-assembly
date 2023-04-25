@@ -285,7 +285,7 @@ namespace simmips {
 					int op2 = registers[stringToRegisterKind(instr.reg[2])];
 					result = op1 + op2;
 				}
-				else 
+				else
 				{
 					op2 = stoi(instr.reg[2]);
 					result = op1 + op2;
@@ -369,31 +369,31 @@ namespace simmips {
 		}
 		else if (instr.opcode == "subu")
 		{
-		auto label = workout.find(instr.reg[2]);
-		if (label != workout.end())
-		{
-			int x = label->second;
-			int op1 = registers[stringToRegisterKind(instr.reg[1])];
-			int result = op1 - x;
-			registers[stringToRegisterKind(instr.reg[0])] = result;
-		}
-		else
-		{
-			int op1 = registers[stringToRegisterKind(instr.reg[1])];
-			int op2 = 0;
-			int result = 0;
-			if (instr.reg[2][0] == '$')
+			auto label = workout.find(instr.reg[2]);
+			if (label != workout.end())
 			{
-				int op2 = registers[stringToRegisterKind(instr.reg[2])];
-				result = op1 - op2;
+				int x = label->second;
+				int op1 = registers[stringToRegisterKind(instr.reg[1])];
+				int result = op1 - x;
+				registers[stringToRegisterKind(instr.reg[0])] = result;
 			}
 			else
 			{
-				op2 = stoi(instr.reg[2]);
-				result = op1 - op2;
+				int op1 = registers[stringToRegisterKind(instr.reg[1])];
+				int op2 = 0;
+				int result = 0;
+				if (instr.reg[2][0] == '$')
+				{
+					int op2 = registers[stringToRegisterKind(instr.reg[2])];
+					result = op1 - op2;
+				}
+				else
+				{
+					op2 = stoi(instr.reg[2]);
+					result = op1 - op2;
+				}
+				registers[stringToRegisterKind(instr.reg[0])] = result;
 			}
-			registers[stringToRegisterKind(instr.reg[0])] = result;
-		}
 		}
 		else if (instr.opcode == "mult")
 		{
@@ -409,12 +409,12 @@ namespace simmips {
 		}
 		else if (instr.opcode == "multu")
 		{
-			int srcRegister1 = stringToRegisterKind(instr.reg[0]);
-			int srcRegister2 = stringToRegisterKind(instr.reg[1]);
+			uint32_t srcRegister1 = stringToRegisterKind(instr.reg[0]);
+			uint32_t srcRegister2 = stringToRegisterKind(instr.reg[1]);
 
-			int64_t op1 = static_cast<int64_t>(registers[srcRegister1]);
-			int64_t op2 = static_cast<int64_t>(registers[srcRegister2]);
-			int64_t result = op1 * op2;
+			uint64_t op1 = static_cast<int64_t>(registers[srcRegister1]);
+			uint64_t op2 = static_cast<int64_t>(registers[srcRegister2]);
+			uint64_t result = op1 * op2;
 
 			registers[RegisterHi] = static_cast<int32_t>(result >> 32);
 			registers[RegisterLo] = static_cast<int32_t>(result & 0xFFFFFFFF);
@@ -443,13 +443,13 @@ namespace simmips {
 		}
 		else if (instr.opcode == "divu")
 		{
-			int dividend = registers[stringToRegisterKind(instr.reg[0])];
-			int divisor = registers[stringToRegisterKind(instr.reg[1])];
+			uint32_t dividend = registers[stringToRegisterKind(instr.reg[0])];
+			uint32_t divisor = registers[stringToRegisterKind(instr.reg[1])];
 
 			if (divisor != 0)
 			{
-				int quotient = dividend / divisor;
-				int remainder = dividend % divisor;
+				uint32_t quotient = dividend / divisor;
+				uint32_t remainder = dividend % divisor;
 				registers[RegisterLo] = quotient;
 				registers[RegisterHi] = remainder;
 			}
@@ -706,7 +706,7 @@ namespace simmips {
 			{
 				// Base is a label, use the address associated with the label
 				das = labelIter->second;
-				if (das > INT32_MAX) 
+				if (das > INT32_MAX)
 				{
 					errorstate = true;
 					return;
