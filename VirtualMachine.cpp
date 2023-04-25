@@ -706,10 +706,20 @@ namespace simmips {
 			{
 				// Base is a label, use the address associated with the label
 				das = labelIter->second;
+				if (das > INT32_MAX) 
+				{
+					errorstate = true;
+					return;
+				}
 			}
 			else
 			{
 				das = stod(instr.reg[1]);
+				if (das > INT32_MAX)
+				{
+					errorstate = true;
+					return;
+				}
 			}
 			registers[stringToRegisterKind(instr.reg[0])] = das;
 
@@ -782,6 +792,7 @@ namespace simmips {
 			else
 			{
 				errorstate = true;
+				return;
 			}
 			registers[stringToRegisterKind(instr.reg[0])] = address;
 		}
