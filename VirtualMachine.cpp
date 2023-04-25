@@ -429,7 +429,7 @@ namespace simmips {
 			{
 				int quotient = dividend / divisor;
 				int remainder = dividend % divisor;
-				registers[stringToRegisterKind("$lo")] = quotient;
+				registers[RegisterLo] = quotient;
 				registers[RegisterHi] = remainder;
 			}
 			else
@@ -450,7 +450,7 @@ namespace simmips {
 			{
 				int quotient = dividend / divisor;
 				int remainder = dividend % divisor;
-				registers[stringToRegisterKind("$lo")] = quotient;
+				registers[RegisterLo] = quotient;
 				registers[RegisterHi] = remainder;
 			}
 			else
@@ -834,8 +834,6 @@ namespace simmips {
 				else if (instr.reg[1] == "0")
 				{
 					address = 0;
-					errorstate = true;
-					return;
 				}
 				else
 				{
