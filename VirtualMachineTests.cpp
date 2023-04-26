@@ -413,7 +413,7 @@ TEST_CASE("vm 34")
         .text
         main:
             la $t0, r2
-            lw $t1, var
+            li $t1, -4
 
             sw $t1, 0
             sw $t1, $t0

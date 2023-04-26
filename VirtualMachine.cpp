@@ -252,7 +252,7 @@ namespace simmips {
 
 		if (instructionIndex >= program.size()) {
 			// Handle invalid instruction index, e.g., set error state
-			isError();
+			errorstate = true;
 			return;
 		}
 		// Get the current instruction index from the $pc register (register 32)
@@ -788,6 +788,10 @@ namespace simmips {
 			if (labelIter != memoryLabels.end())
 			{
 				address = static_cast<int32_t>(labelIter->second);
+			}
+			else if (instr.reg[1][1] == '$')
+			{
+				address = registers[stringToRegisterKind(instr.reg[1])];
 			}
 			else
 			{

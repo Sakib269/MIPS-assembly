@@ -143,7 +143,7 @@ namespace simmips
 			return false;
 		}
 
-		if (s[0] == '-') {
+		if (s[0] == '-' || s[0] == '+') {
 			s = s.substr(1);
 		}
 
