@@ -137,17 +137,28 @@ int main(int argc, char* argv[]) {
 		else if (command == "step") {
 			// Implement the step functionality using your VirtualMachine class
 			vm.step();
+			if (vm.isError()) 
+			{
+				std::string errorStatus = vm.getError();
+				std::cout << errorStatus << std::endl;
+			}
+			int32_t regValue = vm.getRegister(simmips::RegisterPC);
+			std::cout << "Program counter: 0x" << std::hex << regValue << std::endl;
 		}
 		else if (command == "status") {
 			// Implement the status functionality using your VirtualMachine class
-			vm.getError();
+			std::string errorStatus = vm.getError();
+			if (!errorStatus.empty())
+			{
+				std::cout << errorStatus << std::endl;
+			}
+
 		}
 		else {
 			std::cerr << "Error: Invalid command." << std::endl;
 		}
+
+
+
+		return EXIT_SUCCESS;
 	}
-
-
-
-	return EXIT_SUCCESS;
-}
