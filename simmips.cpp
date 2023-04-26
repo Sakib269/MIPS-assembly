@@ -8,10 +8,7 @@
 
 
 
-int main(int argc, char* argv[])
+int main()
 {
-	if (argc != 2) {
-		std::cerr << "Error: Invalid number of arguments. Please provide a single file name." << std::endl;
-		return EXIT_FAILURE;
-	}
+	return 0;
 }
