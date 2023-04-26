@@ -789,10 +789,9 @@ namespace simmips {
 			{
 				address = static_cast<int32_t>(labelIter->second);
 			}
-			else if (instr.reg[1][1] == '$')
+			else if (instr.reg[1][0] == '$')
 			{
-				errorstate = true;
-				return;
+				address = registers[stringToRegisterKind(instr.reg[1])];
 			}
 			else
 			{
