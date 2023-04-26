@@ -117,11 +117,9 @@ int main(int argc, char* argv[]) {
 			return EXIT_SUCCESS;
 		}
 		else if (command.substr(0, 6) == "print ") {
-			std::string target = command.substr(6);
 			std::string arg = command.substr(6);
-			// Implement the print functionality using your VirtualMachine class
 			if (arg[0] == '$') {
-				simmips::RegisterKind regKind = stringToRegisterKind(arg.substr(1));
+				simmips:: RegisterKind regKind = stringToRegisterKind(arg.substr(1));
 				int32_t regValue = vm.getRegister(regKind);
 				std::cout << "0x" << std::hex << regValue << std::endl;
 			}
