@@ -158,8 +158,6 @@ int main(int argc, char* argv[]) {
 			std::cerr << "Error: Invalid command." << std::endl;
 		}
 
-
-
-		return EXIT_SUCCESS;
 	}
+	return EXIT_SUCCESS;
 }
