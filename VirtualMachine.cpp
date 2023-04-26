@@ -783,22 +783,58 @@ namespace simmips {
 		else if (instr.opcode == "la")
 		{
 
-			int32_t address = 0;;
-			auto labelIter = memoryLabels.find(instr.reg[1]);
-			if (labelIter != memoryLabels.end())
+			int32_t address = 0;
+
+			if (instr.reg.size() == 3)
 			{
-				address = static_cast<int32_t>(labelIter->second);
+				auto labelIter = memoryLabels.find(instr.reg[2]);
+				if (labelIter != memoryLabels.end()) {
+					// Base is a label, use the address associated with the label
+					int offset = stod(instr.reg[1]);
+					address = offset + static_cast<int32_t>(labelIter->second);
+				}
+				else 
+				{
+					// Base is not a label, use it as a register index
+					int baseRegister = stringToRegisterKind(instr.reg[2]);
+					int offset = stod(instr.reg[1]);
+					address = registers[baseRegister] + offset;
+				}
+				if (isValidMemoryAddress(address, 4))
+				{
+					registers[stringToRegisterKind(instr.reg[0])] = address;
+				}
+				else
+				{
+					errorstate = true;
+				}
 			}
-			else if (instr.reg[1][0] == '$')
+			else if (instr.reg.size() == 2)
 			{
-				address = registers[stringToRegisterKind(instr.reg[1])];
+				auto labelIter = memoryLabels.find(instr.reg[1]);
+				if (labelIter != memoryLabels.end())
+				{
+					address = static_cast<int32_t>(labelIter->second);
+				}
+				else if (instr.reg[1] == "0")
+				{
+					address = 0;
+				}
+				else
+				{
+
+					int baseRegister = stringToRegisterKind(instr.reg[1]);
+					address = registers[baseRegister];
+				}
+				if (isValidMemoryAddress(address, 4))
+				{
+					int32_t signed_value = *reinterpret_cast<int32_t*>(&memory[address]);
+					registers[stringToRegisterKind(instr.reg[0])] = address;
+				}
+				else {
+					errorstate = true;
+				}
 			}
-			else
-			{
-				errorstate = true;
-				return;
-			}
-			registers[stringToRegisterKind(instr.reg[0])] = address;
 		}
 		else if (instr.opcode == "sw")
 		{
