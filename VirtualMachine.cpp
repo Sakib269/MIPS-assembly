@@ -828,7 +828,6 @@ namespace simmips {
 				}
 				if (isValidMemoryAddress(address, 4))
 				{
-					int32_t signed_value = *reinterpret_cast<int32_t*>(&memory[address]);
 					registers[stringToRegisterKind(instr.reg[0])] = address;
 				}
 				else {
