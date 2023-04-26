@@ -137,7 +137,7 @@ int main(int argc, char* argv[]) {
 		else if (command == "step") {
 			// Implement the step functionality using your VirtualMachine class
 			vm.step();
-			if (vm.isError()) 
+			if (vm.isError())
 			{
 				std::string errorStatus = vm.getError();
 				std::cout << errorStatus << std::endl;
@@ -162,3 +162,4 @@ int main(int argc, char* argv[]) {
 
 		return EXIT_SUCCESS;
 	}
+}
