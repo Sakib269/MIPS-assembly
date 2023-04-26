@@ -405,6 +405,7 @@ TEST_CASE("vm 34")
 	std::stringstream ss;
 	ss << R"(
         .data
+		z = 20
         r1:     .space 4
         r2:     .space 12
         r3:     .space 4
@@ -413,7 +414,7 @@ TEST_CASE("vm 34")
         .text
         main:
             la $t0, $t1
-            li $t1, -4
+            add $t1, $t2,z
 
             sw $t1, 0
             sw $t1, $t0
