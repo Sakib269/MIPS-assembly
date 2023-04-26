@@ -140,14 +140,7 @@ int main(int argc, char* argv[]) {
 		}
 		else if (command == "status") {
 			// Implement the status functionality using your VirtualMachine class
-			if (vm.isError())
-			{
-				vm.getError();
-			}
-			else 
-			{
-				return;
-			}
+			vm.getError();
 		}
 		else {
 			std::cerr << "Error: Invalid command." << std::endl;
