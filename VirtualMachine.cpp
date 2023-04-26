@@ -6,12 +6,14 @@ namespace simmips {
 
 	VirtualMachine::VirtualMachine() : registers{}, memory(1024, 0), memoryLabels{}, instructionLabels{}, program{}, workout{}
 	{
+		std::fill(std::begin(registers), std::end(registers), 0);
 		errorstate = false;
 	}
 
 	VirtualMachine::VirtualMachine(const VirtualMachine& other) :
 		registers{ other.registers }, memory{ other.memory }, memoryLabels{ other.memoryLabels }, instructionLabels{ other.instructionLabels }, program{ other.program }, workout{ other.workout }
 	{
+		std::fill(std::begin(registers), std::end(registers), 0);
 		errorstate = false;
 	}
 

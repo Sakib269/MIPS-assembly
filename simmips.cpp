@@ -114,7 +114,7 @@ int main(int argc, char* argv[]) {
 		std::getline(std::cin, command);
 
 		if (command == "quit") {
-			break;
+			return EXIT_SUCCESS;
 		}
 		else if (command.substr(0, 6) == "print ") {
 			std::string target = command.substr(6);
