@@ -791,7 +791,8 @@ namespace simmips {
 			}
 			else if (instr.reg[1][1] == '$')
 			{
-				address = registers[stringToRegisterKind(instr.reg[1])];
+				errorstate = true;
+				return;
 			}
 			else
 			{
