@@ -120,6 +120,10 @@ int main(int argc, char* argv[]) {
 		else if (command.substr(0, 6) == "print ") {
 			std::string arg = command.substr(6);
 			if (arg[0] == '$') {
+				if (stringToRegisterKind(arg.substr(1)) == false) 
+				{
+					std::cerr << "Invalid register." << std::endl;
+				}
 				simmips:: RegisterKind regKind = stringToRegisterKind(arg.substr(1));
 				int32_t regValue = vm.getRegister(regKind);
 				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
@@ -135,6 +139,11 @@ int main(int argc, char* argv[]) {
 		}
 		else if (command == "step") {
 			// Implement the step functionality using your VirtualMachine class
+			if (vm.isError())
+			{
+				std::string errorStatus = vm.getError();
+				std::cerr << errorStatus << std::endl;
+			}
 			vm.step();
 			if (vm.isError())
 			{
