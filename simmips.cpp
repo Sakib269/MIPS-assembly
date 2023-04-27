@@ -76,31 +76,31 @@ std::map<std::string, simmips::RegisterKind> registerMap =
 {"$hi",simmips::RegisterKind::RegisterHi},
 {"$lo",simmips::RegisterKind::RegisterLo}
 };
-simmips::RegisterKind stringToRegisterKind(const std::string& str) {
+bool stringToRegisterKind(const std::string& str, simmips::RegisterKind& result) {
 	auto it = registerMap.find(str);
 	if (it != registerMap.end()) {
-		return it->second;
+		result = it->second;
+		return true;
 	}
-	throw std::runtime_error("Invalid register string");
+	return false;
 }
 int main(int argc, char* argv[]) {
 	if (argc != 2) {
-		std::cerr << "Error: Invalid number of arguments. Please provide a single file name." << std::endl;
+		std::cerr << "Usage: " << argv[0] << " <file_path>" << std::endl;
 		return EXIT_FAILURE;
 	}
 
-	std::string filename = argv[1];
-	simmips::VirtualMachine vm;
-	simmips::ParseError error;
-	std::ifstream input_file(filename);
-	if (!input_file)
-	{
-		std::cerr << "Error: Unable to open input file: " << filename << std::endl;
+	std::string filePath = argv[1];
+	std::ifstream inputFile(filePath);
+	if (!inputFile.is_open()) {
+		std::cerr << "Error: Unable to open file " << filePath << std::endl;
 		return EXIT_FAILURE;
 	}
+	simmips::VirtualMachine vm;
+	simmips::ParseError error;
 	// Process the file and run your simulation or REPL
 	// ...
-	simmips::TokenList tokens = simmips::tokenize(input_file);
+	simmips::TokenList tokens = simmips::tokenize(inputFile);
 	error = simmips::parseVM(tokens).first;
 	if (error.operator bool() == true)
 	{
@@ -119,16 +119,40 @@ int main(int argc, char* argv[]) {
 		else if (command.substr(0, 6) == "print ") {
 			std::string target = command.substr(6);
 			std::string arg = command.substr(6);
+			simmips::RegisterKind regKind;
 			// Implement the print functionality using your VirtualMachine class
 			if (arg[0] == '$') {
-				simmips::RegisterKind regKind = stringToRegisterKind(arg.substr(1));
-				int32_t regValue = vm.getRegister(regKind);
-				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
+				if (stringToRegisterKind(arg, regKind) == true)
+				{
+					stringToRegisterKind(arg, regKind);
+					int32_t regValue = vm.getRegister(regKind);
+					std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
+				}
+				else
+				{
+					std::cerr << "Invalid register" << std::endl;
+				}
+
 			}
 			else if (arg[0] == '&') {
-				int32_t addr = std::stoi(arg.substr(1), nullptr, 0);
-				uint8_t byteValue = vm.getMemoryByte(addr);
-				std::cout << "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << std::endl;
+				try {
+					int32_t addr = std::stoi(arg.substr(1), nullptr, 16);
+					if (addr < 0 || addr >= 1024) {
+						std::cerr << "Invalid byte address" << std::endl;
+					}
+					else {
+						uint8_t byteValue = vm.getMemoryByte(addr);
+						std::cout << "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << std::endl;
+					}
+				}
+				catch (const std::invalid_argument& e) {
+					std::cerr << "Invalid byte address" << std::endl;
+				}
+				catch (const std::out_of_range& e) {
+					std::cerr << "Byte address out of range" << std::endl;
+				}
+
+
 			}
 			else {
 				std::cerr << "Invalid print command." << std::endl;
