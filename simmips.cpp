@@ -126,12 +126,12 @@ int main(int argc, char* argv[]) {
 				}
 				simmips:: RegisterKind regKind = stringToRegisterKind(arg.substr(1));
 				int32_t regValue = vm.getRegister(regKind);
-				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
+				std::cerr << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
 			}
 			else if (arg[0] == '&') {
 				int32_t addr = std::stoi(arg.substr(1), nullptr, 16);
 				uint8_t byteValue = vm.getMemoryByte(addr);
-				std::cout << "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << std::endl;
+				std::cerr<< "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << std::endl;
 			}
 			else {
 				std::cerr << "Invalid print command." << std::endl;
@@ -151,7 +151,7 @@ int main(int argc, char* argv[]) {
 				std::cerr << errorStatus << std::endl;
 			}
 			int32_t regValue = vm.getRegister(simmips::RegisterPC);
-			std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;	
+			std::cerr << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
 		}
 		else if (command == "status") {
 			// Implement the status functionality using your VirtualMachine class
