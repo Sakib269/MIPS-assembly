@@ -143,7 +143,7 @@ int main(int argc, char* argv[]) {
 				std::cout << errorStatus << std::endl;
 			}
 			int32_t regValue = vm.getRegister(simmips::RegisterPC);
-			std::cout << "Program counter: 0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << '\n';
+			std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << '\n';
 		}
 		else if (command == "status") {
 			// Implement the status functionality using your VirtualMachine class
