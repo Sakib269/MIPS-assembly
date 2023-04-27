@@ -125,9 +125,9 @@ int main(int argc, char* argv[]) {
 				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
 			}
 			else if (arg[0] == '&') {
-				int32_t addr = std::stoi(arg.substr(1), nullptr, 0);
+				int32_t addr = std::stoi(arg.substr(1), nullptr, 16);
 				uint8_t byteValue = vm.getMemoryByte(addr);
-				std::cout << "0x" << std::hex << static_cast<int>(byteValue) << std::endl;
+				std::cout << "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << std::endl;
 			}
 			else {
 				std::cerr << "Invalid print command." << std::endl;
@@ -150,6 +150,10 @@ int main(int argc, char* argv[]) {
 			if (!errorStatus.empty())
 			{
 				std::cerr << errorStatus << std::endl;
+			}
+			else 
+			{
+				std::cerr << "" << std::endl;
 			}
 
 		}
