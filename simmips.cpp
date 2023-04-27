@@ -123,15 +123,15 @@ int main(int argc, char* argv[]) {
 			if (arg[0] == '$') {
 				simmips::RegisterKind regKind = stringToRegisterKind(arg.substr(1));
 				int32_t regValue = vm.getRegister(regKind);
-				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
+				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << '\n';
 			}
 			else if (arg[0] == '&') {
 				int32_t addr = std::stoi(arg.substr(1), nullptr, 0);
 				uint8_t byteValue = vm.getMemoryByte(addr);
-				std::cout << "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << std::endl;
+				std::cout << "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << '\n';
 			}
 			else {
-				std::cout << "Invalid print command." << std::endl;
+				std::cout << "Invalid print command." << '\n';
 			}
 		}
 		else if (command == "step") {
@@ -143,20 +143,20 @@ int main(int argc, char* argv[]) {
 				std::cout << errorStatus << std::endl;
 			}
 			int32_t regValue = vm.getRegister(simmips::RegisterPC);
-			std::cout << "Program counter: 0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
+			std::cout << "Program counter: 0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << '\n';
 		}
 		else if (command == "status") {
 			// Implement the status functionality using your VirtualMachine class
 			std::string errorStatus = vm.getError();
 			if (!errorStatus.empty())
 			{
-				std::cout << errorStatus << std::endl;
+				std::cout << errorStatus << '\n';
 			}
 
 		}
 		else
 		{
-			std::cout << "Error: Invalid command." << std::endl;
+			std::cout << "Error: Invalid command." << '\n';
 		}
 
 	}
