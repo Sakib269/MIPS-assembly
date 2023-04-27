@@ -104,13 +104,12 @@ int main(int argc, char* argv[]) {
 	error = simmips::parseVM(tokens).first;
 	if (error.operator bool() == true)
 	{
-		std::cout << error.message() << '\n';
+		std::cerr << error.message() << std::endl;
 		return EXIT_FAILURE;
 	}
 	vm = simmips::parseVM(tokens).second;
 	std::string command;
-	while (true)
-	{
+	while (true) {
 		std::cout << "simmips> ";
 		std::getline(std::cin, command);
 
@@ -118,20 +117,21 @@ int main(int argc, char* argv[]) {
 			break;
 		}
 		else if (command.substr(0, 6) == "print ") {
-			std::string arg = command.substr(6,command.size());
+			std::string target = command.substr(6);
+			std::string arg = command.substr(6);
 			// Implement the print functionality using your VirtualMachine class
 			if (arg[0] == '$') {
 				simmips::RegisterKind regKind = stringToRegisterKind(arg.substr(1));
 				int32_t regValue = vm.getRegister(regKind);
-				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << '\n';
+				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
 			}
 			else if (arg[0] == '&') {
 				int32_t addr = std::stoi(arg.substr(1), nullptr, 0);
 				uint8_t byteValue = vm.getMemoryByte(addr);
-				std::cout << "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << '\n';
+				std::cout << "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << std::endl;
 			}
 			else {
-				std::cout << "Invalid print command." << '\n';
+				std::cerr << "Invalid print command." << std::endl;
 			}
 		}
 		else if (command == "step") {
@@ -143,20 +143,19 @@ int main(int argc, char* argv[]) {
 				std::cout << errorStatus << std::endl;
 			}
 			int32_t regValue = vm.getRegister(simmips::RegisterPC);
-			std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << '\n';
+			std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
 		}
 		else if (command == "status") {
 			// Implement the status functionality using your VirtualMachine class
 			std::string errorStatus = vm.getError();
 			if (!errorStatus.empty())
 			{
-				std::cout << errorStatus << '\n';
+				std::cout << errorStatus << std::endl;
 			}
-
 		}
 		else
 		{
-			std::cout << "Error: Invalid command." << '\n';
+			std::cerr << "Error: Invalid command." << '\n';
 		}
 
 	}
