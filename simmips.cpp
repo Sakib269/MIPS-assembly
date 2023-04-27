@@ -113,7 +113,8 @@ int main(int argc, char* argv[]) {
 		std::cout << "simmips> ";
 		std::getline(std::cin, command);
 
-		if (command == "quit") {
+		if (command == "quit") 
+		{
 			return EXIT_SUCCESS;
 		}
 		else if (command.substr(0, 6) == "print ") {
@@ -121,12 +122,12 @@ int main(int argc, char* argv[]) {
 			if (arg[0] == '$') {
 				simmips:: RegisterKind regKind = stringToRegisterKind(arg.substr(1));
 				int32_t regValue = vm.getRegister(regKind);
-				std::cout << "0x" << std::hex << regValue << std::endl;
+				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
 			}
 			else if (arg[0] == '&') {
 				int32_t addr = std::stoi(arg.substr(1), nullptr, 0);
 				uint8_t byteValue = vm.getMemoryByte(addr);
-				std::cout << "0x" << std::hex << static_cast<int>(byteValue) << std::endl;
+				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << byteValue << std::endl;
 			}
 			else {
 				std::cerr << "Invalid print command." << std::endl;
@@ -138,7 +139,7 @@ int main(int argc, char* argv[]) {
 			if (vm.isError())
 			{
 				std::string errorStatus = vm.getError();
-				std::cout << errorStatus << std::endl;
+				std::cerr << errorStatus << std::endl;
 			}
 			int32_t regValue = vm.getRegister(simmips::RegisterPC);
 			std::cout << "Program counter: 0x" << std::hex << regValue << std::endl;
@@ -148,12 +149,13 @@ int main(int argc, char* argv[]) {
 			std::string errorStatus = vm.getError();
 			if (!errorStatus.empty())
 			{
-				std::cout << errorStatus << std::endl;
+				std::cerr << errorStatus << std::endl;
 			}
 
 		}
-		else {
-			std::cerr << "Error: Invalid command." << std::endl;
+		else 
+		{
+			std::cout << "Error: Invalid command." << std::endl;
 		}
 
 	}
