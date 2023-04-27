@@ -127,7 +127,7 @@ int main(int argc, char* argv[]) {
 			else if (arg[0] == '&') {
 				int32_t addr = std::stoi(arg.substr(1), nullptr, 0);
 				uint8_t byteValue = vm.getMemoryByte(addr);
-				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << byteValue << std::endl;
+				std::cout << "0x" << std::hex << static_cast<int>(byteValue) << std::endl;
 			}
 			else {
 				std::cerr << "Invalid print command." << std::endl;
@@ -142,7 +142,7 @@ int main(int argc, char* argv[]) {
 				std::cerr << errorStatus << std::endl;
 			}
 			int32_t regValue = vm.getRegister(simmips::RegisterPC);
-			std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
+			std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;	
 		}
 		else if (command == "status") {
 			// Implement the status functionality using your VirtualMachine class
@@ -155,7 +155,7 @@ int main(int argc, char* argv[]) {
 		}
 		else 
 		{
-			std::cout << "Error: Invalid command." << std::endl;
+			std::cerr << "Error: Invalid command." << std::endl;
 		}
 
 	}
