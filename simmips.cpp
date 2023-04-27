@@ -104,7 +104,7 @@ int main(int argc, char* argv[]) {
 	error = simmips::parseVM(tokens).first;
 	if (error.operator bool() == true)
 	{
-		std::cerr << error.message() << std::endl;
+		std::cout << error.message() << '\n';
 		return EXIT_FAILURE;
 	}
 	vm = simmips::parseVM(tokens).second;
