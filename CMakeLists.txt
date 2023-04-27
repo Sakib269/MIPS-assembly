@@ -27,7 +27,7 @@ set(LIB_TEST_SOURCE
 )
 
 # add source for tui modules here
-set(TUI_SOURCE
+set(CLI_SOURCE
   )
 
 # add source for tui functional tests here
