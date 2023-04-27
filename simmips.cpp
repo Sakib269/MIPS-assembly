@@ -109,66 +109,54 @@ int main(int argc, char* argv[]) {
 	}
 	vm = simmips::parseVM(tokens).second;
 	std::string command;
-	while (true) {
+	while (true)
+	{
 		std::cout << "simmips> ";
 		std::getline(std::cin, command);
 
-		if (command == "quit") 
-		{
-			return EXIT_SUCCESS;
+		if (command == "quit") {
+			break;
 		}
 		else if (command.substr(0, 6) == "print ") {
-			std::string arg = command.substr(6);
+			std::string arg = command.substr(6,command.size());
+			// Implement the print functionality using your VirtualMachine class
 			if (arg[0] == '$') {
-				if (stringToRegisterKind(arg.substr(1)) == false) 
-				{
-					std::cerr << "Invalid register." << std::endl;
-				}
-				simmips:: RegisterKind regKind = stringToRegisterKind(arg.substr(1));
+				simmips::RegisterKind regKind = stringToRegisterKind(arg.substr(1));
 				int32_t regValue = vm.getRegister(regKind);
-				std::cerr << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
+				std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
 			}
 			else if (arg[0] == '&') {
-				int32_t addr = std::stoi(arg.substr(1), nullptr, 16);
+				int32_t addr = std::stoi(arg.substr(1), nullptr, 0);
 				uint8_t byteValue = vm.getMemoryByte(addr);
-				std::cerr<< "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << std::endl;
+				std::cout << "0x" << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(byteValue) << std::endl;
 			}
 			else {
-				std::cerr << "Invalid print command." << std::endl;
+				std::cout << "Invalid print command." << std::endl;
 			}
 		}
 		else if (command == "step") {
 			// Implement the step functionality using your VirtualMachine class
-			if (vm.isError())
-			{
-				std::string errorStatus = vm.getError();
-				std::cerr << errorStatus << std::endl;
-			}
 			vm.step();
 			if (vm.isError())
 			{
 				std::string errorStatus = vm.getError();
-				std::cerr << errorStatus << std::endl;
+				std::cout << errorStatus << std::endl;
 			}
 			int32_t regValue = vm.getRegister(simmips::RegisterPC);
-			std::cerr << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
+			std::cout << "Program counter: 0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
 		}
 		else if (command == "status") {
 			// Implement the status functionality using your VirtualMachine class
 			std::string errorStatus = vm.getError();
 			if (!errorStatus.empty())
 			{
-				std::cerr << errorStatus << std::endl;
-			}
-			else 
-			{
-				std::cerr << "" << std::endl;
+				std::cout << errorStatus << std::endl;
 			}
 
 		}
-		else 
+		else
 		{
-			std::cerr << "Error: Invalid command." << std::endl;
+			std::cout << "Error: Invalid command." << std::endl;
 		}
 
 	}
