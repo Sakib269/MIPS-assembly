@@ -1835,7 +1835,7 @@ namespace simmips
 						break;
 					}
 					it++;
-					if (!is_register(it) && !isDigit(it->value()) && !is_string_in_vector(it->value(),var))
+					if (!is_register(it) && !is_immediate(it->value()) && !is_string_in_vector(it->value(), var))
 					{
 						state = ERR;
 						j = std::to_string(it->line());

@@ -172,7 +172,7 @@ CMAKE_VERBOSE_MAKEFILE:BOOL=OFF
 
 //Path to the coverage program that CTest uses for performing coverage
 // inspection
-COVERAGE_COMMAND:FILEPATH=COVERAGE_COMMAND-NOTFOUND
+COVERAGE_COMMAND:FILEPATH=C:/Strawberry/c/bin/gcov.exe
 
 //Extra command line flags to pass to the coverage tool
 COVERAGE_EXTRA_FLAGS:STRING=-l
@@ -198,11 +198,8 @@ MEMORYCHECK_COMMAND:FILEPATH=MEMORYCHECK_COMMAND-NOTFOUND
 //File that contains suppressions for the memory checker
 MEMORYCHECK_SUPPRESSIONS_FILE:FILEPATH=
 
-//The directory containing a CMake configuration file for Qt5Core.
-Qt5Core_DIR:PATH=C:/Qt/qt5-build/qt5-install/lib/cmake/Qt5Core
-
 //The directory containing a CMake configuration file for Qt5.
-Qt5_DIR:PATH=C:/Qt/qt5-build/qt5-install/lib/cmake/Qt5
+Qt5_DIR:PATH=Qt5_DIR-NOTFOUND
 
 //Value Computed by CMake
 SIMMIPS_BINARY_DIR:STATIC=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build
@@ -235,6 +232,8 @@ CMAKE_CACHE_PATCH_VERSION:INTERNAL=1
 CMAKE_COMMAND:INTERNAL=C:/Program Files/CMake/bin/cmake.exe
 //Path to cpack program executable.
 CMAKE_CPACK_COMMAND:INTERNAL=C:/Program Files/CMake/bin/cpack.exe
+//ADVANCED property for variable: CMAKE_CTEST_COMMAND
+CMAKE_CTEST_COMMAND-ADVANCED:INTERNAL=1
 //Path to ctest program executable.
 CMAKE_CTEST_COMMAND:INTERNAL=C:/Program Files/CMake/bin/ctest.exe
 //ADVANCED property for variable: CMAKE_CXX_FLAGS
