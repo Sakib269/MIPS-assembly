@@ -432,9 +432,13 @@ namespace simmips {
 			{
 				divisor = it->second;
 			}
-			else
+			else if (instr.reg[1][0] == '$') 
 			{
 				divisor = registers[stringToRegisterKind(instr.reg[1])];
+			}
+			else
+			{
+				divisor = stoi(instr.reg[1]);
 			}
 
 			if (divisor != 0)
@@ -459,9 +463,13 @@ namespace simmips {
 			{
 				divisor = it->second;
 			}
-			else
+			else if (instr.reg[1][0] == '$')
 			{
 				divisor = registers[stringToRegisterKind(instr.reg[1])];
+			}
+			else
+			{
+				divisor = stoi(instr.reg[1]);
 			}
 			if (divisor != 0)
 			{
