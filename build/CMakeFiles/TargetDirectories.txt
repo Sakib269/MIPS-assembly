@@ -1,6 +1,8 @@
 C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/unit_tests.dir
 C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/tui_test.dir
 C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/simmips.dir
+C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/gui_test.dir
+C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/simmips-ide.dir
 C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/Experimental.dir
 C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/Nightly.dir
 C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/Continuous.dir

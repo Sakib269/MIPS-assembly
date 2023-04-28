@@ -415,7 +415,9 @@ TEST_CASE("vm 34")
         main:
             la $t0, $t1
             add $t1, $t2,z
-
+			addu $t1, $t2,z
+			sub $t1,$t2,z
+			subu $t1,$t2,z
             sw $t1, 0
             sw $t1, $t0
             sw $t1, 4($t0)
@@ -429,6 +431,6 @@ TEST_CASE("vm 34")
 	{
 		vm.step();
 	}
-	REQUIRE(vm.getInstructionSize() == 7);
+	REQUIRE(vm.getInstructionSize() == 10);
 
 }

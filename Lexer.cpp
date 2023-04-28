@@ -154,13 +154,13 @@ namespace simmips
 					}
 					else if (paren < 0)
 					{
-					list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number));
+						list.push_back(simmips::Token(simmips::TokenType::ERROR, line_number));
 						return list;
 						break;
 					}
 					else if (instring == true && line[i] == '\n')
 					{
-						
+
 					}
 					else if (line[i] == '#' && instring == false)
 					{

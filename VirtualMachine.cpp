@@ -400,6 +400,7 @@ namespace simmips {
 		else if (instr.opcode == "mult")
 		{
 			int srcRegister1 = stringToRegisterKind(instr.reg[0]);
+
 			int srcRegister2 = stringToRegisterKind(instr.reg[1]);
 
 			int64_t op1 = static_cast<int64_t>(registers[srcRegister1]);
@@ -424,8 +425,17 @@ namespace simmips {
 		}
 		else if (instr.opcode == "div")
 		{
+			int divisor = 0;
 			int dividend = registers[stringToRegisterKind(instr.reg[0])];
-			int divisor = registers[stringToRegisterKind(instr.reg[1])];
+			auto it = workout.find(instr.reg[1]);
+			if (it != workout.end())
+			{
+				divisor = it->second;
+			}
+			else
+			{
+				divisor = registers[stringToRegisterKind(instr.reg[1])];
+			}
 
 			if (divisor != 0)
 			{
@@ -439,15 +449,20 @@ namespace simmips {
 				return;
 			}
 
-
-
-
 		}
 		else if (instr.opcode == "divu")
 		{
 			uint32_t dividend = registers[stringToRegisterKind(instr.reg[0])];
-			uint32_t divisor = registers[stringToRegisterKind(instr.reg[1])];
-
+			uint32_t divisor = 0;
+			auto it = workout.find(instr.reg[1]);
+			if (it != workout.end())
+			{
+				divisor = it->second;
+			}
+			else
+			{
+				divisor = registers[stringToRegisterKind(instr.reg[1])];
+			}
 			if (divisor != 0)
 			{
 				uint32_t quotient = dividend / divisor;
@@ -795,7 +810,7 @@ namespace simmips {
 					int offset = stod(instr.reg[1]);
 					address = offset + static_cast<int32_t>(labelIter->second);
 				}
-				else 
+				else
 				{
 					// Base is not a label, use it as a register index
 					int baseRegister = stringToRegisterKind(instr.reg[2]);

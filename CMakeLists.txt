@@ -15,6 +15,7 @@ Parser.cpp
 VirtualMachineInterface.hpp
 VirtualMachine.hpp
 VirtualMachine.cpp
+VirtualMachineGUI.hpp
 )
 
 # add source for library unit tests here

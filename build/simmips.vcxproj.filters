@@ -1,6 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\simmips_autogen\mocs_compilation_Debug.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\simmips.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -14,6 +17,15 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\simmips_autogen\mocs_compilation_Release.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\simmips_autogen\mocs_compilation_MinSizeRel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\simmips_autogen\mocs_compilation_RelWithDebInfo.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -31,6 +43,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachine.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachineGUI.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

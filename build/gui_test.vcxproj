@@ -1,0 +1,427 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|Win32">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|Win32">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{DDF1FA06-42D5-396D-AA5E-B69796272320}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
+    <Platform>Win32</Platform>
+    <ProjectName>gui_test</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">gui_test.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">gui_test</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">gui_test.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">gui_test</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">gui_test.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">gui_test</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">gui_test.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">gui_test</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_Debug;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtWidgets" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtGui" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtANGLE" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtCore" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/./mkspecs/winrt-x64-msvc2019" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtTest"</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;QT_WIDGETS_LIB;QT_GUI_LIB;QT_CORE_LIB;QT_TESTLIB_LIB;QT_TESTCASE_BUILDDIR="C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build";CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;QT_WIDGETS_LIB;QT_GUI_LIB;QT_CORE_LIB;QT_TESTLIB_LIB;QT_TESTCASE_BUILDDIR=\"C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build\";CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_Debug;C:\Qt\5.15.2\winrt_x64_msvc2019\include;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtWidgets;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtGui;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtANGLE;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtCore;C:\Qt\5.15.2\winrt_x64_msvc2019\.\mkspecs\winrt-x64-msvc2019;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtTest;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_Debug;C:\Qt\5.15.2\winrt_x64_msvc2019\include;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtWidgets;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtGui;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtANGLE;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtCore;C:\Qt\5.15.2\winrt_x64_msvc2019\.\mkspecs\winrt-x64-msvc2019;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtTest;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PreBuildEvent>
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message>Automatic MOC for target gui_test</Message>
+      <Command>setlocal
+cd "C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build"
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/gui_test_autogen.dir/AutogenInfo.json" Debug
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PreBuildEvent>
+    <Link>
+      <AdditionalDependencies>C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Widgetsd.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Testd.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Guid.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Cored.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:X86</AdditionalOptions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/Debug/gui_test.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/Debug/gui_test.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_Release;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtWidgets" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtGui" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtANGLE" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtCore" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/./mkspecs/winrt-x64-msvc2019" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtTest"</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_GUI_LIB;QT_CORE_LIB;QT_NO_DEBUG;QT_TESTLIB_LIB;QT_TESTCASE_BUILDDIR="C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build";CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_GUI_LIB;QT_CORE_LIB;QT_NO_DEBUG;QT_TESTLIB_LIB;QT_TESTCASE_BUILDDIR=\"C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build\";CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_Release;C:\Qt\5.15.2\winrt_x64_msvc2019\include;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtWidgets;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtGui;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtANGLE;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtCore;C:\Qt\5.15.2\winrt_x64_msvc2019\.\mkspecs\winrt-x64-msvc2019;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtTest;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_Release;C:\Qt\5.15.2\winrt_x64_msvc2019\include;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtWidgets;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtGui;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtANGLE;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtCore;C:\Qt\5.15.2\winrt_x64_msvc2019\.\mkspecs\winrt-x64-msvc2019;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtTest;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PreBuildEvent>
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message>Automatic MOC for target gui_test</Message>
+      <Command>setlocal
+cd "C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build"
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/gui_test_autogen.dir/AutogenInfo.json" Release
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PreBuildEvent>
+    <Link>
+      <AdditionalDependencies>C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Widgets.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Test.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Gui.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Core.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:X86</AdditionalOptions>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/Release/gui_test.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/Release/gui_test.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_MinSizeRel;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtWidgets" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtGui" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtANGLE" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtCore" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/./mkspecs/winrt-x64-msvc2019" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtTest"</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_GUI_LIB;QT_CORE_LIB;QT_NO_DEBUG;QT_TESTLIB_LIB;QT_TESTCASE_BUILDDIR="C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build";CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_GUI_LIB;QT_CORE_LIB;QT_NO_DEBUG;QT_TESTLIB_LIB;QT_TESTCASE_BUILDDIR=\"C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build\";CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_MinSizeRel;C:\Qt\5.15.2\winrt_x64_msvc2019\include;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtWidgets;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtGui;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtANGLE;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtCore;C:\Qt\5.15.2\winrt_x64_msvc2019\.\mkspecs\winrt-x64-msvc2019;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtTest;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_MinSizeRel;C:\Qt\5.15.2\winrt_x64_msvc2019\include;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtWidgets;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtGui;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtANGLE;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtCore;C:\Qt\5.15.2\winrt_x64_msvc2019\.\mkspecs\winrt-x64-msvc2019;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtTest;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PreBuildEvent>
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message>Automatic MOC for target gui_test</Message>
+      <Command>setlocal
+cd "C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build"
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/gui_test_autogen.dir/AutogenInfo.json" MinSizeRel
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PreBuildEvent>
+    <Link>
+      <AdditionalDependencies>C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Widgets.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Test.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Gui.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Core.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:X86</AdditionalOptions>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/MinSizeRel/gui_test.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/MinSizeRel/gui_test.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_RelWithDebInfo;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtWidgets" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtGui" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtANGLE" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtCore" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/./mkspecs/winrt-x64-msvc2019" /external:I "C:/Qt/5.15.2/winrt_x64_msvc2019/include/QtTest"</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_GUI_LIB;QT_CORE_LIB;QT_NO_DEBUG;QT_TESTLIB_LIB;QT_TESTCASE_BUILDDIR="C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build";CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;QT_WIDGETS_LIB;QT_GUI_LIB;QT_CORE_LIB;QT_NO_DEBUG;QT_TESTLIB_LIB;QT_TESTCASE_BUILDDIR=\"C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build\";CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_RelWithDebInfo;C:\Qt\5.15.2\winrt_x64_msvc2019\include;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtWidgets;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtGui;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtANGLE;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtCore;C:\Qt\5.15.2\winrt_x64_msvc2019\.\mkspecs\winrt-x64-msvc2019;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtTest;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\include_RelWithDebInfo;C:\Qt\5.15.2\winrt_x64_msvc2019\include;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtWidgets;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtGui;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtANGLE;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtCore;C:\Qt\5.15.2\winrt_x64_msvc2019\.\mkspecs\winrt-x64-msvc2019;C:\Qt\5.15.2\winrt_x64_msvc2019\include\QtTest;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PreBuildEvent>
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message>Automatic MOC for target gui_test</Message>
+      <Command>setlocal
+cd "C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build"
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/gui_test_autogen.dir/AutogenInfo.json" RelWithDebInfo
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PreBuildEvent>
+    <Link>
+      <AdditionalDependencies>C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Widgets.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Test.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Gui.lib;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\Qt5Core.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:X86</AdditionalOptions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/RelWithDebInfo/gui_test.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/RelWithDebInfo/gui_test.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Building Custom Rule C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269" "-BC:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build" --check-stamp-file "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeParseArguments.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTest.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTestTargets.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTestUseLaunchers.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\DartConfiguration.tcl.in;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\WindowsPaths.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5Config.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5ConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5ModuleLocation.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigExtrasMkspecDir.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreMacros.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QGifPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QICNSPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QICOPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QJpegPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QMinimalIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QOffscreenIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QSvgIconPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QSvgPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTgaPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTiffPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTuioTouchPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWbmpPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWebpPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWinRTIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsMacros.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeCXXCompiler.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeRCCompiler.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeSystem.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\cmake\Catch.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\test_config.hpp.in;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\test_config.py.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Building Custom Rule C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269" "-BC:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build" --check-stamp-file "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeParseArguments.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTest.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTestTargets.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTestUseLaunchers.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\DartConfiguration.tcl.in;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\WindowsPaths.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5Config.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5ConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5ModuleLocation.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigExtrasMkspecDir.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreMacros.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QGifPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QICNSPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QICOPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QJpegPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QMinimalIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QOffscreenIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QSvgIconPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QSvgPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTgaPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTiffPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTuioTouchPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWbmpPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWebpPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWinRTIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsMacros.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeCXXCompiler.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeRCCompiler.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeSystem.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\cmake\Catch.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\test_config.hpp.in;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\test_config.py.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">Building Custom Rule C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269" "-BC:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build" --check-stamp-file "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeParseArguments.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTest.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTestTargets.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTestUseLaunchers.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\DartConfiguration.tcl.in;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\WindowsPaths.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5Config.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5ConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5ModuleLocation.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigExtrasMkspecDir.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreMacros.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QGifPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QICNSPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QICOPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QJpegPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QMinimalIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QOffscreenIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QSvgIconPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QSvgPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTgaPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTiffPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTuioTouchPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWbmpPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWebpPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWinRTIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsMacros.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeCXXCompiler.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeRCCompiler.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeSystem.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\cmake\Catch.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\test_config.hpp.in;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\test_config.py.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">Building Custom Rule C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269" "-BC:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build" --check-stamp-file "C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeParseArguments.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTest.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTestTargets.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\CTestUseLaunchers.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\DartConfiguration.tcl.in;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-3.24\Modules\Platform\WindowsPaths.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5Config.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5ConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5\Qt5ModuleLocation.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigExtrasMkspecDir.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Core\Qt5CoreMacros.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5GuiConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QGifPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QICNSPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QICOPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QJpegPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QMinimalIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QOffscreenIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QSvgIconPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QSvgPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTgaPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTiffPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QTuioTouchPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWbmpPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWebpPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Gui\Qt5Gui_QWinRTIntegrationPlugin.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Test\Qt5TestConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfig.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfigExtras.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsConfigVersion.cmake;C:\Qt\5.15.2\winrt_x64_msvc2019\lib\cmake\Qt5Widgets\Qt5WidgetsMacros.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeCXXCompiler.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeRCCompiler.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\3.24.1\CMakeSystem.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\cmake\Catch.cmake;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\test_config.hpp.in;C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\test_config.py.in;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\mocs_compilation_Debug.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\GUITests.cpp" />
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Token.hpp" />
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Token.cpp" />
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Lexer.cpp" />
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Lexer.hpp" />
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Parser.hpp" />
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\Parser.cpp" />
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachineInterface.hpp" />
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachine.hpp" />
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachine.cpp" />
+    <ClInclude Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\VirtualMachineGUI.hpp" />
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\mocs_compilation_Release.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\mocs_compilation_MinSizeRel.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\gui_test_autogen\mocs_compilation_RelWithDebInfo.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="C:\Users\sakib\source\repos\Software Design\ece3574-sp23-simmips-Sakib269\build\ZERO_CHECK.vcxproj">
+      <Project>{0E053A9E-B029-33CD-979F-B9598F378262}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
