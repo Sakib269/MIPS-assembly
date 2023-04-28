@@ -130,7 +130,7 @@ int main(int argc, char* argv[]) {
 				}
 				else
 				{
-					std::cerr << "Error: Inavlid register" << std::endl;
+					std::cerr << "Invalid register" << std::endl;
 				}
 
 			}
