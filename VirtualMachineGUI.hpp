@@ -27,13 +27,13 @@ class VirtualMachineGUI : public QWidget {
 	Q_OBJECT
 
 public:
-	VirtualMachineGUI::VirtualMachineGUI(QWidget* parent = nullptr) : QWidget(parent)
+	VirtualMachineGUI(QWidget* parent = nullptr) : QWidget(parent)
 	{
-		VirtualMachineGUI::createWidgets();
-		VirtualMachineGUI::setupLayout();
-		VirtualMachineGUI::connectSignals();
+		createWidgets();
+		setupLayout();
+		connectSignals();
 	}
-	void VirtualMachineGUI::load(QString filename) {
+	void load(QString filename) {
 		QFile file(filename);
 		QString content;
 		if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -60,7 +60,7 @@ public:
 		vm = simmips::parseVM(list).second;
 		text->setPlainText(content);
 		text->setReadOnly(true);
-		VirtualMachineGUI::updateTextView();
+		updateTextView();
 		status->setText("Ok");
 		registersModel->setHorizontalHeaderLabels(QStringList() << "Number" << "Alias" << "Value(Hex)");
 		QList<QString> specialRegisterNames = { "$pc", "$hi", "$lo" };
@@ -122,7 +122,7 @@ private:
 	simmips::TokenList list;
 	QStandardItemModel* registersModel = new QStandardItemModel(this);
 	QStandardItemModel* memoryModel = new QStandardItemModel(this);
-	void VirtualMachineGUI::createWidgets()
+	void createWidgets()
 	{
 		text = new QPlainTextEdit(this);
 		text->setObjectName("text");
@@ -140,7 +140,7 @@ private:
 		step = new QPushButton("Step", this);
 		step->setObjectName("step");
 	}
-	void VirtualMachineGUI::setupLayout() {
+	void setupLayout() {
 		// Set up the layout for the custom widget here
 		QHBoxLayout* tablesLayout = new QHBoxLayout;
 		QHBoxLayout* statusLayout = new QHBoxLayout;
@@ -159,7 +159,7 @@ private:
 		setLayout(mainLayout);
 	}
 
-	void VirtualMachineGUI::connectSignals() {
+	void connectSignals() {
 		// Connect the step button's clicked signal to the onStepClicked slot
 		connect(step, &QPushButton::clicked, this, &VirtualMachineGUI::onStepClicked);
 	}
@@ -182,7 +182,7 @@ private:
 	// Add other necessary member functions here
 
 
-	void VirtualMachineGUI::updateTextView() {
+	void updateTextView() {
 		// Get the current PC value
 		int pc = vm.getRegister(simmips::RegisterPC);
 
@@ -210,7 +210,7 @@ private:
 		text->setTextCursor(cursor);
 	}
 
-	void VirtualMachineGUI::updateRegisterTable()
+	void updateRegisterTable()
 	{
 		//// Update the register table with the new values
 		//// This code is similar to what you have in the load() function for filling the register table
@@ -239,7 +239,7 @@ private:
 		}
 	}
 
-	void VirtualMachineGUI::updateMemoryTable() {
+	void updateMemoryTable() {
 		for (int i = 0; i < vm.getMemorySize(); ++i) {
 			uint32_t memoryValue = vm.getMemoryByte(i);
 			QString memoryValueHex = QString::asprintf("0x%02X", memoryValue);
@@ -248,7 +248,7 @@ private:
 	}
 private slots:
 
-	void VirtualMachineGUI::onStepClicked() {
+	void onStepClicked() {
 		try {
 			vm.step();
 		}
@@ -265,8 +265,8 @@ private slots:
 			// Update the text view, register table, and memory table
 			// Update the text view, register table, and memory table
 		}
-		VirtualMachineGUI::updateTextView();
-		VirtualMachineGUI::updateRegisterTable();
-		VirtualMachineGUI::updateMemoryTable();
+		updateTextView();
+		updateRegisterTable();
+		updateMemoryTable();
 	}
 };
