@@ -1,4 +1,5 @@
 C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build/gui_test_autogen/include_Debug/EWIEGA46WW/moc_VirtualMachineGUI.cpp: C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/VirtualMachineGUI.hpp \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QDebug \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QFile \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QTextStream \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qabstractitemmodel.h \
@@ -13,9 +14,11 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qconfig.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcontainerfwd.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcontainertools_impl.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcontiguouscache.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcoreapplication.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcoreevent.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qdatastream.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qdebug.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qeventloop.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qfile.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qfiledevice.h \

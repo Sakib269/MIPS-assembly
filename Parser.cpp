@@ -79,7 +79,7 @@ namespace simmips
 	bool is_label2(const TokenList::const_iterator& it) {
 		const Token& token = *it;
 
-		
+
 		if (token.type() != simmips::TokenType::STRING) {
 			return false;
 		}
@@ -417,7 +417,7 @@ namespace simmips
 						if (it->value() == "main:")
 						{
 							instructionIndex = 0;
-							vm.addLines(instructionIndex, (it->line() + 1 ));
+							vm.addLines(instructionIndex, (it->line()));
 						}
 						if (data == true)
 						{
@@ -1412,7 +1412,7 @@ namespace simmips
 						temp.clear();
 						args.clear();
 						instructionIndex++;
-						vm.addLines(instructionIndex, (it->line() + 1));
+						vm.addLines(instructionIndex, (it->line()));
 						it++;
 						if (it->type() != EOL)
 						{
@@ -1480,7 +1480,7 @@ namespace simmips
 							args.push_back(it->value());
 							vm.addInstruction(temp, args);
 							instructionIndex++;
-							vm.addLines(instructionIndex, (it->line() + 1));
+							vm.addLines(instructionIndex, (it->line()));
 							temp.clear();
 							args.clear();
 							it++;
@@ -1520,7 +1520,7 @@ namespace simmips
 							temp.clear();
 							args.clear();
 							instructionIndex++;
-							vm.addLines(instructionIndex, (it->line() + 1));
+							vm.addLines(instructionIndex, (it->line()));
 							it++;
 						}
 						else
@@ -1556,7 +1556,7 @@ namespace simmips
 							temp.clear();
 							args.clear();
 							instructionIndex++;
-							vm.addLines(instructionIndex, (it->line() + 1));
+							vm.addLines(instructionIndex, (it->line()));
 							it++;
 						}
 						if (it->type() == ERROR)
@@ -1642,7 +1642,7 @@ namespace simmips
 					temp.clear();
 					args.clear();
 					instructionIndex++;
-					vm.addLines(instructionIndex, (it->line() + 1));
+					vm.addLines(instructionIndex, (it->line()));
 					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
 					{
 						state = CHOICE;
@@ -1685,7 +1685,7 @@ namespace simmips
 					temp.clear();
 					args.clear();
 					instructionIndex++;
-					vm.addLines(instructionIndex, (it->line() + 1));
+					vm.addLines(instructionIndex, (it->line()));
 					it++;
 					if (it->type() != EOL)
 					{
@@ -1764,7 +1764,7 @@ namespace simmips
 					it++;
 					vm.addInstruction(temp, args);
 					instructionIndex++;
-					vm.addLines(instructionIndex, (it->line() + 1));
+					vm.addLines(instructionIndex, (it->line()));
 					temp.clear();
 					args.clear();
 					if (it->type() != EOL)
@@ -1840,7 +1840,7 @@ namespace simmips
 						args.push_back(it->value());
 						vm.addInstruction(temp, args);
 						instructionIndex++;
-						vm.addLines(instructionIndex, (it->line() + 1));
+						vm.addLines(instructionIndex, (it->line()));
 						temp.clear();
 						args.clear();
 						it++;
@@ -1912,7 +1912,7 @@ namespace simmips
 						args.push_back(it->value());
 						vm.addInstruction(temp, args);
 						instructionIndex++;
-						vm.addLines(instructionIndex, (it->line() + 1));
+						vm.addLines(instructionIndex, (it->line()));
 						temp.clear();
 						args.clear();
 						it++;
@@ -1962,7 +1962,7 @@ namespace simmips
 						args.push_back(it->value());
 						vm.addInstruction(temp, args);
 						instructionIndex++;
-						vm.addLines(instructionIndex, (it->line() + 1));
+						vm.addLines(instructionIndex, (it->line()));
 						temp.clear();
 						args.clear();
 						it++;
@@ -2035,7 +2035,7 @@ namespace simmips
 						args.push_back(it->value());
 						vm.addInstruction(temp, args);
 						instructionIndex++;
-						vm.addLines(instructionIndex, (it->line() + 1));
+						vm.addLines(instructionIndex, (it->line()));
 						temp.clear();
 						args.clear();
 						it++;
@@ -2102,7 +2102,7 @@ namespace simmips
 						args.push_back(it->value());
 						vm.addInstruction(temp, args);
 						instructionIndex++;
-						vm.addLines(instructionIndex, (it->line() + 1));
+						vm.addLines(instructionIndex, (it->line()));
 						temp.clear();
 						args.clear();
 						it++;
@@ -2137,7 +2137,7 @@ namespace simmips
 						args.push_back(it->value());
 						vm.addInstruction(temp, args);
 						instructionIndex++;
-						vm.addLines(instructionIndex, (it->line() + 1));
+						vm.addLines(instructionIndex, (it->line()));
 						args.clear();
 						temp.clear();
 						it++;
@@ -2181,7 +2181,7 @@ namespace simmips
 					}
 					vm.addInstruction(temp, args);
 					instructionIndex++;
-					vm.addLines(instructionIndex, (it->line() + 1));
+					vm.addLines(instructionIndex, (it->line()));
 					if (it != tokens.end() && it->type() == EOL && it != tokens.end())
 					{
 						state = CHOICE;

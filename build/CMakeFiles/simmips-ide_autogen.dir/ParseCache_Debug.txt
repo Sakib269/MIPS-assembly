@@ -3,6 +3,7 @@ C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/Lexer.
 C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/VirtualMachineGUI.hpp
  mmc:Q_OBJECT
  mdp:C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/VirtualMachineGUI.hpp
+ mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QDebug
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QFile
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QTextStream
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qabstractitemmodel.h
@@ -17,9 +18,11 @@ C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/Virtua
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qconfig.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcontainerfwd.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcontainertools_impl.h
+ mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcontiguouscache.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcoreapplication.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcoreevent.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qdatastream.h
+ mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qdebug.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qeventloop.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qfile.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qfiledevice.h

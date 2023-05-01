@@ -15,6 +15,7 @@
 #include <QPushButton>
 #include <QFile>
 #include <QTextStream>
+#include <QDebug>
 #include <QStandardItemModel>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
@@ -37,9 +38,6 @@ public:
 	void VirtualMachineGUI::load(QString filename) {
 		QFile file(filename);
 		QString content;
-		simmips::VirtualMachine vm;
-		simmips::ParseError error;
-		simmips::TokenList list;
 		if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
 			status->setText("Error: Cannot open file.");
 			return;
@@ -48,8 +46,9 @@ public:
 		QTextStream in(&file);
 		std::stringstream input;
 		while (!in.atEnd()) {
-			input << in.readLine().toStdString() << '\n';
-			content.append(in.readLine()).append('\n');
+			QString line = in.readLine();
+			input << line.toStdString() << '\n';
+			content.append(line).append('\n');
 		}
 		try
 		{
@@ -65,31 +64,48 @@ public:
 		text->setReadOnly(true);
 		VirtualMachineGUI::updateTextView();
 		status->setText("Ok");
-		QStandardItemModel* registersModel = new QStandardItemModel(this);
+		//QStandardItemModel* registersModel = new QStandardItemModel(this);
 		registersModel->setHorizontalHeaderLabels(QStringList() << "Number" << "Alias" << "Value(Hex)");
 		QList<QString> specialRegisterNames = { "$pc", "$hi", "$lo" };
 		registersModel->setItem(0, 1, new QStandardItem(specialRegisterNames[0]));
 		registersModel->setItem(1, 1, new QStandardItem(specialRegisterNames[1]));
 		registersModel->setItem(2, 1, new QStandardItem(specialRegisterNames[2]));
 		for (int i = 32; i < 35; ++i) {
-			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
-			registersModel->setItem(i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+			int32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
+			QString valueHex = QString::asprintf("0x%08X", value);
+			if (i == 32)
+			{
+				registersModel->setItem(0, 2, new QStandardItem(valueHex));
+			}
+			if (i == 33)
+			{
+				registersModel->setItem(1, 2, new QStandardItem(valueHex));
+			}
+			if (i == 34)
+			{
+				registersModel->setItem(2, 2, new QStandardItem(valueHex));
+			}
+			registersModel->setItem(i, 2, new QStandardItem(valueHex));
 		}
-		for (int i = 0; i < 32; ++i) {
+		for (int i = 0; i < 35; ++i) {
 			QString registerName = alias[i];
 			QString registerNumber = numbers[i];
-			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
-
+			int32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
+			QString valueHex = QString::asprintf("0x%08X", value);
 			registersModel->setItem(i, 0, new QStandardItem(registerNumber));
 			registersModel->setItem(i, 1, new QStandardItem(registerName));
-			registersModel->setItem(i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+			if (i < 32)
+			{
+				registersModel->setItem(3 + i, 2, new QStandardItem(valueHex));
+			}
+
 		}
 		registers->setModel(registersModel);
-		QStandardItemModel* memoryModel = new QStandardItemModel(this);
+		//QStandardItemModel* memoryModel = new QStandardItemModel(this);
 		memoryModel->setHorizontalHeaderLabels(QStringList() << "Address(Hex)" << "Value(Hex)");
 		for (int i = 0; i < vm.getMemorySize(); ++i) {
-			uint32_t memoryAddress = i;
-			uint32_t memoryValue = vm.getMemoryByte(i);
+			int32_t memoryAddress = i;
+			int32_t memoryValue = vm.getMemoryByte(i);
 
 			QString memoryAddressHex = QString::number(memoryAddress, 16).toUpper();
 			QString memoryValueHex = QString::number(memoryValue, 16).toUpper();
@@ -105,9 +121,12 @@ private:
 	QTableView* memory;
 	QLineEdit* status;
 	QPushButton* step;
+	QLabel* statusLabel;
 	simmips::VirtualMachine vm;
-	QStandardItemModel* rModel;
-	QStandardItemModel* mModel;
+	simmips::ParseError error;
+	simmips::TokenList list;
+	QStandardItemModel* registersModel = new QStandardItemModel(this);
+	QStandardItemModel* memoryModel = new QStandardItemModel(this);
 	void VirtualMachineGUI::createWidgets()
 	{
 		text = new QPlainTextEdit(this);
@@ -119,6 +138,7 @@ private:
 		memory = new QTableView(this);
 		memory->setObjectName("memory");
 
+		statusLabel = new QLabel("Status:", this);
 		status = new QLineEdit(this);
 		status->setObjectName("status");
 
@@ -128,13 +148,16 @@ private:
 	void VirtualMachineGUI::setupLayout() {
 		// Set up the layout for the custom widget here
 		QHBoxLayout* tablesLayout = new QHBoxLayout;
+		QHBoxLayout* statusLayout = new QHBoxLayout;
+		statusLayout->addWidget(statusLabel);
+		statusLayout->addWidget(status, 1);
 		tablesLayout->addWidget(text);
 		tablesLayout->addWidget(registers);
 		tablesLayout->addWidget(memory);
 
 		QVBoxLayout* mainLayout = new QVBoxLayout;
 		mainLayout->addLayout(tablesLayout);
-		mainLayout->addWidget(status);
+		mainLayout->addLayout(statusLayout);
 		mainLayout->addWidget(step);
 
 		// Set the main layout for the widget
@@ -171,10 +194,6 @@ private:
 		// Find the line number corresponding to the current PC value
 		int lineNumber = vm.findLineNumber(pc);
 
-		if (lineNumber == -1) {
-			// The PC value was not found in the map, handle the error as needed
-			return;
-		}
 
 		// Remove the previous highlighted line
 		QTextCursor cursor(text->document());
@@ -198,43 +217,59 @@ private:
 
 	void VirtualMachineGUI::updateRegisterTable()
 	{
-		// Update the register table with the new values
-		// This code is similar to what you have in the load() function for filling the register table
+		//// Update the register table with the new values
+		//// This code is similar to what you have in the load() function for filling the register table
 		for (int i = 32; i < 35; ++i) {
 			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
-			rModel->setItem(i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+			if (i == 32)
+			{
+				registersModel->setItem(0, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+			}
+			if (i == 33)
+			{
+				registersModel->setItem(1, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+			}
+			if (i == 34)
+			{
+				registersModel->setItem(2, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+			}
+			registersModel->setItem(i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
 		}
+
 		for (int i = 0; i < 32; ++i) {
 			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
-			rModel->setItem(i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+			registersModel->setItem(3 + i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
 		}
-		registers->setModel(rModel);
 	}
 
 	void VirtualMachineGUI::updateMemoryTable() {
 		for (int i = 0; i < vm.getMemorySize(); ++i) {
 			uint32_t memoryValue = vm.getMemoryByte(i);
-			mModel->setItem(i, 1, new QStandardItem(QString::number(memoryValue, 16).toUpper()));
+			memoryModel->setItem(i, 1, new QStandardItem(QString::number(memoryValue, 16).toUpper()));
 		}
-		memory->setModel(mModel);
 	}
 private slots:
 
 	void VirtualMachineGUI::onStepClicked() {
 		try {
-			// Step the virtual machine
 			vm.step();
-
-			// Update the text view, register table, and memory table
-			VirtualMachineGUI::updateTextView();
-			VirtualMachineGUI::updateRegisterTable();
-			VirtualMachineGUI::updateMemoryTable();
-
 		}
 		catch (const std::exception& e) {
-			// If there's an error, display the error message in the status widget
-			status->setText(QString("Error: Vm is in error state").arg(e.what()));
+			qDebug() << "Exception caught in vm.step(): " << e.what();
 		}
+		qDebug() << "After vm.step()";
+		if (vm.isError()) {
+			status->setText("Error: " + QString::fromStdString(vm.getError()));
+		}
+		else
+		{
+			status->setText("Status: OK");
+			// Update the text view, register table, and memory table
+			// Update the text view, register table, and memory table
+		}
+		VirtualMachineGUI::updateTextView();
+		VirtualMachineGUI::updateRegisterTable();
+		VirtualMachineGUI::updateMemoryTable();
 	}
 };
 #endif
