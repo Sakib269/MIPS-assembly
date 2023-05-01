@@ -6,7 +6,7 @@
 #include "Parser.hpp"
 #include "Token.hpp"
 #include "Lexer.hpp"
-#include <QApplication>
+//#include <QApplication>
 #include <QLabel>
 #include <QWidget>
 #include <QPlainTextEdit>
