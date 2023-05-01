@@ -98,7 +98,7 @@ public:
 		}
 		registers->setModel(registersModel);
 		memoryModel->setHorizontalHeaderLabels(QStringList() << "Address(Hex)" << "Value(Hex)");
-		for (int i = 0; i < vm.getMemorySize(); ++i) {
+		for (uint32_t i = 0; i < vm.getMemorySize(); ++i) {
 			int32_t memoryAddress = i;
 			int32_t memoryValue = vm.getMemoryByte(i);
 
@@ -240,7 +240,7 @@ private:
 	}
 
 	void updateMemoryTable() {
-		for (int i = 0; i < vm.getMemorySize(); ++i) {
+		for (uint32_t i = 0; i < vm.getMemorySize(); ++i) {
 			uint32_t memoryValue = vm.getMemoryByte(i);
 			QString memoryValueHex = QString::asprintf("0x%02X", memoryValue);
 			memoryModel->setItem(i, 1, new QStandardItem(QString::number(memoryValue, 16).toUpper()));
