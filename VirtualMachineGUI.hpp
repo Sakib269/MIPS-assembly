@@ -6,7 +6,7 @@
 #include "Parser.hpp"
 #include "Token.hpp"
 #include "Lexer.hpp"
-//#include <QApplication>
+#include <QApplication>
 #include <QLabel>
 #include <QWidget>
 #include <QPlainTextEdit>
@@ -75,7 +75,7 @@ public:
 			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
 			registersModel->setItem(i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
 		}
-		for (int i = 3; i < 32; ++i) {
+		for (int i = 0; i < 32; ++i) {
 			QString registerName = alias[i];
 			QString registerNumber = numbers[i];
 			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
@@ -84,6 +84,7 @@ public:
 			registersModel->setItem(i, 1, new QStandardItem(registerName));
 			registersModel->setItem(i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
 		}
+		registers->setModel(registersModel);
 		QStandardItemModel* memoryModel = new QStandardItemModel(this);
 		memoryModel->setHorizontalHeaderLabels(QStringList() << "Address(Hex)" << "Value(Hex)");
 		for (int i = 0; i < vm.getMemorySize(); ++i) {
@@ -95,6 +96,7 @@ public:
 			memoryModel->setItem(i, 0, new QStandardItem(memoryAddressHex));
 			memoryModel->setItem(i, 1, new QStandardItem(memoryValueHex));
 		}
+		memory->setModel(memoryModel);
 	}
 
 private:
@@ -206,6 +208,7 @@ private:
 			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
 			rModel->setItem(i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
 		}
+		registers->setModel(rModel);
 	}
 
 	void VirtualMachineGUI::updateMemoryTable() {
@@ -213,6 +216,7 @@ private:
 			uint32_t memoryValue = vm.getMemoryByte(i);
 			mModel->setItem(i, 1, new QStandardItem(QString::number(memoryValue, 16).toUpper()));
 		}
+		memory->setModel(mModel);
 	}
 private slots:
 

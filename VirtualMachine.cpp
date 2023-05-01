@@ -151,7 +151,7 @@ namespace simmips {
 		else
 		{
 			// The PC value was not found in the map, return a default value or handle the error as needed
-			return -1;
+			return 1;
 		}
 	}
 

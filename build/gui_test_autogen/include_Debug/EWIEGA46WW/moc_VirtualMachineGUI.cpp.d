@@ -13,8 +13,10 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qconfig.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcontainerfwd.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcontainertools_impl.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcoreapplication.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qcoreevent.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qdatastream.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qeventloop.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qfile.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qfiledevice.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qflags.h \
@@ -79,8 +81,10 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qfontinfo.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qfontmetrics.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qglyphrun.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qguiapplication.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qicon.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qimage.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qinputmethod.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qkeysequence.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qmatrix.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qpaintdevice.h \
@@ -107,6 +111,7 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qvector2d.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qwindowdefs.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qwindowdefs_win.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QApplication \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QHBoxLayout \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QLabel \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QLineEdit \
@@ -121,6 +126,7 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractscrollarea.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractslider.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractspinbox.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qapplication.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qboxlayout.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qframe.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qgridlayout.h \
