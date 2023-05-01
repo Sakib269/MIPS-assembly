@@ -199,19 +199,19 @@ MEMORYCHECK_COMMAND:FILEPATH=MEMORYCHECK_COMMAND-NOTFOUND
 MEMORYCHECK_SUPPRESSIONS_FILE:FILEPATH=
 
 //The directory containing a CMake configuration file for Qt5Core.
-Qt5Core_DIR:PATH=C:/Qt/5.15.2/winrt_x64_msvc2019/lib/cmake/Qt5Core
+Qt5Core_DIR:PATH=C:/Qt/5.15.2/winrt_x86_msvc2019/lib/cmake/Qt5Core
 
 //The directory containing a CMake configuration file for Qt5Gui.
-Qt5Gui_DIR:PATH=C:/Qt/5.15.2/winrt_x64_msvc2019/lib/cmake/Qt5Gui
+Qt5Gui_DIR:PATH=C:/Qt/5.15.2/winrt_x86_msvc2019/lib/cmake/Qt5Gui
 
 //The directory containing a CMake configuration file for Qt5Test.
-Qt5Test_DIR:PATH=C:/Qt/5.15.2/winrt_x64_msvc2019/lib/cmake/Qt5Test
+Qt5Test_DIR:PATH=C:/Qt/5.15.2/winrt_x86_msvc2019/lib/cmake/Qt5Test
 
 //The directory containing a CMake configuration file for Qt5Widgets.
-Qt5Widgets_DIR:PATH=C:/Qt/5.15.2/winrt_x64_msvc2019/lib/cmake/Qt5Widgets
+Qt5Widgets_DIR:PATH=C:/Qt/5.15.2/winrt_x86_msvc2019/lib/cmake/Qt5Widgets
 
 //The directory containing a CMake configuration file for Qt5.
-Qt5_DIR:PATH=C:/Qt/5.15.2/winrt_x64_msvc2019/lib/cmake/Qt5
+Qt5_DIR:PATH=C:/Qt/5.15.2/winrt_x86_msvc2019/lib/cmake/Qt5
 
 //Value Computed by CMake
 SIMMIPS_BINARY_DIR:STATIC=C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/build

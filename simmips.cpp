@@ -98,8 +98,6 @@ int main(int argc, char* argv[]) {
 	}
 	simmips::VirtualMachine vm;
 	simmips::ParseError error;
-	// Process the file and run your simulation or REPL
-	// ...
 	simmips::TokenList tokens = simmips::tokenize(inputFile);
 	error = simmips::parseVM(tokens).first;
 	if (error.operator bool() == true)
@@ -108,19 +106,17 @@ int main(int argc, char* argv[]) {
 		return EXIT_FAILURE;
 	}
 	vm = simmips::parseVM(tokens).second;
-	std::string command;
+	std::string chat;
 	while (true) {
 		std::cout << "simmips> ";
-		std::getline(std::cin, command);
+		std::getline(std::cin, chat);
 
-		if (command == "quit") {
+		if (chat == "quit") {
 			break;
 		}
-		else if (command.substr(0, 6) == "print ") {
-			std::string target = command.substr(6);
-			std::string arg = command.substr(6);
+		else if (chat.substr(0, 6) == "print ") {
+			std::string arg = chat.substr(6);
 			simmips::RegisterKind regKind;
-			// Implement the print functionality using your VirtualMachine class
 			if (arg[0] == '$') {
 				if (stringToRegisterKind(arg, regKind) == true)
 				{
@@ -135,6 +131,8 @@ int main(int argc, char* argv[]) {
 
 			}
 			else if (arg[0] == '&') {
+
+				//Whole code for print memory is chatGPT used since invalid commands always caused errors and I could not work the STOI error
 				try {
 					int32_t addr = std::stoi(arg.substr(1), nullptr, 16);
 					if (addr < 0 || addr >= 1024) {
@@ -158,8 +156,7 @@ int main(int argc, char* argv[]) {
 				std::cerr << "Invalid print command." << std::endl;
 			}
 		}
-		else if (command == "step") {
-			// Implement the step functionality using your VirtualMachine class
+		else if (chat == "step") {
 			vm.step();
 			if (vm.isError())
 			{
@@ -169,8 +166,7 @@ int main(int argc, char* argv[]) {
 			int32_t regValue = vm.getRegister(simmips::RegisterPC);
 			std::cout << "0x" << std::hex << std::setw(8) << std::setfill('0') << regValue << std::endl;
 		}
-		else if (command == "status") {
-			// Implement the status functionality using your VirtualMachine class
+		else if (chat == "status") {
 			std::string errorStatus = vm.getError();
 			if (!errorStatus.empty())
 			{

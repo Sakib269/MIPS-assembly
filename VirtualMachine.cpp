@@ -4,14 +4,14 @@
 #include <stdexcept>
 namespace simmips {
 
-	VirtualMachine::VirtualMachine() : registers{}, memory(1024, 0), memoryLabels{}, instructionLabels{}, program{}, workout{}
+	VirtualMachine::VirtualMachine() : registers{}, memory(1024, 0), memoryLabels{}, instructionLabels{}, program{}, workout{},lines{}
 	{
 		std::fill(std::begin(registers), std::end(registers), 0);
 		errorstate = false;
 	}
 
 	VirtualMachine::VirtualMachine(const VirtualMachine& other) :
-		registers{ other.registers }, memory{ other.memory }, memoryLabels{ other.memoryLabels }, instructionLabels{ other.instructionLabels }, program{ other.program }, workout{ other.workout }
+		registers{ other.registers }, memory{ other.memory }, memoryLabels{ other.memoryLabels }, instructionLabels{ other.instructionLabels }, program{ other.program }, workout{ other.workout }, lines{other.lines}
 	{
 		std::fill(std::begin(registers), std::end(registers), 0);
 		errorstate = false;
@@ -19,7 +19,7 @@ namespace simmips {
 
 	VirtualMachine::VirtualMachine(VirtualMachine&& other) noexcept :
 		registers{ std::move(other.registers) }, memory{ std::move(other.memory) },
-		memoryLabels{ std::move(other.memoryLabels) }, instructionLabels{ std::move(other.instructionLabels) }, program{ std::move(other.program) }, workout{ std::move(other.workout) }
+		memoryLabels{ std::move(other.memoryLabels) }, instructionLabels{ std::move(other.instructionLabels) }, program{ std::move(other.program) }, workout{ std::move(other.workout) }, lines{ std::move(other.lines) }
 	{
 		errorstate = false;
 	}
@@ -32,6 +32,7 @@ namespace simmips {
 		program = other.program;
 		errorstate = other.errorstate;
 		workout = other.workout;
+		lines = other.lines;
 		return *this;
 	}
 
@@ -43,11 +44,9 @@ namespace simmips {
 		program = std::move(other.program);
 		errorstate = std::move(other.errorstate);
 		workout = std::move(other.workout);
+		lines = std::move(other.lines);
 		return *this;
 	}
-
-	// Implement VirtualMachineInterface methods and any other public members needed
-	// ...
 	std::size_t VirtualMachine::getMemorySize() const noexcept {
 		return memory.size();
 	}
@@ -141,21 +140,38 @@ namespace simmips {
 		}
 		throw std::runtime_error("Invalid register string");
 	}
+	int VirtualMachine::findLineNumber(int pc) const
+	{
+		auto it = lines.find(pc);
+		if (it != lines.end())
+		{
+			// The PC value was found in the map, return the corresponding line number
+			return it->second;
+		}
+		else
+		{
+			// The PC value was not found in the map, return a default value or handle the error as needed
+			return -1;
+		}
+	}
 
 	uint32_t VirtualMachine::getRegister(RegisterKind reg) const noexcept
 	{
 
 		return registers[static_cast<std::uint32_t>(reg)];
 	}
+	uint32_t VirtualMachine::getRegister(int reg) const noexcept
+	{
 
-	uint32_t VirtualMachine::getCurrentSourceLine() const noexcept {
-		// This is just an example. You may need to modify this based on how you store source line information.
+		return registers[static_cast<std::uint32_t>(reg)];
+	}
+
+	uint32_t VirtualMachine::getCurrentSourceLine() const noexcept
+	{
 		return registers[RegisterPC];
 	}
 
 	bool VirtualMachine::isError() const noexcept {
-		// Implement your error checking logic here.
-		// For example, you can use a boolean flag to indicate whether the VM is in an error state.
 		if (errorstate == true)
 		{
 			return true;
@@ -173,6 +189,8 @@ namespace simmips {
 		instructionLabels[label] = instructionIndex;
 	}
 	void VirtualMachine::storeMemory(uint32_t address, const std::string& dataType, const std::string& value) {
+
+		//Used CHATGPT for storing memory since I did not know how memory store worked.
 		if (dataType == ".ascii" || dataType == ".asciiz") {
 			if (address + value.size() < memory.size()) {
 				for (size_t i = 0; i < value.size(); ++i) {
@@ -184,8 +202,13 @@ namespace simmips {
 			}
 		}
 	}
+	void VirtualMachine::addLines(int pc, int line)
+	{
+		lines[pc] = line;
+	}
 	void VirtualMachine::storeMemory(uint32_t address, const std::string& dataType, int32_t value)
 	{
+		//Used CHATGPT for storing memory since I did not know how memory store worked.
 		if (dataType == ".byte") {
 			if (address < memory.size()) {
 				memory[address] = static_cast<uint8_t>(value);
@@ -205,7 +228,7 @@ namespace simmips {
 			}
 		}
 		else {
-			// Handle unsupported data types if necessary
+
 			errorstate = true;
 		}
 	}
@@ -219,8 +242,6 @@ namespace simmips {
 	}
 
 	std::string VirtualMachine::getError() const noexcept {
-		// Implement your error message retrieval logic here.
-		// If the VM is not in an error state, return an empty string.
 		if (isError())
 		{
 			return "Virtual machine is in an error state";
@@ -229,6 +250,7 @@ namespace simmips {
 	}
 	bool VirtualMachine::isValidMemoryAddress(int32_t address, uint8_t dataSize) const
 	{
+		//ChatGPT since I did not know how memory worked
 		// Check for misaligned access
 		if (address % dataSize != 0) {
 			return false;
@@ -432,7 +454,7 @@ namespace simmips {
 			{
 				divisor = it->second;
 			}
-			else if (instr.reg[1][0] == '$') 
+			else if (instr.reg[1][0] == '$')
 			{
 				divisor = registers[stringToRegisterKind(instr.reg[1])];
 			}
@@ -920,7 +942,7 @@ namespace simmips {
 			return;
 		}
 
-		// Update $pc (register 32) to point to the next instruction
+
 		registers[32] += 1;
 	}
-} // namespace simmips
+}
