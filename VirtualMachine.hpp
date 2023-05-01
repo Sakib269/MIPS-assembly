@@ -23,7 +23,6 @@ namespace simmips {
         std::size_t getInstructionSize() const noexcept;
         uint8_t getMemoryByte(uint32_t address) const;
         uint32_t getRegister(RegisterKind reg) const noexcept;
-        uint32_t VirtualMachine::getRegister(int reg) const noexcept;
         uint32_t getCurrentSourceLine() const noexcept;
         bool isError() const noexcept;
         std::string getError() const noexcept;

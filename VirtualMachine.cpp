@@ -160,11 +160,6 @@ namespace simmips {
 
 		return registers[static_cast<std::uint32_t>(reg)];
 	}
-	uint32_t VirtualMachine::getRegister(int reg) const noexcept
-	{
-
-		return registers[static_cast<std::uint32_t>(reg)];
-	}
 
 	uint32_t VirtualMachine::getCurrentSourceLine() const noexcept
 	{
