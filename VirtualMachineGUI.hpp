@@ -85,7 +85,7 @@ public:
 			{
 				registersModel->setItem(2, 2, new QStandardItem(valueHex));
 			}
-			registersModel->setItem(i, 2, new QStandardItem(valueHex));
+			//registersModel->setItem(i, 2, new QStandardItem(valueHex));
 		}
 		for (int i = 0; i < 35; ++i) {
 			QString registerName = alias[i];
@@ -107,8 +107,8 @@ public:
 			int32_t memoryAddress = i;
 			int32_t memoryValue = vm.getMemoryByte(i);
 
-			QString memoryAddressHex = QString::number(memoryAddress, 16).toUpper();
-			QString memoryValueHex = QString::number(memoryValue, 16).toUpper();
+			QString memoryAddressHex = QString::asprintf("0x%08X", memoryAddress);
+			QString memoryValueHex = QString::asprintf("0x%02X", memoryValue);
 			memoryModel->setItem(i, 0, new QStandardItem(memoryAddressHex));
 			memoryModel->setItem(i, 1, new QStandardItem(memoryValueHex));
 		}
@@ -221,30 +221,33 @@ private:
 		//// This code is similar to what you have in the load() function for filling the register table
 		for (int i = 32; i < 35; ++i) {
 			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
+			QString valueHex = QString::asprintf("0x%08X", value);
 			if (i == 32)
 			{
-				registersModel->setItem(0, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+				registersModel->setItem(0, 2, new QStandardItem(valueHex));
 			}
 			if (i == 33)
 			{
-				registersModel->setItem(1, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+				registersModel->setItem(1, 2, new QStandardItem(valueHex));
 			}
 			if (i == 34)
 			{
-				registersModel->setItem(2, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+				registersModel->setItem(2, 2, new QStandardItem(valueHex));
 			}
-			registersModel->setItem(i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+			//registersModel->setItem(i, 2, new QStandardItem(valueHex));
 		}
 
 		for (int i = 0; i < 32; ++i) {
 			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
-			registersModel->setItem(3 + i, 2, new QStandardItem(QString::number(value, 16).toUpper()));
+			QString valueHex = QString::asprintf("0x%08X", value);
+			registersModel->setItem(3 + i, 2, new QStandardItem(valueHex));
 		}
 	}
 
 	void VirtualMachineGUI::updateMemoryTable() {
 		for (int i = 0; i < vm.getMemorySize(); ++i) {
 			uint32_t memoryValue = vm.getMemoryByte(i);
+			QString memoryValueHex = QString::asprintf("0x%02X", memoryValue);
 			memoryModel->setItem(i, 1, new QStandardItem(QString::number(memoryValue, 16).toUpper()));
 		}
 	}
