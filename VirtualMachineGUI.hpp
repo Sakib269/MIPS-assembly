@@ -45,8 +45,10 @@ public:
 		std::stringstream input;
 		while (!in.atEnd()) {
 			QString line = in.readLine();
-			input << line.toStdString() << '\n';
-			content.append(line).append('\n');
+			if (!line.trimmed().isEmpty()) {
+				input << line.toStdString() << '\n';
+				content.append(line).append('\n');
+			}
 		}
 		try
 		{
@@ -60,6 +62,7 @@ public:
 		vm = simmips::parseVM(list).second;
 		text->setPlainText(content);
 		text->setReadOnly(true);
+		text->setStyleSheet("QTextEdit { selection-background-color: yellow; }");
 		updateTextView();
 		status->setText("Ok");
 		registersModel->setHorizontalHeaderLabels(QStringList() << "Number" << "Alias" << "Value(Hex)");
@@ -189,7 +192,6 @@ private:
 		// Find the line number corresponding to the current PC value
 		int lineNumber = vm.findLineNumber(pc);
 
-
 		// Remove the previous highlighted line
 		QTextCursor cursor(text->document());
 		cursor.movePosition(QTextCursor::Start);
@@ -243,7 +245,7 @@ private:
 		for (uint32_t i = 0; i < vm.getMemorySize(); ++i) {
 			uint32_t memoryValue = vm.getMemoryByte(i);
 			QString memoryValueHex = QString::asprintf("0x%02X", memoryValue);
-			memoryModel->setItem(i, 1, new QStandardItem(QString::number(memoryValue, 16).toUpper()));
+			memoryModel->setItem(i, 1, new QStandardItem(memoryValueHex));
 		}
 	}
 private slots:
@@ -261,12 +263,11 @@ private slots:
 		}
 		else
 		{
-			status->setText("Status: OK");
-			// Update the text view, register table, and memory table
-			// Update the text view, register table, and memory table
+			status->setText("Ok");
+			updateTextView();
+			updateRegisterTable();
+			updateMemoryTable();
 		}
-		updateTextView();
-		updateRegisterTable();
-		updateMemoryTable();
-	}
+		}
+		
 };
