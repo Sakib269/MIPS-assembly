@@ -64,7 +64,6 @@ public:
 		text->setReadOnly(true);
 		VirtualMachineGUI::updateTextView();
 		status->setText("Ok");
-		//QStandardItemModel* registersModel = new QStandardItemModel(this);
 		registersModel->setHorizontalHeaderLabels(QStringList() << "Number" << "Alias" << "Value(Hex)");
 		QList<QString> specialRegisterNames = { "$pc", "$hi", "$lo" };
 		registersModel->setItem(0, 1, new QStandardItem(specialRegisterNames[0]));
@@ -85,7 +84,6 @@ public:
 			{
 				registersModel->setItem(2, 2, new QStandardItem(valueHex));
 			}
-			//registersModel->setItem(i, 2, new QStandardItem(valueHex));
 		}
 		for (int i = 0; i < 35; ++i) {
 			QString registerName = alias[i];
@@ -101,7 +99,6 @@ public:
 
 		}
 		registers->setModel(registersModel);
-		//QStandardItemModel* memoryModel = new QStandardItemModel(this);
 		memoryModel->setHorizontalHeaderLabels(QStringList() << "Address(Hex)" << "Value(Hex)");
 		for (int i = 0; i < vm.getMemorySize(); ++i) {
 			int32_t memoryAddress = i;
