@@ -1,6 +1,4 @@
 #pragma once
-#ifndef VIRTUALMACHINEGUI_HPP
-#define VIRTUALMACHINEGUI_HPP
 #include "VirtualMachine.hpp"
 #include "VirtualMachineInterface.hpp"
 #include "Parser.hpp"
@@ -272,4 +270,3 @@ private slots:
 		VirtualMachineGUI::updateMemoryTable();
 	}
 };
-#endif

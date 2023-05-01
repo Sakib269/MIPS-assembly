@@ -15,7 +15,6 @@ Parser.cpp
 VirtualMachineInterface.hpp
 VirtualMachine.hpp
 VirtualMachine.cpp
-VirtualMachineGUI.hpp
 )
 
 # add source for library unit tests here
@@ -38,6 +37,7 @@ set(TUI_TEST_SOURCE
 
 # add source for gui modules here
 set(GUI_SOURCE
+VirtualMachineGUI.hpp
   )
 
 # add source for gui functional tests here
