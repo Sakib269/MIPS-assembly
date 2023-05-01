@@ -70,6 +70,7 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qvarlengtharray.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qvector.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qversiontagging.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/QStandardItemModel \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qabstracttextdocumentlayout.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qbrush.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qcolor.h \
@@ -96,6 +97,7 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qregion.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qrgb.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qrgba64.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qstandarditemmodel.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtextcursor.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtextdocument.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtextformat.h \
@@ -110,11 +112,13 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qwindowdefs.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qwindowdefs_win.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QApplication \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QHBoxLayout \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QLabel \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QLineEdit \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QPlainTextEdit \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QPushButton \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QTableView \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QVBoxLayout \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QWidget \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractbutton.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractitemdelegate.h \
@@ -123,8 +127,12 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractslider.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractspinbox.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qapplication.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qboxlayout.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qframe.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qgridlayout.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qlabel.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qlayout.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qlayoutitem.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qlineedit.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qplaintextedit.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qpushbutton.h \
