@@ -6,6 +6,8 @@
 #include "Parser.hpp"
 #include "Token.hpp"
 #include "Lexer.hpp"
+#include <thread>
+#include <atomic>
 std::map<std::string, simmips::RegisterKind> registerMap =
 {
 {"$0", simmips::RegisterKind::Register00},
@@ -107,7 +109,7 @@ int main(int argc, char* argv[]) {
 	}
 	vm = simmips::parseVM(tokens).second;
 	std::string chat;
-	bool run = false;
+	std::atomic<bool> run(false);
 	while (true) {
 		std::cout << "simmips> ";
 		std::getline(std::cin, chat);
@@ -118,18 +120,21 @@ int main(int argc, char* argv[]) {
 		else if (chat == "run")
 		{
 			run = true;
-			while (run)
-			{
-				vm.step();
-			}
+			std::thread t([&]() {
+				while (run)
+				{
+					vm.step();
+				}
+				});
+			t.detach();
 		}
 		else if (chat == "break")
 		{
-			if (run) 
+			if (run)
 			{
 				run = false;
 			}
-			else 
+			else
 			{
 
 			}
@@ -153,7 +158,7 @@ int main(int argc, char* argv[]) {
 			else if (arg[0] == '&') {
 
 				//Whole code for print memory is chatGPT used since invalid commands always caused errors and I could not work the STOI error
-				try 
+				try
 				{
 					int32_t addr = std::stoi(arg.substr(1), nullptr, 16);
 					if (addr < 0 || addr >= 1024) {

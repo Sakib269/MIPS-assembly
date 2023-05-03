@@ -316,6 +316,7 @@ private slots:
 	}
 
 	void on_break_clicked() {
+
 		if (running)
 		{
 			running = false;
@@ -334,6 +335,8 @@ private slots:
 	}
 	void on_timer_timeout()
 	{
+
+		//Learned how to use timer from ChatGPT using bool
 		if (running)
 		{
 			try
