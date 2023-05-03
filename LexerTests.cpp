@@ -149,8 +149,7 @@ TEST_CASE("Tokenize end of line", "[lexer]")
 {
     std::istringstream input("");
     simmips::TokenList tokens = simmips::tokenize(input);
-    REQUIRE(tokens.size() == 0);
-    //REQUIRE(tokens.front().type() == simmips::TokenType::STRING);
+    REQUIRE(tokens.size() == 0);    
 }
 TEST_CASE("Tokenize comments", "[lexer]")
 {

@@ -1,15 +1,19 @@
 C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build/gui_test_autogen/include_Debug/GUITests.moc: C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/GUITests.cpp \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QDebug \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QEvent \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QFile \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QMargins \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QMetaEnum \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QObject \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QRect \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QTextStream \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QTimer \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qabstractitemmodel.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qalgorithms.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qarraydata.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qatomic.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbasicatomic.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbasictimer.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbitarray.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbytearray.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbytearraylist.h \
@@ -38,6 +42,7 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qhash.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qhashfunctions.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qiodevice.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qitemselectionmodel.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qiterator.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qline.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qlist.h \
@@ -61,6 +66,7 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qrect.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qrefcount.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qregexp.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qregularexpression.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qscopedpointer.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qset.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qshareddata.h \
@@ -79,6 +85,7 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtemporarydir.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtestsupport_core.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtextstream.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtimer.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtypeinfo.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qurl.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/quuid.h \
@@ -86,13 +93,17 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qvarlengtharray.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qvector.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qversiontagging.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/QStandardItemModel \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qabstracttextdocumentlayout.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qbrush.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qcolor.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qcursor.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qevent.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qfont.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qfontdatabase.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qfontinfo.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qfontmetrics.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qglyphrun.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qguiapplication.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qicon.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qimage.h \
@@ -101,19 +112,28 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qmatrix.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qpaintdevice.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qpalette.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qpen.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qpixelformat.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qpixmap.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qpolygon.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qrawfont.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qregion.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qrgb.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qrgba64.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qstandarditemmodel.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qsurface.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qsurfaceformat.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtestsupport_gui.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtextcursor.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtextdocument.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtextformat.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtextlayout.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtextoption.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtgui-config.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtguiglobal.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtouchdevice.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qtransform.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qvalidator.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qvector2d.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qvector3d.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtGui/qvector4d.h \
@@ -137,11 +157,49 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtTest/qtesttouch.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtTest/qttestglobal.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtTest/qttestlib-config.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QApplication \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QHBoxLayout \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QLabel \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QLineEdit \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QPlainTextEdit \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QPushButton \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QSizePolicy \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QTableView \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QVBoxLayout \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/QWidget \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractbutton.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractitemdelegate.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractitemview.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractscrollarea.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractslider.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qabstractspinbox.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qapplication.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qboxlayout.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qframe.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qgridlayout.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qlabel.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qlayout.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qlayoutitem.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qlineedit.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qplaintextedit.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qpushbutton.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qrubberband.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qsizepolicy.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qslider.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qstyle.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qstyleoption.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qtabbar.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qtableview.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qtabwidget.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qtestsupport_widgets.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qtextedit.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qtwidgets-config.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qtwidgetsglobal.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtWidgets/qwidget.h \
+  C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/Lexer.hpp \
+  C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/Parser.hpp \
+  C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/Token.hpp \
+  C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/VirtualMachine.hpp \
+  C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/VirtualMachineGUI.hpp \
+  C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/VirtualMachineInterface.hpp \
   C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build/test_config.hpp

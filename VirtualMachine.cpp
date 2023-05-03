@@ -4,14 +4,14 @@
 #include <stdexcept>
 namespace simmips {
 
-	VirtualMachine::VirtualMachine() : registers{}, memory(1024, 0), memoryLabels{}, instructionLabels{}, program{}, workout{},lines{}
+	VirtualMachine::VirtualMachine() : registers{}, memory(1024, 0), memoryLabels{}, instructionLabels{}, program{}, workout{}, lines{}
 	{
 		std::fill(std::begin(registers), std::end(registers), 0);
 		errorstate = false;
 	}
 
 	VirtualMachine::VirtualMachine(const VirtualMachine& other) :
-		registers{ other.registers }, memory{ other.memory }, memoryLabels{ other.memoryLabels }, instructionLabels{ other.instructionLabels }, program{ other.program }, workout{ other.workout }, lines{other.lines}
+		registers{ other.registers }, memory{ other.memory }, memoryLabels{ other.memoryLabels }, instructionLabels{ other.instructionLabels }, program{ other.program }, workout{ other.workout }, lines{ other.lines }
 	{
 		std::fill(std::begin(registers), std::end(registers), 0);
 		errorstate = false;
@@ -212,14 +212,14 @@ namespace simmips {
 		else if (dataType == ".half") {
 			if (address + 1 < memory.size()) {
 				memory[address] = static_cast<uint8_t>(value & 0xFF);
-				memory[address + 1] = static_cast<uint8_t>((value >> 8) & 0xFF);
+				//memory[address + 1] = static_cast<uint8_t>((value >> 8) & 0xFF);
 			}
 		}
 		else if (dataType == ".word") {
 			if (address + 3 < memory.size()) {
-				for (int i = 0; i < 4; ++i) {
-					memory[address + i] = static_cast<uint8_t>((value >> (i * 8)) & 0xFF);
-				}
+
+				memory[address] = static_cast<uint8_t>((value >> (address * 8)) & 0xFF);
+
 			}
 		}
 		else {

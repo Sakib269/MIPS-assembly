@@ -39,30 +39,19 @@ TEST_CASE("VirtualMachine basic functionality") {
 	SECTION("No error message when not in error state") {
 		REQUIRE(vm.getError() == "");
 	}
-
-
-
-	// Add more test cases and sections as needed to test other functionalities
 }
 TEST_CASE("VirtualMachine: value and move semantics", "[VirtualMachine]") {
-	// Create a default VirtualMachine and test its state
 	simmips::VirtualMachine vm1;
 	REQUIRE(vm1.getMemorySize() == 1024);
 	REQUIRE(vm1.getInstructionSize() == 0);
 
-	// Create another VirtualMachine and copy the state from vm1
 	simmips::VirtualMachine vm2(vm1);
 	REQUIRE(vm2.getMemorySize() == 1024);
 	REQUIRE(vm2.getInstructionSize() == 0);
-
-	// Modify vm1's state and verify that vm2's state is unchanged
-
-	// Move vm2's state to vm3
 	simmips::VirtualMachine vm3(std::move(vm2));
 	REQUIRE(vm3.getMemorySize() == 1024);
 	REQUIRE(vm3.getInstructionSize() == 0);
 
-	// Verify that vm2's state is undefined
 	REQUIRE(vm2.getMemorySize() == 0);
 	REQUIRE(vm2.getInstructionSize() == 0);
 }
@@ -92,7 +81,7 @@ TEST_CASE("vm 10")
 	vm = simmips::parseVM(tokens).second;
 	vm.step();
 	REQUIRE(vm.getInstructionSize() == 10);
-
+	REQUIRE(vm.getMemoryByte(9) == 0);
 }
 TEST_CASE("vm 11")
 {

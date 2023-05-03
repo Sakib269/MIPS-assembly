@@ -98,6 +98,7 @@ public:
 			{
 				registersModel->setItem(3 + i, 2, new QStandardItem(valueHex));
 			}
+			
 
 		}
 		registers->setModel(registersModel);
@@ -112,6 +113,14 @@ public:
 			memoryModel->setItem(i, 1, new QStandardItem(memoryValueHex));
 		}
 		memory->setModel(memoryModel);
+	}
+	int getRegisterValue(simmips::RegisterKind reg) const
+	{
+		return vm.getRegister(reg);
+	}
+	int getMemoryValue(uint32_t address) const
+	{
+		return vm.getMemoryByte(address);
 	}
 
 private:
@@ -159,7 +168,6 @@ private:
 		running = false;
 	}
 	void setupLayout() {
-		// Set up the layout for the custom widget here
 		QHBoxLayout* tablesLayout = new QHBoxLayout;
 		QHBoxLayout* statusLayout = new QHBoxLayout;
 		QHBoxLayout* buttonsLayout = new QHBoxLayout;
@@ -168,8 +176,8 @@ private:
 		tablesLayout->addWidget(text);
 		tablesLayout->addWidget(registers);
 		tablesLayout->addWidget(memory);
-		buttonsLayout->addWidget(step); // Add the step button to the buttons layout
-		buttonsLayout->addWidget(run);  // Add the run button to the buttons layout
+		buttonsLayout->addWidget(step); 
+		buttonsLayout->addWidget(run);  
 		buttonsLayout->addWidget(Break);
 
 		QVBoxLayout* mainLayout = new QVBoxLayout;
@@ -181,12 +189,10 @@ private:
 		mainLayout->addWidget(Break);
 
 
-		// Set the main layout for the widget
 		setLayout(mainLayout);
 	}
 
 	void connectSignals() {
-		// Connect the step button's clicked signal to the onStepClicked slot
 		connect(step, &QPushButton::clicked, this, &VirtualMachineGUI::onStepClicked);
 		connect(run, &QPushButton::clicked, this, &VirtualMachineGUI::on_run_clicked);
 		connect(Break, &QPushButton::clicked, this, &VirtualMachineGUI::on_break_clicked);
@@ -208,17 +214,14 @@ private:
 		"$t8", "$t9", "$k0", "$k1", "$gp", "$sp", "$fp", "$ra"
 	};
 
-	// Add other necessary member functions here
 
 
 	void updateTextView() {
-		// Get the current PC value
+		
 		int pc = vm.getRegister(simmips::RegisterPC);
 
-		// Find the line number corresponding to the current PC value
 		int lineNumber = vm.findLineNumber(pc);
 
-		// Remove the previous highlighted line
 		QTextCursor cursor(text->document());
 		cursor.movePosition(QTextCursor::Start);
 		QTextCharFormat format;
@@ -229,7 +232,6 @@ private:
 			cursor.movePosition(QTextCursor::Down);
 		}
 
-		// Highlight the line number based on the PC value
 		cursor.movePosition(QTextCursor::Start);
 		cursor.movePosition(QTextCursor::Down, QTextCursor::MoveAnchor, lineNumber);
 		format.setBackground(Qt::yellow);
@@ -240,8 +242,7 @@ private:
 
 	void updateRegisterTable()
 	{
-		//// Update the register table with the new values
-		//// This code is similar to what you have in the load() function for filling the register table
+
 		for (int i = 32; i < 35; ++i) {
 			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
 			QString valueHex = QString::asprintf("0x%08X", value);
@@ -259,10 +260,13 @@ private:
 			}
 		}
 
-		for (int i = 0; i < 32; ++i) {
+		for (int i = 0; i < 35; ++i) {
 			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
 			QString valueHex = QString::asprintf("0x%08X", value);
-			registersModel->setItem(3 + i, 2, new QStandardItem(valueHex));
+			if (i < 32)
+			{
+				registersModel->setItem(3 + i, 2, new QStandardItem(valueHex));
+			}
 		}
 	}
 
@@ -297,8 +301,7 @@ private slots:
 		if (!running)
 		{
 			running = true;
-			timer->start(0); // Set the interval to zero
-			// Disable widgets other than the break button
+			timer->start(0);
 			text->setEnabled(false);
 			registers->setEnabled(false);
 			memory->setEnabled(false);
@@ -308,11 +311,6 @@ private slots:
 			Break->setEnabled(true);
 		}
 		
-
-		// Disable all other widgets
-		
-
-		// Start the continuous execution of your program here, and call updateDisplayWidgets() whenever the simulator state changes.
 	}
 
 	void on_break_clicked() {
@@ -322,7 +320,6 @@ private slots:
 			running = false;
 			timer->stop();
 
-			// Enable the widgets
 			text->setEnabled(true);
 			registers->setEnabled(true);
 			memory->setEnabled(true);
