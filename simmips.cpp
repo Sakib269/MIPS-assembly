@@ -120,7 +120,8 @@ int main(int argc, char* argv[]) {
 		else if (chat == "run")
 		{
 			run = true;
-			std::thread t([&]() {
+			std::thread t([&]() //Learned how to use thread in CHATPGPT
+				{
 				while (run)
 				{
 					vm.step();

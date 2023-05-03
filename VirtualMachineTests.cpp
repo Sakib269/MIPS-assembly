@@ -116,7 +116,7 @@ TEST_CASE("vm 12")
 	}
 
 	REQUIRE(vm.getInstructionSize() == 6);
-
+	REQUIRE(vm.getMemoryByte(8) == 1);
 
 }
 TEST_CASE("vm 13")
@@ -131,7 +131,7 @@ TEST_CASE("vm 13")
 	}
 
 	REQUIRE(vm.getInstructionSize() == 5);
-
+	
 
 }
 TEST_CASE("vm 14")
@@ -146,7 +146,7 @@ TEST_CASE("vm 14")
 	}
 
 	REQUIRE(vm.getInstructionSize() == 3);
-
+	REQUIRE(vm.getMemoryByte(0) == 31);
 
 }
 TEST_CASE("vm 15")
@@ -176,7 +176,7 @@ TEST_CASE("vm 16")
 	}
 
 	REQUIRE(vm.getInstructionSize() == 5);
-
+	REQUIRE(vm.getMemoryByte(0) == 2);
 
 }
 TEST_CASE("vm 17")
@@ -191,6 +191,7 @@ TEST_CASE("vm 17")
 	}
 
 	REQUIRE(vm.getInstructionSize() == 4);
+	REQUIRE(vm.getMemoryByte(0) == 12);
 
 
 }
@@ -206,7 +207,7 @@ TEST_CASE("vm 18")
 	}
 
 	REQUIRE(vm.getInstructionSize() == 6);
-
+	REQUIRE(vm.getMemoryByte(0) == 1);
 
 }
 TEST_CASE("vm 19")
@@ -262,7 +263,7 @@ TEST_CASE("vm 29")
 	}
 
 	REQUIRE(vm.getInstructionSize() == 5);
-
+	REQUIRE(vm.getMemoryByte(0) == 12);
 
 }
 TEST_CASE("vm 30")
@@ -365,6 +366,7 @@ end:
 	simmips::TokenList tokens = simmips::tokenize(ss);
 	vm = simmips::parseVM(tokens).second;
 	REQUIRE(vm.getInstructionSize() == 10);
+	REQUIRE(vm.getMemoryByte(0) == 10);
 
 
 }
@@ -396,6 +398,7 @@ TEST_CASE("vm 33")
 		vm.step();
 	}
 	REQUIRE(vm.getInstructionSize() == 6);
+	REQUIRE(vm.getMemoryByte(9) == 0);
 
 
 }
@@ -432,5 +435,41 @@ TEST_CASE("vm 34")
 		vm.step();
 	}
 	REQUIRE(vm.getInstructionSize() == 10);
+
+}
+TEST_CASE("vm 35")
+{
+	VirtualMachine vm;
+	std::stringstream ss;
+	ss << R"(
+        .data
+		z = 20
+        r1:     .space 4
+        r2:     .space 12
+        r3:     .space 4
+        var:    .word 7
+
+        .text
+        main:
+            la $t0, $t1
+            add $t1, $t2,z
+			addu $t1, $t2,z
+			sub $t1,$t2,z
+			subu $t1,$t2,z
+            sw $t1, 0
+            sw $t1, $t0
+            sw $t1, 4($t0)
+            sw $t1, 8(r2)
+            sw $t1, r3
+    )";
+
+	simmips::TokenList tokens = simmips::tokenize(ss);
+	vm = simmips::parseVM(tokens).second;
+	while (vm.getRegister(RegisterPC) != vm.getInstructionSize() && !vm.isError())
+	{
+		vm.step();
+	}
+	REQUIRE(vm.getInstructionSize() == 10);
+	REQUIRE(vm.getMemoryByte(21) == 0);
 
 }
