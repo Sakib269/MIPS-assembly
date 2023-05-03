@@ -7,11 +7,13 @@ C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/Virtua
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QDebug
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QFile
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QTextStream
+ mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QTimer
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qabstractitemmodel.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qalgorithms.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qarraydata.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qatomic.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbasicatomic.h
+ mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbasictimer.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbytearray.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbytearraylist.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qchar.h
@@ -72,6 +74,7 @@ C:/Users/sakib/source/repos/Software Design/ece3574-sp23-simmips-Sakib269/Virtua
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qsystemdetection.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtcore-config.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtextstream.h
+ mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtimer.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtypeinfo.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qurl.h
  mdp:C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qvariant.h

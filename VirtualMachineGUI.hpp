@@ -14,6 +14,7 @@
 #include <QFile>
 #include <QTextStream>
 #include <QDebug>
+#include <QTimer>
 #include <QStandardItemModel>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
@@ -119,10 +120,14 @@ private:
 	QTableView* memory;
 	QLineEdit* status;
 	QPushButton* step;
+	QPushButton* run;
+	QPushButton* Break;
 	QLabel* statusLabel;
+	QTimer* timer;
 	simmips::VirtualMachine vm;
 	simmips::ParseError error;
 	simmips::TokenList list;
+	bool running;
 	QStandardItemModel* registersModel = new QStandardItemModel(this);
 	QStandardItemModel* memoryModel = new QStandardItemModel(this);
 	void createWidgets()
@@ -142,21 +147,39 @@ private:
 
 		step = new QPushButton("Step", this);
 		step->setObjectName("step");
+
+		run = new QPushButton("run", this);
+		run->setObjectName("run");
+
+		Break = new QPushButton("break", this);
+		Break->setObjectName("break");
+
+		timer = new QTimer(this);
+		timer->setSingleShot(false);
+		running = false;
 	}
 	void setupLayout() {
 		// Set up the layout for the custom widget here
 		QHBoxLayout* tablesLayout = new QHBoxLayout;
 		QHBoxLayout* statusLayout = new QHBoxLayout;
+		QHBoxLayout* buttonsLayout = new QHBoxLayout;
 		statusLayout->addWidget(statusLabel);
 		statusLayout->addWidget(status, 1);
 		tablesLayout->addWidget(text);
 		tablesLayout->addWidget(registers);
 		tablesLayout->addWidget(memory);
+		buttonsLayout->addWidget(step); // Add the step button to the buttons layout
+		buttonsLayout->addWidget(run);  // Add the run button to the buttons layout
+		buttonsLayout->addWidget(Break);
 
 		QVBoxLayout* mainLayout = new QVBoxLayout;
 		mainLayout->addLayout(tablesLayout);
 		mainLayout->addLayout(statusLayout);
+		mainLayout->addLayout(buttonsLayout);
 		mainLayout->addWidget(step);
+		mainLayout->addWidget(run);
+		mainLayout->addWidget(Break);
+
 
 		// Set the main layout for the widget
 		setLayout(mainLayout);
@@ -165,6 +188,9 @@ private:
 	void connectSignals() {
 		// Connect the step button's clicked signal to the onStepClicked slot
 		connect(step, &QPushButton::clicked, this, &VirtualMachineGUI::onStepClicked);
+		connect(run, &QPushButton::clicked, this, &VirtualMachineGUI::on_run_clicked);
+		connect(Break, &QPushButton::clicked, this, &VirtualMachineGUI::on_break_clicked);
+		connect(timer, &QTimer::timeout, this, &VirtualMachineGUI::on_timer_timeout);
 	}
 	const QStringList numbers = {
 	"", "", "",
@@ -231,7 +257,6 @@ private:
 			{
 				registersModel->setItem(2, 2, new QStandardItem(valueHex));
 			}
-			//registersModel->setItem(i, 2, new QStandardItem(valueHex));
 		}
 
 		for (int i = 0; i < 32; ++i) {
@@ -257,7 +282,6 @@ private slots:
 		catch (const std::exception& e) {
 			qDebug() << "Exception caught in vm.step(): " << e.what();
 		}
-		qDebug() << "After vm.step()";
 		if (vm.isError()) {
 			status->setText("Error: " + QString::fromStdString(vm.getError()));
 		}
@@ -268,6 +292,69 @@ private slots:
 			updateRegisterTable();
 			updateMemoryTable();
 		}
+	}
+	void on_run_clicked() {
+		if (!running)
+		{
+			running = true;
+			timer->start(0); // Set the interval to zero
+			// Disable widgets other than the break button
+			text->setEnabled(false);
+			registers->setEnabled(false);
+			memory->setEnabled(false);
+			status->setEnabled(false);
+			step->setEnabled(false);
+			run->setEnabled(false);
+			Break->setEnabled(true);
 		}
 		
+
+		// Disable all other widgets
+		
+
+		// Start the continuous execution of your program here, and call updateDisplayWidgets() whenever the simulator state changes.
+	}
+
+	void on_break_clicked() {
+		if (running)
+		{
+			running = false;
+			timer->stop();
+
+			// Enable the widgets
+			text->setEnabled(true);
+			registers->setEnabled(true);
+			memory->setEnabled(true);
+			status->setEnabled(true);
+			step->setEnabled(true);
+			run->setEnabled(true);
+			Break->setEnabled(false);
+		}
+		updateTextView();
+	}
+	void on_timer_timeout()
+	{
+		if (running)
+		{
+			try
+			{
+				vm.step();
+			}
+			catch (const std::exception& e)
+			{
+				qDebug() << "Exception caught in vm.step(): " << e.what();
+			}
+			if (vm.isError())
+			{
+				status->setText("Error: " + QString::fromStdString(vm.getError()));
+			}
+			else
+			{
+				status->setText("Ok");
+				updateRegisterTable();
+				updateMemoryTable();
+			}
+		}
+	}
+
 };

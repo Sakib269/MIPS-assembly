@@ -471,27 +471,175 @@ TEST_CASE("ParseError 19")
 {
 	ParseError multiple_errors;
 	std::stringstream ss;
-	ss << "# a test of load and store instructions\n"
-		"\n"
-		".data\n"
-		"x:    .word   1\n"
-		"y:    .word   1\n"
-		"\n"
-		".text\n"
-		"main:\n"
-		"    lb      $t0, x\n"
-		"    lh      $t0, x\n"
-		"    lw      $t0, x\n"
-		"    sb      $t0, x\n"
-		"    sh      $t0, x\n"
-		"    sw      $t0, x\n"
-		"    lb      $t0, 10000\n"
-		"    lh      $t0, 10000\n"
-		"    lw      $t0, 10000\n"
-		"    sb      $t0, 10000\n"
-		"    sh      $t0, 10000\n"
-		"    sw      $t0, 10000\n";
+	ss << R"(
+    .data
+    .space 8
+    var1:   .word 1
+    var2:   .word -2
+
+    .text
+    main:
+        la $t0, var1
+        lw $t1, 0
+        lw $t2, $t0
+)";
 	simmips::TokenList tokens = simmips::tokenize(ss);
 	multiple_errors = simmips::parse(tokens);
 	REQUIRE(multiple_errors == false);
+}
+TEST_CASE("ParseError 20")
+{
+	ParseError multiple_errors;
+	std::stringstream ss;
+	ss << R"(
+        .data
+		z = 20
+        r1:     .space 4
+        r2:     .space 12
+        r3:     .space 4
+        var:    .word 7
+
+        .text
+        main:
+            la $t0, $t1
+            add $t1, $t2,z
+			addu $t1, $t2,z
+			sub $t1,$t2,z
+			subu $t1,$t2,z
+            sw $t1, 0
+            sw $t1, $t0
+            sw $t1, 4($t0)
+            sw $t1, 8(r2)
+            sw $t1, r3
+    )";
+	simmips::TokenList tokens = simmips::tokenize(ss);
+	multiple_errors = simmips::parse(tokens);
+	REQUIRE(multiple_errors == false);
+}
+TEST_CASE("ParseError 21")
+{
+	ParseError multiple_errors;
+	std::stringstream ss;
+	ss << R"(
+    .data
+    var0:   .word 0
+    var1:   .word 1
+    var2:   .word 2
+    var3:   .word 3
+    .text
+    main:
+        lw $t0, var0
+        lw $t1, var1
+        lw $t2, var2
+        lw $t3, var3
+
+        beq $t0, $t1, check1
+        beq $t0, $t0, check1
+        nop
+    check1:
+        bne $t0, $t0, check2
+        bne $t0, $t1, check2
+        nop
+    check2:
+        bgt $t0, $t0, check3
+        bgt $t3, $t1, check3
+        nop
+    check3:
+        bge $t0, $t1, check4
+        bge $t3, $t2, check4
+        nop
+    check4:
+        blt $t3, $t1, check5
+        blt $t1, $t3, check5
+        nop
+    check5:
+        ble $t3, $t1, check6
+        ble $t3, $t3, check6
+        nop
+    check6:
+        nop
+        j check6
+)";
+	simmips::TokenList tokens = simmips::tokenize(ss);
+	multiple_errors = simmips::parse(tokens);
+	REQUIRE(multiple_errors == false);
+}
+TEST_CASE("ParseError 22")
+{
+	ParseError multiple_errors;
+	std::stringstream ss;
+	ss << R"(
+    .data
+    var0:   .word 0
+    var1:   .word 1
+    var2:   .word 2
+    var3:   .word 3
+    .text
+    main:
+        lw $t0, var0
+        lw $t1, var1
+        lw $t2, var2
+        lw $t3, var3
+
+        beq $t0, $t1, check1
+        beq $t0, $t0, check1
+        nop
+    check1:
+        bne $t0, $t0, check2
+        bne $t0, $t1, check2
+        nop
+    check2:
+        bgt $t0, $t0, check3
+        bgt $t3, $t1, check3
+        nop
+    check3:
+        bge $t0, $t1, check4
+        bge $t3, $t2, check4
+        nop
+    check4:
+        blt $t3, $t1, check5
+        blt $t1, $t3, check5
+        nop
+    check5:
+        ble $t3, $t1, check6
+        ble $t3, $t3, 1check
+        nop
+    check6:
+        nop
+        j check6
+)";
+	simmips::TokenList tokens = simmips::tokenize(ss);
+	multiple_errors = simmips::parse(tokens);
+	REQUIRE(multiple_errors == true);
+}
+TEST_CASE("ParseError 23")
+{
+	ParseError multiple_errors;
+	std::stringstream ss;
+	ss << R"(
+    .data
+    var0:   .word 0
+    var1:   .word 1
+    var2:   .word 2
+    var3:   .word 3
+    .text
+    main:
+        lw $t0, var0
+        lw $t1, var1
+        lw $t2, var2
+        lw $t3, var3
+
+        beq $t0, $t1, check1
+        beq $t0, $t0, check1
+        nop
+    check1:
+        bne $t0, $t0, check2
+        bne $t0, $t1, check2
+        nop a
+        nop
+        j check6
+)";
+	simmips::TokenList tokens = simmips::tokenize(ss);
+	multiple_errors = simmips::parse(tokens);
+	REQUIRE(multiple_errors == true);
 }

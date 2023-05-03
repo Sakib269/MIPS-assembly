@@ -2,11 +2,13 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QDebug \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QFile \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QTextStream \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/QTimer \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qabstractitemmodel.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qalgorithms.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qarraydata.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qatomic.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbasicatomic.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbasictimer.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbytearray.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qbytearraylist.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qchar.h \
@@ -67,6 +69,7 @@ C:/Users/sakib/source/repos/Software\ Design/ece3574-sp23-simmips-Sakib269/build
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qsystemdetection.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtcore-config.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtextstream.h \
+  C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtimer.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qtypeinfo.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qurl.h \
   C:/Qt/5.15.2/winrt_x86_msvc2019/include/QtCore/qvariant.h \

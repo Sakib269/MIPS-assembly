@@ -189,3 +189,63 @@ TEST_CASE("Tokenize equak", "[lexer]")
     REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
     REQUIRE(tokens.size() == 3);
 }
+TEST_CASE("Tokenize asd", "[lexer]")
+{
+    std::stringstream ss(R"(
+    .data
+    VALUE = 3
+    var1:   .word 12
+    var2:   .word 10
+    .text
+    main:
+        lw $t0, var1
+        lw $t1, var2
+        nor $t2, $t0, $t1
+        nor $t2, $t0, VALUE
+)");
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
+    REQUIRE(tokens.size() == 42);
+}
+TEST_CASE("Tokenize lala", "[lexer]")
+{
+    std::stringstream ss;
+    ss << R"(
+    .data
+    .space 8
+    var1:   .word 1
+    var2:   .word -2
+
+    .text
+    main:
+        la $t0, var1
+
+        lw $t1, 0
+        lw $t2, $t0
+        lw $t3, 4($t0)
+        lw $t4, 4(var1)
+        lw $t5, var2
+)";
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
+    REQUIRE(tokens.size() == 53);
+}
+TEST_CASE("Tokenize lalaland", "[lexer]")
+{
+    std::stringstream ss;
+    ss << R"(
+    .data
+    .space 8
+    var1:   .word 1
+    var2:   .word -2
+
+    .text
+    main:
+        la $t0, var1
+        lw $t1, 0
+        lw $t2, $t0
+)";
+    simmips::TokenList tokens = simmips::tokenize(ss);
+    REQUIRE(tokens.back().type() == simmips::TokenType::EOL);
+    REQUIRE(tokens.size() == 32);
+}

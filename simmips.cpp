@@ -107,12 +107,32 @@ int main(int argc, char* argv[]) {
 	}
 	vm = simmips::parseVM(tokens).second;
 	std::string chat;
+	bool run = false;
 	while (true) {
 		std::cout << "simmips> ";
 		std::getline(std::cin, chat);
 
 		if (chat == "quit") {
 			break;
+		}
+		else if (chat == "run")
+		{
+			run = true;
+			while (run)
+			{
+				vm.step();
+			}
+		}
+		else if (chat == "break")
+		{
+			if (run) 
+			{
+				run = false;
+			}
+			else 
+			{
+
+			}
 		}
 		else if (chat.substr(0, 6) == "print ") {
 			std::string arg = chat.substr(6);
@@ -133,7 +153,8 @@ int main(int argc, char* argv[]) {
 			else if (arg[0] == '&') {
 
 				//Whole code for print memory is chatGPT used since invalid commands always caused errors and I could not work the STOI error
-				try {
+				try 
+				{
 					int32_t addr = std::stoi(arg.substr(1), nullptr, 16);
 					if (addr < 0 || addr >= 1024) {
 						std::cerr << "Invalid byte address" << std::endl;
