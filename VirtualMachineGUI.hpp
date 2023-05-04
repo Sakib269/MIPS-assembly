@@ -73,7 +73,7 @@ public:
 		registersModel->setItem(2, 1, new QStandardItem(specialRegisterNames[2]));
 		for (int i = 32; i < 35; ++i) {
 			int32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
-			QString valueHex = QString::asprintf("0x%08X", value);
+			QString valueHex = QString::asprintf("0x%08x", value);
 			if (i == 32)
 			{
 				registersModel->setItem(0, 2, new QStandardItem(valueHex));
@@ -91,7 +91,7 @@ public:
 			QString registerName = alias[i];
 			QString registerNumber = numbers[i];
 			int32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
-			QString valueHex = QString::asprintf("0x%08X", value);
+			QString valueHex = QString::asprintf("0x%08x", value);
 			registersModel->setItem(i, 0, new QStandardItem(registerNumber));
 			registersModel->setItem(i, 1, new QStandardItem(registerName));
 			if (i < 32)
@@ -107,8 +107,8 @@ public:
 			int32_t memoryAddress = i;
 			int32_t memoryValue = vm.getMemoryByte(i);
 
-			QString memoryAddressHex = QString::asprintf("0x%08X", memoryAddress);
-			QString memoryValueHex = QString::asprintf("0x%02X", memoryValue);
+			QString memoryAddressHex = QString::asprintf("0x%08x", memoryAddress);
+			QString memoryValueHex = QString::asprintf("0x%02x", memoryValue);
 			memoryModel->setItem(i, 0, new QStandardItem(memoryAddressHex));
 			memoryModel->setItem(i, 1, new QStandardItem(memoryValueHex));
 		}
@@ -262,7 +262,7 @@ private:
 
 		for (int i = 0; i < 35; ++i) {
 			uint32_t value = vm.getRegister(static_cast<simmips::RegisterKind>(i));
-			QString valueHex = QString::asprintf("0x%08X", value);
+			QString valueHex = QString::asprintf("0x%08x", value);
 			if (i < 32)
 			{
 				registersModel->setItem(3 + i, 2, new QStandardItem(valueHex));
@@ -273,7 +273,7 @@ private:
 	void updateMemoryTable() {
 		for (uint32_t i = 0; i < vm.getMemorySize(); ++i) {
 			uint32_t memoryValue = vm.getMemoryByte(i);
-			QString memoryValueHex = QString::asprintf("0x%02X", memoryValue);
+			QString memoryValueHex = QString::asprintf("0x%02x", memoryValue);
 			memoryModel->setItem(i, 1, new QStandardItem(memoryValueHex));
 		}
 	}
