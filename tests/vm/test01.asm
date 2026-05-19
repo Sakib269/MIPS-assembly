@@ -1,4 +1,4 @@
-        .data
+	        .data
         .space 8
 var1:   .word 1
 var2:   .word -2

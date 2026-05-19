@@ -431,26 +431,38 @@ TEST_CASE("vm 35")
 	VirtualMachine vm;
 	std::stringstream ss;
 	ss << R"(
-        .data
-		z = 20
-        r1:     .space 4
-        r2:     .space 12
-        r3:     .space 4
-        var:    .word 7
+    .data
+    VALUE = 4
+    VALUE2 = -4
+    var1:   .word 2
+    var2:   .word -2
+    var3:   .word 1073741824 # = 2^30
+    .text
+    main:
+        lw $t0, var1
+        li $t1, VALUE
+        mult $t0, $t1 # 2*4 = 8
+        mflo $t8
+        mfhi $t9
 
-        .text
-        main:
-            la $t0, $t1
-            add $t1, $t2,z
-			addu $t1, $t2,z
-			sub $t1,$t2,z
-			subu $t1,$t2,z
-            sw $t1, 0
-            sw $t1, $t0
-            sw $t1, 4($t0)
-            sw $t1, 8(r2)
-            sw $t1, r3
-    )";
+        lw $t0, var2
+        lw $t1, var1
+        mult $t0, $t1 # -2*2 = -4 
+        mflo $t8
+        mfhi $t9
+
+        lw $t0, var3
+        li $t1, VALUE
+        mult $t0, $t1 # 1073741824*4 = 4294967296 (overflow)
+        mflo $t8
+        mfhi $t9
+
+        lw $t0, var3
+        li $t1, VALUE2
+        mult $t0, $t1 # 1073741824*-4 = -4294967296 (overflow)
+        mflo $t8
+        mfhi $t9
+  )";
 
 	simmips::TokenList tokens = simmips::tokenize(ss);
 	vm = simmips::parseVM(tokens).second;
@@ -458,7 +470,7 @@ TEST_CASE("vm 35")
 	{
 		vm.step();
 	}
-	REQUIRE(vm.getInstructionSize() == 10);
+	REQUIRE(vm.getInstructionSize() == 20);
 	REQUIRE(vm.getMemoryByte(21) == 0);
 
 }
